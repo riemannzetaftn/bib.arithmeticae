@@ -1,6 +1,6 @@
-# Section 2. Finite and Algebraic Extensions
+# Section 2. Finite and Finitely Generated Extensions
 
-Throughout this section, let \(K/F\) be a field extension. Since \(K/F\) is an \(F\)-algebra, it is an \(F\)-vector space.
+In this section, we consider some finiteness assumptions of field extensions. Since \(K/F\) is an \(F\)-algebra, it is an \(F\)-vector space.
 
 !!! definition "Degree and Finite Extension"
 
@@ -11,7 +11,9 @@ Note that the degree is always positive, since \(F\) is a subspace of \(K\).
 !!! proposition
 
     Let \(L/K/F\) be extensions of fields. We have \([L:F] = [L:K][K:F]\), and in particular the extension \(L/F\) is finite if and only if both extensions \(L/K, K/F\) are finite.
-    { #prop-field-deg-multi }
+    { #prop-deg-multi }
+
+In particular, finite extensions are transitive.
 
 !!! proof
 
@@ -21,119 +23,26 @@ Note that the degree is always positive, since \(F\) is a subspace of \(K\).
 
     Since the degree is always positive, the second claim follows.
 
-The finite extensions are closely related to algebraic extensions, which we now introduce.
+Here comes the second finiteness condition.
 
-!!! definition
+!!! definition "Finitely Generated Extension"
 
-    For any \(\alpha\in K\), there is a unique morphism of \(F\)-algebras \(F[x]\to K\) sending \(x\) to \(\alpha\), and we denote this by \(f\mapsto f(\alpha)\). If \(f(\alpha) = 0\), we say that \(\alpha\) is a *zero* of \(f\).
+    The extension \(K/F\) is said to be *finitely generated*, or \(K\) is *finitely generated over \(F\)* if \(K = F(S)\) for some finite set \(S\). In particular, if \(S\) is a singleton, we say that \(K = F(S)\) is a *simple extension*.
 
-    - An element \(\alpha\) of \(K\) is called *algebraic over \(F\)* if there is a nonzero polynomial \(f\in F[x]\) having \(\alpha\) as its zero, and otherwise it is called *transcendental over \(F\)*.
-    - The extension \(K/F\) is called *algebraic*, or \(K\) is *algebraic over \(F\)*, if every element of \(K\) is algebraic over \(F\), and otherwise (i.e. if there exists a transcendental element) \(K/F\) is called *transcendental* or \(K\) is *transcendental over \(F\)*.
-    
-    When \(\alpha\in K\) is algebraic over \(F\), there is a unique monic polynomial in \(F[x]\) vanishing at \(\alpha\) with minimal degree, which is called the *minimal polynomial of \(\alpha\) over \(F\)*, and denoted by \(m_{\alpha,F}\). The degree of minimal polynomial is called the *degree* of \(\alpha\) over \(F\).
-
-We shall talk about transcendental extensions later, and now focus on algebraic extensions. Let us observe the following.
-
-- An element \(\alpha\) is a zero of a polynomial \(f\) iff \(f\) lies in the kernel of the morphism \(F[x]\to K\). The kernel is a prime ideal of the Euclidean domain \(F[x]\), hence is of the form \((g)\) for some irreducible polynomial \(g\), or \((0)\). Thus \(\alpha\) is transcendental iff the kernel is \((0)\), and otherwise (i.e. it is algebraic) we have \(f(\alpha) = 0\) iff \(g\) divides \(f\). The generator \(g\) is determined up to a nonzero scalar multiple, hence it is a unique if we force it to be monic. Moreover, it is the unique monic irreducible polynomial having \(\alpha\) as a zero, and by the division algorithm it is the unique monic polynomial with minimal degree among the ones having \(\alpha\) as a zero. This establishes well-definedness of minimal polynomial.
-- If \(E/F\) is a subextension of \(K/F\) and \(\alpha\in E\), then the evaluation map into \(K\) factors through \(E\); we have decomposition \(F[x]\to E\to K\). Since the map \(E\to K\) is injective, the kernel is the same regardless of the codomain. Thus \(\alpha\) being algebraic is independent of the extension we consider, as long as it contains \(\alpha\), and moreover so is the minimal polynomial, justifying the notation \(m_{\alpha,F}\).
-    { #obs-min-poly-indep }
-- The minimal polynomial may change if we change the base field: for instance, the minimal polynomial of \(\alpha\in K/F\) over \(F(\alpha)\) is simply the polynomial \(x-\alpha\), but if \(\alpha\notin F\) it is not the minimal polynomial over \(F\). In general, we only have divisibility: since \(m_{\alpha,F}\in F[x]\subset E[x]\) vanishes at \(\alpha\), \(\alpha\) is algebraic over the larger subfield \(E\), and \(m_{\alpha,E}\mid m_{\alpha,F}\).
-    { #obs-min-poly-base-change }
-
-The above definition leads to the following description of simple extensions.
-
-!!! proposition "Simple Extension"
-
-    Let \(\alpha\in K/F\) and consider the evaluation homomorphism \(F[x]\to K\), \(x\mapsto\alpha\).
-    { #prop-simple-ext }
-
-    1. If \(\alpha\) is transcendental over \(F\), then the homomorphism is injective and induces the isomorphism \(F(x)\cong F(\alpha)\).
-    2. If \(\alpha\) is algebraic over \(F\) with \(d = \deg m_{\alpha,F}\), then the homomorphism induces an isomorphism of fields \(F[x]/(m_{\alpha,F})\cong F(\alpha)\). In particular \(F(\alpha) = F[\alpha]\) is finite over \(F\) with \(F\)-basis \(1,\alpha,\dots,\alpha^{d-1}\), so that \([F(\alpha):F] = d\); the degree of an algebraic element is the degree of the simple extension it generates.
-
-!!! proof
-
-    The first item is clear by definition and the universal property of field of fractions.
-
-    If \(\alpha\in K\) is algebraic, the kernel \((m_{\alpha,F})\) of the homomorphism is a nonzero prime ideal of the PID \(F[x]\), hence is a maximal ideal. Thus the induced injective homomorphism \(F[x]/(m_{\alpha,F})\to K\) is a morphism of fields. The image equals the simple extension \(F(\alpha)\): indeed, the image is a subfield of \(K\) containing \(F\) and \(\alpha\), and any such subfield must contain the image, as the image consists of polynomials with variable \(\alpha\). In particular, we have \(F(\alpha) = F[\alpha]\); the \(F\)-algebra generated by \(\alpha\) is in fact a subfield of \(K\). Moreover, the division algorithm shows that it is a finite extension of degree \(\deg(m_{\alpha,F})\), since \(1, \alpha, \cdots, \alpha^{d-1}\) is an \(F\)-basis.
-
-!!! remark
-
-    The transcendental case explains the coincidence of notations for the field of rational functions and the simple extensions. Indeed, the field of rational functions \(F(x)\) is a simple extension generated by \(x\) in \(F(x)\) itself.
-    
-    For algebraic \(\alpha\), finding an inverse of a polynomial in \(\alpha\) in \(K\) can be done by Euclidean algorithm with the minimal polynomial \(m_{\alpha,F}\); if \(f\notin(m_{\alpha,F})\), then their gcd is \(1\), and finding \(g,h\in F[x]\) with \(fg + hm_{\alpha,F} = 1\) gives the inverse \(g\) of \(f\) modulo \(m_{\alpha,F}\).
-
-!!! corollary
-
-    If \((\alpha_i)_{i\in I}\) is a family of algebraic elements of \(K/F\), then \(F(\alpha_i:i\in I) = F[\alpha_i:i\in I]\). If \(I\) is finite, then the extension is finite over \(F\).
-    { #cor-subfield-gen-by-alg-elts }
-
-!!! proof
-
-    First, suppose that \(I = \{1,2,\cdots,n\}\) is finite, and we shall use induction. If \(n = 0\), there's nothing to prove, and if \(n = 1\), this is immediate by the [proposition](#prop-simple-ext). For \(n\ge 2\), \(\alpha_n\) is algebraic over \(F(\alpha_1,\cdots,\alpha_{n-1})\) by the [base change of minimal polynomial](#obs-min-poly-base-change). Thus we have \(F(\alpha_1,\cdots,\alpha_{n-1},\alpha_n) = F(\alpha_1,\cdots,\alpha_{n-1})(\alpha_n) = F[\alpha_1,\cdots,\alpha_{n-1}][\alpha_n] = F[\alpha_1,\cdots,\alpha_n]\) by the induction hypothesis. Also, the subfield \(F(\alpha_1,\cdots,\alpha_{n-1},\alpha_n)\) is finite over \(F(\alpha_1,\cdots,\alpha_{n-1})\) by the [proposition](#prop-simple-ext), and \(F(\alpha_1,\cdots,\alpha_{n-1})\) is assumed to be finite over \(F\). Hence \(F(\alpha_1,\cdots,\alpha_n)\) is finite over \(F\) by [](#prop-field-deg-multi).
-
-    For general index sets, note that every element of a field extension \(F(\alpha_i:i\in I)\) consists of rational functions with variables in \(\alpha_i\), and every such element lies in a finitely generated subextension \(F(\alpha_{i_1},\cdots,\alpha_{i_n}) = F[\alpha_{i_1},\cdots,\alpha_{i_n}]\subset F[\alpha_i:i\in I]\).
-
-!!! corollary
-
-    An element \(\alpha\in K/F\) is algebraic iff \(F(\alpha)\) is finite over \(F\), iff \(\alpha\) is contained in some finite subextension of \(K/F\).
-    { #cor-alg-elt-char }
-
-!!! proof
-
-    If \(\alpha\) is algebraic, then \(F(\alpha)/F\) is finite as in [](#prop-simple-ext) 2. If \(F(\alpha)/F\) is finite, then it is a finite subextension of \(K/F\) containing \(\alpha\). If \(E/F\) is a finite subextension of \(K/F\) containing \(\alpha\), say of degree \(n\), then the elements \(1, \alpha, \cdots, \alpha^{n}\) are \(F\)-linearly dependent, hence there is a non-trivial polynomial \(f\in F[x]\) of degree \(\le n\) vanishing at \(\alpha\), and \(\alpha\) is algebraic over \(F\).
-
-The above results combine to a precise relation between finite and algebraic extensions.
+By the formula \(F(S)(T) = F(S\cup T)\), it is clear that finitely generated extensions are transitive.
 
 !!! proposition
 
-    An extension \(K/F\) is
-
-    1. algebraic iff it is the union of finite subextensions.
-    2. finite iff it is algebraic and finitely generated, iff it is finitely generated by algebraic elements.
-    { #prop-fin-alg-relation }
+    Every finite extension \(K/F\) is finitely generated.
 
 !!! proof
 
-    If \(K/F\) is algebraic, then it is the union of finite subextensions \(F(\alpha)/F\) (by [](#prop-simple-ext)) where \(\alpha\) runs over \(K\), and if \(K/F\) is a union of finite subextensions \(E_i/F\), then any element \(\alpha\in K\) is contained in some finite subextension, so that it is algebraic over \(F\) by the [](#cor-alg-elt-char).
+    We use induction on the degree \([K:F]\). If \([K:F] = 1\), \(K = F\) is generated by the empty set. Suppose that \([K:F] > 1\). Then there is an element \(\alpha\in K\setminus F\), so that we have chain of extensions \(F\subsetneq F(\alpha)\subset K\), where \([K:F(\alpha)] = [K:F]/[F(\alpha):F] < [K:F]\) by [](#prop-deg-multi), hence by induction hypothesis \(K\) is finitely generated over \(F(\alpha)\), which is finitely generated over \(F\); by transitivity we see that \(K\) is finitely generated over \(F\).
 
-    If \(K/F\) is finite, then it is algebraic by the previous assertion. To prove that it is finitely generated, we use induction on the degree \([K:F]\). If the degree is \(1\), it is generated by the empty set. Suppose that the degree is \(\ge 2\). Then there is an element \(\alpha\in K\setminus F\), so that it is algebraic but the degree of the minimal polynomial is \(>1\) (otherwise it must be \(x-\alpha\), so that \(\alpha\in F\)). Then \(F(\alpha)/F\) is a subextension of degree \(>1\), so that \([K:F(\alpha)] = [K:F]/[F(\alpha):F] < [K:F]\), and \(K\) is finitely generated over \(F(\alpha)\) by the induction hypothesis. It follows that \(K\) is finitely generated over \(F\).
+The converse is not necessarily true. Indeed, the field of rational functions \(F(x)\) is generated by \(x\), as the notation suggests. However, the subspace \(F[x]\) already has infinite dimension: \(1, x, x^2, \cdots\) form an \(F\)-basis. In the next section we shall provide the correct partial converse.
 
-    Suppose that \(K/F\) is algebraic and finitely generated. Then it is clearly finitely generated by algebraic elements. If it is finitely generated by algebraic elements, then it is finite by [](#cor-subfield-gen-by-alg-elts).
+<!-- As a first non-trivial example of finite extensions, we show an example of adjoining a root of a polynomial to a field.
 
-!!! corollary
+!!! example "Adjoining a Zero"
 
-    Algebraic elements of an extension \(K/F\) form a subextension.
-
-!!! proof
-
-    If \(\alpha,\beta\in K/F\) are algebraic, then the subextension \(F(\alpha,\beta)/F\) is finite by [](#prop-fin-alg-relation), so that the elements \(\alpha\pm\beta\), \(\alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some finite subextension, hence are algebraic over \(F\).
-
-!!! corollary
-
-    Let \(L/K/F\) be field extensions. Then \(L/F\) is algebraic iff both \(L/K\) and \(K/F\) are.
-
-!!! proof
-
-    By the observations [1](#obs-min-poly-indep) and [2](#obs-min-poly-base-change), we see that if \(L/F\) is algebraic then so are \(L/K\) and \(K/F\).
-
-    Suppose that both \(L/K\) and \(K/F\) are algebraic, and let \(\alpha\in L\). There is a polynomial \(x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\in K[x]\) vanishing at \(\alpha\), so that we have a chain of finite extensions \(F(a_0,\cdots,a_{n-1},\alpha)/F(a_0,\cdots,a_{n-1})/F\) (each extension is finitely generated by algebraic elements), so that \(\alpha\) is contained in a finite subextension of \(L/F\) by [](#prop-field-deg-multi), and is algebraic over \(F\). This shows that \(L/F\) is algebraic.
-
-<!-- We now introduce algebraic closures.
-
-!!! definition
-
-    A field \(K\) is said to be *algebraically closed* if every polynomial in \(K[x]\) has a zero in \(K\). An *algebraic closure* of a field \(F\) is an algebraic extension \(K/F\) which is algebraically closed.
-
-There are many proof that the field \(\bbC\) is algebraically closed (in particular, it is an algebraic closure of \(\bbR\)), using complex analysis, algebraic topology, or even Galois theory with little real analysis. In general, it is not easy to see that a field has an algebraic closure, or even an algebraically closed extension: the following proof is due to Emil Artin.
-
-!!! theorem
-
-    Any field \(F\) has an extension \(K\) which is algebraically closed. In particular, the set of algebraic elements in \(K/F\) form an algebraic closure of \(F\).
-
-!!! proof
-
-    Consider the polynomial ring \(R = F[x_f:f\in F[x],\deg(f)\ge 1]\); the variables are indexed by every nonconstant polynomial in \(F[x]\). We claim that the ideal \(I\) of \(R\) generated by the polynomials \(f(x_f)\) is proper. Indeed, if not we have an equation 
-
-    \[g_1f_1(x_{f_1}) + \cdots + g_nf_n(x_{f_n}) = 1,\]
-
-    where \(g_1, \cdots, g_n\) are elements of \(R\). Only finitely many variables arise in the equation; thus we may say that \(g_1, \cdots, g_n\) are polynomials in \(x_{f_1}, \cdots, x_{f_m}\) for some \(m\in\bbN\), which we may assume to be \(\ge n\). Then the equality is in a polynomial ring \(F[x_{f_1},\cdots,x_{f_m}]\), which is absurd. -->
+    Let \(F\) be a field, and \(f\in F[x]\) be a non-constant polynomial. Then \(f\) splits into irreducible factors, and choose one such factor \(p\). The \(F\)-algebra \(K = F[x]/(p)\) is a field as \(F[x]\) is a PID. Let \(d = \deg p\ge 1\). By the division algorithm, we see that \(1, x+(p), \cdots, x^{d-1}+(p)\) form a \(F\)-basis of \(K\), and hence \(K/F\) is finite with degree \(d\). Since \(p(x) = 0\) -->
