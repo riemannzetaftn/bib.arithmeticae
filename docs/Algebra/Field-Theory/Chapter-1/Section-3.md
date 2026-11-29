@@ -1,4 +1,4 @@
-# Section 2. Algebraic Extensions
+# Section 3. Algebraic Extensions
 
 We now introduce algebraic extensions, and relate this with finite / finitely generated extensions.
 
