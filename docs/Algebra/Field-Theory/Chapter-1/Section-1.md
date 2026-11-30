@@ -63,3 +63,16 @@ The characteristics separate fields.
     Thus the category of fields consists of disconnected components (full subcategories) for each characteristic: we denote those full subcategories by \(\Field_0\) and \(\Field_p\) for each \(p\). The above shows that \(\bbQ\) is an initial object of \(\Field_0\), and \(\bbF_p\) is an initial object of \(\Field_p\) for each \(p\). In other words, any field of characteristic \(0\) is canonically an extension of \(\bbQ\), and any field of characteristic \(p\) is canonically an extension of \(\bbF_p\).
 
 From now on, let \(K/F\) be a field extension, unless otherwise specified. We shall define various properties (and classes of such properties) of field extensions, and we say that such a property (or the class with such property) is *transitive*, if whenever \(L/K\) and \(K/F\) has the property, so is \(L/F\).
+
+We conclude the section with a basic principle, which states that divisibility and gcd is invariant when we extend the field.
+
+!!! lemma
+
+    Let \(f, g\in F[x]\), and \(K/F\) be an extension.
+
+    1. \(f\mid g\) in \(F[x]\) iff \(f\mid g\) in \(K[x]\).
+    2. \(\gcd(f,g)\) is the same in \(F[x]\) and in \(K[x]\).
+
+!!! proof
+
+    
