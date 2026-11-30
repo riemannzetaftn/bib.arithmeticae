@@ -20,7 +20,7 @@ The notes are a work in progress, and new subjects are added over time. See the 
 .
 ├── docs/                    # Site content (Markdown)
 │   ├── index.md             # Home page
-│   ├── <Area>/<Subject>/Chapter N/Section M.md
+│   ├── <Area>/<Subject>/Chapter-N/Section-M.md
 │   ├── javascripts/         # MathJax config & macros, theorem numbering, tikzcd
 │   └── stylesheets/         # Theorem boxes, tikzcd diagrams
 ├── scripts/
@@ -49,7 +49,7 @@ weight: 1
 ---
 ````
  
-Files named `Chapter N` / `Section N` get short labels in the navigation automatically.
+Folder/files named `Chapter-N` / `Section-N` get short labels in the navigation automatically.
  
 ### Mathematics
  
