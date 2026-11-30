@@ -34,6 +34,7 @@ By the formula \(F(S)(T) = F(S\cup T)\), it is clear that finitely generated ext
 !!! proposition
 
     Every finite extension \(K/F\) is finitely generated.
+    { #prop-fin-ext-fin-gen }
 
 !!! proof
 
