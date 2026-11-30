@@ -4,6 +4,7 @@ Recall that a field \(F\) is a commutative ring with \(1\neq 0\), whose every no
 
 - If \(I\) is a nonzero ideal of \(F\), let \(a\in I\setminus\{0\}\). Then for any \(b\in F\), \(b = (ba^{-1})a\in ba^{-1}I\subset I\), so that \(I = F\). Thus we see that only ideals of \(F\) are \((0)\) and \((1)\).
 - Therefore, if \(\varphi:F\to K\) is a morphism of fields (a unital ring homomorphism between the fields), then the ideal \(\varphi^{-1}((0))\) of \(F\) do not contain \(1\), hence must be \((0)\). That is, \(\varphi\) is injective, and we can identify it with the inclusion of a subfield, up to an isomorphism (i.e. by replacing the domain with its image). However, one can also replace the codomain to have a subfield; \(K\) is isomorphic to the field whose underlying set is \(F\cup(K\setminus\varphi(F))\), and whose operations are defines by regarding \(a\in F\) with \(\varphi(a)\in K\).
+    { #obs-identifying-with-subfield }
 
 In the theory of fields, we often focus on the codomain, and this leads to the following definition.
 

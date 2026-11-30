@@ -42,7 +42,7 @@ Note that if \(f\in F[x]\) is any non-constant polynomial, we can choose one of 
 
     First, \((f)\) is a maximal ideal, hence \(K\) is a field extension of \(F\). By the division algorithm, every element of \(K\) has a unique representation of \(\sum_{0\le i<d}a_i\alpha^i\) where \(a_i\in F\), so that \(K = F[\alpha] = F(\alpha)\) and the degree is \(d = \deg(f)\). The induced \(F\)-algebra homomorphism \(F[x]\to K\), \(x\mapsto\alpha\), is just the quotient map, and hence \(\alpha\) is a zero of \(f\).
 
-    Given an extension \(K/F\), the evaluation map \(F[x]\to K\) factors through to form a morphism of fields \(E\to K\), and the image of \(\bar{x} = x+(m_{\alpha,F})) is \(\alpha\). Thus the image of \(E\) in \(K\) is a subextension containing \(\alpha\), and it is the smallest among them; any extension containing \(\alpha\) must contain polynomials in \(\alpha\), which are in the image of \(E\). Thus we are done.
+    Given an extension \(K/F\), the evaluation map \(F[x]\to K\) factors through to form a morphism of fields \(E\to K\), and the image of \(\bar{x} = x+(m_{\alpha,F})\) is \(\alpha\). Thus the image of \(E\) in \(K\) is a subextension containing \(\alpha\), and it is the smallest among them; any extension containing \(\alpha\) must contain polynomials in \(\alpha\), which are in the image of \(E\). Thus we are done.
 
 !!! remark
 
@@ -94,14 +94,16 @@ The above results combine to a precise relation between finite and algebraic ext
 !!! corollary
 
     Algebraic elements of an extension \(K/F\) form a subextension.
+    { #cor-alg-elts-form-subext }
 
 !!! proof
 
-    If \(\alpha,\beta\in K/F\) are algebraic, then the subextension \(F(\alpha,\beta)/F\) is finite by [](#prop-fin-alg-relation), so that the elements \(\alpha\pm\beta\), \(\alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some finite subextension, hence are algebraic over \(F\).
+    If \(\alpha,\beta\in K/F\) are algebraic, then the subextension \(F(\alpha,\beta)/F\) is finite by [](#prop-fin-alg-relation), so that the elements \(\alpha\pm\beta\), \(\alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some finite subextension, hence are algebraic over \(F\). Clearly, every element of \(F\) is also algebraic over \(F\), hence they form a subextension.
 
 !!! corollary
 
     Let \(L/K/F\) be field extensions. Then \(L/F\) is algebraic iff both \(L/K\) and \(K/F\) are.
+    { #cor-alg-ext-transitive }
 
 !!! proof
 
@@ -121,7 +123,7 @@ Note that in an algebraically closed field \(K\), every polynomial \(f\) of degr
 
     Let \(L\) be an algebraically closed field containing a subfield \(F\). Any algebraic extension \(K/F\) embeds into \(L/F\) (i.e. there is a morphism \(K\to L\) in \(F/\Field\), or equivalently in \(\cAlg_F\)), with image lies within the algebraic elements of \(L\) over \(F\). It follows that any two algebraic closures are isomorphic.
 
-The next proof essentially inductively extend embeddings in the sense of [](#rmk-simple-ext-repn-zeros), but deal with infinite procedure by Zorn's lemma.
+The next proof essentially inductively extend embeddings in the sense of [](#rmk-simple-ext-repn-zeros), but deal with infinite procedure by Zorn's lemma. Note that the result resembles universal property, but not quite: there can be many such embeddings, and many such isomorphisms. This richness of morphisms is what makes field theory distinctive.
 
 !!! proof
 
@@ -135,7 +137,7 @@ The next proof essentially inductively extend embeddings in the sense of [](#rmk
 
 There are many proof that the field \(\bbC\) is algebraically closed (in particular, it is an algebraic closure of \(\bbR\)), using complex analysis, algebraic topology, or even Galois theory with little real analysis. In general, it is not obvious that a field has an algebraic closure, or even an algebraically closed extension: the following proof is due to Emil Artin.
 
-!!! theorem
+!!! theorem "Artin"
 
     Any field \(F\) has an extension \(K\) which is algebraically closed. In particular, the set of algebraic elements in \(K/F\) form an algebraic closure of \(F\).
 
@@ -149,4 +151,6 @@ There are many proof that the field \(\bbC\) is algebraically closed (in particu
 
     Therefore, the ideal \(I\) is contained in some maximal ideal \(\frm\); then there is a field extension \(F\to R/\frm\), and \(x_f+\frm\) is a zero of \(f\), since the associated morphism \(F[x]\to R/\frm\), \(x\mapsto x_f+\frm\), is the composition of inclusion \(F[x]\to R\), \(g(x)\mapsto g(x_f)\) and the quotient map by \(\frm\ni f(x_f)\). Hence this is a field extension of \(F\) containing all zeros of each polynomial \(F\); let us denote this by \(F_1\).
 
-    Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if the coefficient is in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_2\to\cdots\). Their direct limit 
+    Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_2\to\cdots\). At each step, by modifying the extension \(F_{n+1}\) to have \(F_n\) as a subfield as in the [observation](<Section-1.md#obs-identifying-with-subfields>), we have inclusions \(F\subset F_1\subset F_2\subset\cdots\). Then their union \(K = \cup_{i\ge 1}F_i\) is a field extension of \(F\). Every polynomial in \(K\) has finitely many terms, and the coefficients are contained in some single subfield \(F_n\). Then it has zero in \(F_{n+1}\), so that it has zero in \(K\). Therefore, \(K\) is the desired algebraically closed extension of \(F\).
+
+    The elements in \(K\) which are algebraic over \(F\) form a subextension \(\bar{F}\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any polynomial in \(\bar{F}\), it has a zero \(\alpha\in K\). It is algebraic over \(\bar{F}\), which is algebraic over \(F\), so that the extension \(\bar{F}(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in\bar{F}\), and \(f\) has a zero in \(\bar{F}\).
