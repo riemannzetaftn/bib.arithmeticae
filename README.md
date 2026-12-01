@@ -94,6 +94,17 @@ See [](<Section-1.md#ex-category>).
 ````
  
 Paths containing spaces must be wrapped in `<...>`.
+
+An empty link to a chapter or section page is filled in with its number, read from the `Chapter-N/Section-M` path:
+
+````markdown
+See [](Section-2.md).                 <!-- Section 1.2 (same chapter) -->
+See [](../Chapter-2/Section-1.md).    <!-- Section 2.1 -->
+See [](index.md).                     <!-- Chapter 1 (current chapter) -->
+See [](../Chapter-2/index.md).        <!-- Chapter 2 -->
+````
+
+To show the title as well, write the link text yourself, e.g. `[Section 1.2 (Finite Extensions)](Section-2.md)`; links with text are left unchanged.
  
 ### Unnumbered anchors
  

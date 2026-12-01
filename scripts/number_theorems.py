@@ -53,6 +53,11 @@ def parse_location(url_path):
         return None
     return {"base": m.group(1), "chapter": m.group(2), "section": int(m.group(3) or 0)}
 
+def page_label(loc):
+    """섹션/챕터 페이지 자체를 가리키는 빈 링크에 넣을 글자: "Section 1.2" / "Chapter 1"."""
+    if loc["section"]:
+        return f"Section {loc['chapter']}.{loc['section']}"
+    return f"Chapter {loc['chapter']}"
 
 def get_prefix(root, loc):
     marker = root.select_one("[data-thm-prefix]")
@@ -136,7 +141,7 @@ def main():
     for page in pages:
         if not page.root:
             continue
-        for a in page.root.select('a[href*="#"]'):
+        for a in page.root.select("a[href]"):
             if a.get_text().strip():
                 continue
             parts = urlsplit(a["href"])
@@ -145,7 +150,10 @@ def main():
             target_url = unquote(urlsplit(urljoin(page.url, a["href"])).path)
             target = by_url.get(target_url) or by_url.get(target_url.rstrip("/") + "/")
             frag = unquote(parts.fragment)
-            label = target.labels.get(frag) if target else None
+            if label is None and target and target.loc:
+                h1 = target.root.find("h1") if target.root else None
+                if not frag or (h1 is not None and h1.get("id") == frag):
+                    label = page_label(target.loc)
             if label:
                 a.string = label
                 a["data-thm-ref"] = "1"

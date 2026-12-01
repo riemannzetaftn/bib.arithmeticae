@@ -62,6 +62,27 @@ The characteristics separate fields.
 
     Thus the category of fields consists of disconnected components (full subcategories) for each characteristic: we denote those full subcategories by \(\Field_0\) and \(\Field_p\) for each \(p\). The above shows that \(\bbQ\) is an initial object of \(\Field_0\), and \(\bbF_p\) is an initial object of \(\Field_p\) for each \(p\). In other words, any field of characteristic \(0\) is canonically an extension of \(\bbQ\), and any field of characteristic \(p\) is canonically an extension of \(\bbF_p\).
 
+We introduce a special property of fields of nonzero characteristic.
+
+!!! proposition
+
+    Let \(\char(F) = p\). For \(a, b\in F\), we have \((a\pm b)^p = a^p\pm b^p\), and in particular the map \(x\mapsto x^p\) defines an endomorphism of the field \(F\).
+    { #prop-Frob-endomorphism }
+
+This is called the *Frobenius endomorphism* of \(F\).
+
+!!! proof
+
+    We have binomial expansion \((a+b)^p = \sum_{i=0}^{p}\binom{p}{i}a^ib^{p-i}\), and for \(1\le i\le p-1\) we see that \(p\mid\binom{p}{i}\); thus the middle terms vanish and we obtain \(a^p+b^p\). Since the map \(x\mapsto x^p\) clearly preserves multiplication and \(1\), it is an endomorphism of fields. For subtraction, note that if \(p\) is odd then \((-1)^p = -1\) and if \(p = 2\) then \((-1)^p = 1 = -1\) in \(F\).
+
+The following class of fields are nice in several ways; a first application will appear in [](Section 4.md).
+
+!!! definition "Perfect Field"
+
+    A field \(F\) is said to be *perfect* if it has characteristic \(0\), or if the Frobenius endomorphism is an isomorphism (equivalently, if it is surjective).
+
+For perfect fields, let us call the Frobeninus endomorphism by *Frobenius automorphism*.
+
 From now on, let \(K/F\) be a field extension, unless otherwise specified. We shall define various properties (and classes of such properties) of field extensions, and we say that such a property (or the class with such property) is *transitive*, if whenever \(L/K\) and \(K/F\) has the property, so is \(L/F\).
 
 We conclude the section with a basic principle, which states that divisibility and gcd is invariant when we extend the field.
@@ -69,10 +90,13 @@ We conclude the section with a basic principle, which states that divisibility a
 !!! lemma
 
     Let \(f, g\in F[x]\), and \(K/F\) be an extension.
+    { #lem-div-gcd-invariant }
 
     1. \(f\mid g\) in \(F[x]\) iff \(f\mid g\) in \(K[x]\).
     2. \(\gcd(f,g)\) is the same in \(F[x]\) and in \(K[x]\).
 
 !!! proof
 
-    
+    If \(f\mid g\) in \(F[x]\), then \(g = fh\) in \(F[x]\) for some \(h\in F[x]\), and hence in \(K[x]\), so that \(f\mid g\) in \(K[x]\). Suppose that \(f\mid g\) in \(K[x]\). By the division algorithm on \(F[x]\), we have unique \(q, r\in F[x]\) with \(g = qf + r\), \(\deg(r)<\deg(f)\). This is in fact the division in \(K[x]\), by uniqueness. Since \(f\mid g\) in \(K[x]\), we see that \(r = 0\) and hence \(f\mig g\) in \(F[x]\).
+
+    Let \(d = \gcd(f,g)\) in \(F[x]\). Then \(d\) divides \(f, g\) in \(F[x]\), and hence in \(K[x]\), so that \(d\) divides the gcd in \(K[x]\). Also, \(d = af+bg\) for some \(a, b\in F[x]\), so that the gcd of \(f,g\) in \(K[x]\) divides \(d\). As both gcds are monic, they are the same.
