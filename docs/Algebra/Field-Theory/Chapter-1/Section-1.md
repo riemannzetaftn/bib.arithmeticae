@@ -12,6 +12,8 @@ In the theory of fields, we often focus on the codomain, and this leads to the f
 
     When \(F\) is a subfield of a field \(K\) (i.e. a subset which is a field under inherited binary operations), we say that \(K\) is a *(field) extension* of \(F\). Similarly, we say that \(K\) is a field over \(F\), or \(K/F\) is an extension of fields.
 
+    The morphism from \(K/F\) to \(L/F\) is a morphism of \(F\)-algebras \(\varphi:K\to L\). We shall simply call this by an *\(F\)-embedding*, and denote the set of such embeddings by \(\Emb_F(K,L)\).
+
 This is more or less a morphism of fields, with emphasis on the codomain, rather than the domain or the morphism itself. Note that the intersection of subfields of a field \(F\) is again a subfield of \(F\): hence the following definition arises.
 
 !!! definition "Generated Subfield"

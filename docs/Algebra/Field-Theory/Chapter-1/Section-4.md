@@ -21,13 +21,28 @@ Then the usual laws of derivation, namely the \(F\)-linearity and the product ru
     A zero \(\alpha\) of a polynomial \(f\) is a multiple zero if and only if it is also a zero of \(f'\). Therefore, \(f\) is separable if and only if \(\gcd(f,f') = 1\).
     { #prop-sep-poly-derivative-test }
 
+In particular, this shows that extending (or restricting) the base field do not change the separability, when combined with [](<Section-1.md#lem-div-gcd-invariant>).
+
 !!! proof
 
     If \(\alpha\) is a multiple zero, then \(f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\in\bar{F}[x]\). Then \(f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(f(x) = (x-\alpha)g(x)\) for some \(g(x)\in\bar{F}[x]\), and \(f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(f(x) = (x-\alpha)^2h(x)\) as desired.
 
     If \(\gcd(f,f')\neq 1\), take an irreducible factor \(g\) of the gcd. Then any zero of \(g\) (which exists in the algebraic closure) is a zero of both \(f\) and \(f'\), hence a multiple zero of \(f\), and \(f\) is not separable. Conversely, if \(f\) is not separable, then there is a multiple zero \(\alpha\), which is also a zero of \(f'\). Then \(m_{\alpha,F}\) divides both \(f\) and \(f'\), so that \(\gcd(f,f')\neq 1\).
 
-This gives interesting results for irreducible polynomials.
+Determining separability reduces to irreducible ones.
+
+!!! proposition
+
+    Distinct monic irreducible polynomials do not have common zeros. Therefore, a polynomial is separable if and only if its monic irreducible factors are distinct and separable.
+    { #prop-sep-into-irred-factors }
+
+!!! proof
+
+    Let \(f, g\) be two different monic irreducible polynomials. Then they are non-associate and hence \(\gcd(f,g) = 1\). If \(\alpha\) is a common zero, then \(m_{\alpha,F}\) divides both \(f\) and \(g\), which is a contradiction.
+
+    Let \(f = a\prod_{i=1}^{n}p_i\) be the factorization into monic irreducibles. If \(f\) is separable, then \(p_i\)'s are distinct, for otherwise a zero of \(p_i = p_j\) is a multiple zero. Also, each \(p_i\) must be separable, for otherwise its multiple zero is a multiple zero of \(f\). Conversely, if \(p_i\)'s are distinct and separable, then there's no multiple zero of \(f\) by the first assertion.
+
+Then the derivative criterion tells which irreducible polynomials are separable.
 
 !!! proposition
 
@@ -35,7 +50,7 @@ This gives interesting results for irreducible polynomials.
     { #prop-irred-sep-condition }
 
     1. If \(f\) is not separable, then \(\char(F) = p\) for some prime \(p\).
-    2. If \(\char(F) = p\), there exist unique \(k\in\bbZ_{\ge0}\) and \(g\in F[x]\) which is irreducible and separable, such that \(f(x) = g(x^{p^k})\). In this case, every zero of \(f\) has multiplicity \(p^k\). In particular, \(f\) is separable iff \(k = 0\), iff \(f\) is not a polynomial in \(x^p\).
+    2. If \(\char(F) = p\), there exist unique \(k\in\bbZ_{\ge0}\) and \(g\in F[x]\) which is irreducible and separable, such that \(f(x) = g(x^{p^k})\). In this case, every zero of \(f\) has the same multiplicity \(p^k\). In particular, \(f\) is separable iff \(k = 0\), iff \(f\) is not a polynomial in \(x^p\).
 
 !!! proof
 
@@ -45,7 +60,11 @@ This gives interesting results for irreducible polynomials.
 
     Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) in \(\bar{F}\), where all \(\alpha_i\) are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(\bar{F}\) is algebraically closed, there is some \(\beta_i\in\bar{F}\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p_k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
 
-If the base field is perfect, the above do not happen.
+!!! definition
+
+    In 2 of the above proposition, the degree \(\deg(g)\), which is the number of distinct zeros of \(f\), is called the *separable degree* of \(f\) and denoted by \(\deg_s(f)\). The number \(p^k\) is called the *inseparable degree* of \(f\), and denoted by \(\deg_i(f)\).
+
+Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f) = \deg(f)\) and \(\deg_i(f) = 1\) if the characteristic is \(0\).
 
 !!! corollary
 
@@ -54,3 +73,29 @@ If the base field is perfect, the above do not happen.
 !!! proof
 
     If \(F\) has characteristic \(0\), then we are done by [](#prop-irred-sep-condition). If it has characteristic \(p\), then let us write an irreducible polynomial \(f\) as \(g(x^{p^k})\) with \(g\) separable. Writing \(g(x) = \sum_{i=0}^{n}a_ix^i\), we see that each \(a_i\) is \(p^k\)-th power of some \(b_i\in F\), since the powering by \(p^k\) is \(k\)-times composition of the Frobenius automorphism. Then \(f(x) = \sum_{i=0}^{n}b_i^{p^k}x^{ip^k} = \left(\sum_{i=0}^{n}b_ix^i\right)^{p^k}\), hence if \(k\ge 1\), \(f\) is not irreducible; thus we must have \(k = 0\) and \(f\) is separable.
+    
+    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(X^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in\bar{F}\), then \(X^p-a = (X-b)^p\). It is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
+    
+    The second assertion follows from the first and [](#prop-sep-into-irred-factors).
+
+Now we introduce the separable extensions.
+
+!!! definition "Separable Element / Extension"
+
+    An element \(\alpha\in K/F\) is called *separable* (or *separably algebraic*) if it is algebraic over \(F\) and the minimal polynomial \(m_{\alpha,F}\) is separable. The extension \(K/F\) is called *seprable* (or *seprably algebraic*) if every element of \(K\) is separable over \(F\).
+
+Observe that if \(E/F\) is a subextension, then by [](Section-3.md#obs-min-poly-base-change), \(m_{\alpha,E}\mid m_{\alpha,F}\). Thus if \(\alpha\) is separable over \(F\), then it is separable over \(E\). In particular, if \(K/F\) is separable, then so are \(K/E\) and \(E/F\) (the latter is clear from [](Section-3.md#obs-min-poly-indep)).
+
+The nature of finite separable extensions is captured by the following property.
+
+!!! theorem
+
+    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F]\), and this equals \([K:F]\) if and only if \(K/F\) is separable. In general, an extension is separable if and only if it is union of finite separable subextensions.
+
+!!! proof
+
+    We use induction on the degree \([K:F]\). If the degree is \(1\), then there is nothing to prove; the extension is always separable, as minimal polynomials are linear. Suppose that \([K:F]\ge 2\), and choose an element \(\alpha\in K\setminus F\). Then the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\), by [](<Section-3.md#rmk-simple-ext-repn-zeros>). Each such embedding has at most \([K:F(\alpha)]\) distinct extensions to \(K\to\bar{F}\); since extensions of different embeddings are different, we see that there are at most \([K:F(\alpha)]\deg_s(m_{\alpha,F})\le[K:F(\alpha)][F(\alpha):F] = [K:F]\) embeddings of extensions.
+
+    Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable. If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
+
+    Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are finite and separable. Conversely, suppose that TBU
