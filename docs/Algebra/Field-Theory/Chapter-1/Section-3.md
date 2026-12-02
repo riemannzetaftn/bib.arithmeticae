@@ -156,3 +156,79 @@ Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a sub
     Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_3\to\cdots\). At each step, by modifying the extension \(F_{n+1}\) to have \(F_n\) as a subfield as in the [observation](<Section-1.md#obs-identifying-with-subfield>), we have inclusions \(F\subset F_1\subset F_2\subset\cdots\). Then their union \(K = \cup_{i\ge 1}F_i\) is a field extension of \(F\). Every polynomial in \(K\) has finitely many terms, and the coefficients are contained in some single subfield \(F_n\). Then it has zero in \(F_{n+1}\), so that it has zero in \(K\). Therefore, \(K\) is the desired algebraically closed extension of \(F\).
 
     The elements in \(K\) which are algebraic over \(F\) form a subextension \(\bar{F}\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any polynomial in \(\bar{F}\), it has a zero \(\alpha\in K\). It is algebraic over \(\bar{F}\), which is algebraic over \(F\), so that the extension \(\bar{F}(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in\bar{F}\), and \(f\) has a zero in \(\bar{F}\).
+
+
+<!-- 
+블로그 저장소를 불러와서 Field Theory 쪽 파일을 살펴보겠습니다.
+
+지금 저장소 파일을 다 읽었고, 깨진 링크와 매크로 정의를 한 번 더 기계적으로 확인한 뒤 정리해서 알려드리겠습니다.
+
+Field-Theory 폴더의 Section 1~4를 전부 읽고 확인했습니다(최신 커밋 fdd3f9b 기준). 파일은 수정하지 않았습니다. 아래 줄 번호는 각 파일의 현재 줄입니다. Section 3의 Minimal Polynomial 정의(L17~19)는 그대로 둬도 되고, 고칠 곳은 그 뒤부터입니다.
+
+## 고칠 때 반복해서 나오는 패턴
+
+1. **푸시포워드를 써야 하는 곳.** 아직 `f∈F[x]`를 `K[x]`나 `F̄[x]`의 원소처럼 쓰는 곳이 많습니다. `ι_*f`로 바꿔야 합니다.
+2. **원소와 부분체 표기.** `α∈K∖F`, `a∈F`는 `ι(F)` 기준으로, subextension의 원소 `α∈E`는 `φ(α)∈K` 기준으로 써야 합니다.
+3. **"union of subextensions", "contained in some subextension".** subextension이 이제 F-embedding `E→K`이므로 "상(image)들의 합집합"이나 "K의 부분체"로 다시 써야 합니다.
+
+## Section 3 (Minimal Polynomial 이후)
+
+- **L23 (obs-min-poly-indep).** "E/F가 K/F의 subextension이고 α∈E"라는 서술이 옛 정의 그대로입니다. `F→E→K`(E→K는 단사)에서 "α가 대수적 ⇔ φ(α)가 대수적, 최소다항식 동일"로 일반화해야 합니다. 이 관찰을 cor-alg-ext-transitive와 Section 4가 계속 인용하므로 `F→K→L` 탑에도 적용되는 꼴로 써두는 게 좋습니다.
+- **L25 (obs-min-poly-base-change).** `m_{α,F}∈F[x]⊂E[x]`가 포함관계를 가정합니다. `m_{α,E} ∣ ι_*m_{α,F}`로 바꾸고, `α∉F`는 `α∉ι(F)`로 바꿉니다.
+- **L32~45 (prop-simple-ext).**
+  - 증명 끝의 "any extension containing α"는 "ι(F)와 α를 포함하는 K의 부분체"로 고칩니다.
+  - 이 명제 안에서 K가 `F[x]/(f)`와 ambient 확대 두 가지 뜻으로 쓰입니다. 하나를 E 등으로 바꾸는 편이 좋습니다.
+  - L74에서 `[](#prop-simple-ext) 2`라고 참조하는데, 명제에 번호 2가 붙어 있지 않습니다.
+- **L58 (cor-subfield-gen-by-alg-elts).** `F[α_i]`는 `ι(F)[α_i]`로 쓰면 됩니다. 표기만 손보면 되고 증명 구조는 유효합니다.
+- **L69~74 (cor-alg-elt-char).** "contained in some finite subextension"을 "어떤 유한 F-embedding `φ:E→K`의 상에 들어 있다"로 바꿉니다. 증명 셋째 경우는 `α=φ(β)`로 놓고 `f(β)=0`에서 `f(α)=0`을 이끌어야 합니다.
+- **L82 (prop-fin-alg-relation 1).** "union of finite subextensions"를 "K는 ι(F)를 포함하는 유한 부분체들의 합집합"으로 바꿔야 합니다. L88과 L90의 증명 문장도 같이 고칩니다.
+- **L94~99 (cor-alg-elts-form-subext).** "Clearly, every element of F is algebraic"은 `ι(F)`의 원소로 바꿉니다. 결론은 "대수적 원소 전체는 ι(F)를 포함하는 K의 부분체"로 씁니다.
+- **L101~110 (cor-alg-ext-transitive).** 이 부분을 가장 많이 고쳐야 합니다.
+  - 탑이 `F→K→L`이므로 `a_i∈K`는 `ι'(a_i)∈L`로 옮겨야 합니다.
+  - `F(a_0,…,a_{n-1},α)`는 L 안의 부분체입니다. 다항식도 `ι'_*`로 보내야 합니다.
+  - 앞 절반(L108)은 관찰 1·2를 `F→K→L` 꼴로 쓰게 됩니다.
+- **L120~123 (prop-alg-closure-weak-universal).** "L is an algebraically closed field containing a subfield F"를 "대수적으로 닫힌 확대 `φ:F→L`"로 바꿉니다.
+- **L129 (같은 명제의 증명, Zorn 부분).** poset의 `(E,φ)`는 "ι(F)를 포함하는 K의 부분체 E와 F-embedding `φ:E→L`"로 명시해야 합니다.
+- **L135 (같은 명제의 증명, 전사성).**
+  - `f=φ_*f (since φ preserves F)`가 성립하지 않게 됩니다. `ι_{K*}f`가 K[x]에서 분해되고, `φ∘ι_K=ι_L`이므로 `ι_{L*}f=∏(x−φ(α_i))`가 되도록 써야 합니다.
+  - 같은 줄의 "unique factorization of L"은 `L[x]`의 오타입니다.
+- **L152 (Artin 증명, 아이디얼이 proper임을 보이는 부분).** 영점을 "inductively adjoin"할 때 `f_2, f_3, …`는 이미 확대된 체로 보낸 푸시포워드에서 기약인수를 골라야 합니다. 지금 문장은 `f_i`가 F 위에서 그대로 쓰입니다.
+- **L156 (Artin 증명, 체인 부분).** `[observation](<Section-1.md#obs-identifying-with-subfield>)`가 **깨진 링크**입니다. Section 1에서 그 관찰이 사라졌습니다. 이 폴더에서 깨진 내부 링크는 이것 하나뿐입니다. 두 가지 방법이 있습니다.
+  - 단사 사상의 체인 `F→F_1→F_2→⋯`의 direct limit(colimit)을 K로 잡습니다. 이게 새 정의와 더 잘 맞고 "부분체로 만들기" 절차가 필요 없어집니다. 그 경우 L156 뒷부분의 "계수가 어떤 F_n에 들어 있다"는 "어떤 F_n의 상에 들어 있다"로 바꿉니다.
+  - 아니면 관찰을 Section 1에 복원합니다.
+
+## Section 4 (전체가 남아 있음)
+
+- **L7~9 (separable polynomial 정의).**
+  - "in F̄"는 선택한 `ι:F→F̄`에 대해 `ι_*f∈F̄[x]`로 써야 합니다.
+  - 대수적 폐포를 바꿔도 같은 결과임은 "F-동형이 존재한다"로 정당화합니다.
+  - L9의 `f=φ_*f factors as a∏(x−φ(α_i))`는 성립하지 않습니다. `φ∘ι_E=ι_{F̄}`를 이용해 `ι_{F̄*}f`로 써야 합니다.
+- **L17.** 도함수가 확대에서 불변이라는 문장은 `(ι_*f)'=ι_*(f')`로 명시합니다.
+- **L19~30, L24 (derivative test).** 증명의 `f(x)=(x−α)²g(x)`는 `ι_*f`에 대한 식입니다. L24의 "extending (or restricting) the base field"는 "임의의 확대 ι에 대해 f 분리 ⇔ ι_*f 분리"로 바꿔야 합니다. 부분체로 제한한다는 개념은 더 이상 그대로 쓸 수 없습니다.
+- **L36, L41 (prop-sep-into-irred-factors).** "공통 영점"은 "임의의 확대에서의 공통 영점"으로 명시합니다.
+- **L61 (prop-irred-sep-condition 증명).** `f(x)=∏(x−β_i)^{p_k}`는 `p^k`의 오타입니다. "factorization in F[x] into linear factors"는 `F̄[x]`입니다. 푸시포워드 `ι_*`도 필요합니다.
+- **L77 (perfect 체 corollary).** `a∈F`가 p제곱이 아니라는 조건과 `b^p=ι(a)`(b∈F̄)를 구분해서 씁니다.
+- **L61, L75 (Frobenius 적용).** Frobenius를 `F̄[x]`나 `F[x]` 위에서 `(x−β)^{p^k}=x^{p^k}−β^{p^k}`처럼 씁니다. 그런데 Section 1의 prop-Frob-endomorphism은 "체 F"에 대해서만 서술돼 있습니다. 새 정의와는 무관한 기존 gap입니다. 그 명제를 "표수 p인 가환환"으로 일반화하면 해결됩니다.
+- **L85.** `seprable`, `seprably`는 오타입니다.
+- **L89~92 (obs-sep-sub-and-union, obs-sep-base-change).**
+  - 관찰 1은 `φ:E→K`에서 `φ(α)`에 대해 쓰고, "union of separable subextensions"는 K의 부분체들의 합집합으로 바꿉니다.
+  - 관찰 2는 `m_{α,E} ∣ φ_*m_{α,F}`로 바꿉니다. 이때 "분리다항식의 약수는 분리다항식"이라는 사실을 씁니다. 이 사실은 어디에도 명시돼 있지 않습니다.
+- **L96~135 (finite 확대의 embedding 개수 명제).** 아직 미완성입니다(L134에 "TBU").
+  - 진술의 "L any algebraically closed field containing F"는 "대수적으로 닫힌 확대 L"로 바꿉니다.
+  - 일반화(동형 `φ:F→F'`와 `F'⊂L`)는 "임의의 사상 `φ:F→L`(L은 대수적으로 닫힘)에 대해 `ψι=φ`인 `ψ:K→L`의 개수"로 쓰는 편이 더 간단합니다. 그러면 L130의 E와 `φ`/`ϕ` 혼용도 정리됩니다.
+  - tikzcd 두 개(L104~110, L120~128)의 `no head` 선은 "포함"을 뜻합니다. `ι`, `ι_α` 등이 붙은 화살표로 바꿔야 합니다.
+  - L113의 `F')`는 괄호가 짝이 안 맞습니다. L117의 "K=F"는 "ι가 동형"이고, L118의 `α∈K∖F`는 `α∈K∖ι(F)`입니다.
+  - L134 이후 마무리 순서는 다음과 같습니다.
+    1. `φ_1:F(α)→L`의 개수는 `φ_*m_{α,F}`의 서로 다른 영점 수입니다. rmk-simple-ext-repn-zeros를 쓰며, 이 값은 `deg_s(m_{α,F}) ≤ [F(α):F]`입니다.
+    2. 등호는 α가 분리원소일 때만 성립합니다.
+    3. 각 `φ_1`은 귀납법으로 K까지 최대 `[K:F(α)]`가지로 확장됩니다.
+    4. 등호 ⇐ 방향은 임의의 α를 잡고 obs-sep-base-change와 귀납법을 씁니다.
+    5. 등호 ⇒ 방향은 대우로 증명합니다. 분리 아닌 원소 α를 골라야 합니다. α가 분리원소이고 K/F(α)가 분리라는 것만으로는 K/F가 분리라는 결론이 안 나오기 때문입니다.
+  - 주석 처리된 L137~150에 이 논증의 옛 버전이 있으니 옮겨 쓴 뒤 지우면 됩니다.
+- **본문에 아직 없는 것.** 주석 블록 마지막 문단의 "K/F가 분리 ⇔ 유한 분리 부분확대들의 합집합"은 지금 본문에 없습니다. 쓸 때 "합집합"은 K의 부분체들의 합집합으로 써야 합니다.
+
+## 참고 (이미 고친 부분에서 보인 것)
+
+- Section 2의 prop-fin-ext-fin-gen 증명(L41)에 `[K(α):K]>1`이 있습니다. `[F(α):F]>1`이어야 합니다. 같은 줄의 `α∈K∖F`는 `K∖ι(F)`입니다.
+- 모두 고친 뒤 `Chapter-1/index.md`의 "Warning: this is going under revision…" 문구를 지우시면 됩니다.
+-->
