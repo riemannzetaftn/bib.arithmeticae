@@ -121,7 +121,8 @@ The nature of finite separable extensions is captured by the following property.
             \begin{tikzcd}
                 K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &L \arrow[dd,no head]\\
                 \\
-                F(\alpha) \arrow[rr,"\phi"{description}]\arrow[dd, no head] & &E \arrow[dd,no head]
+                F(\alpha) \arrow[rr,"\phi"{description}]\arrow[dd, no head] & &E \arrow[dd,no head]\\
+                \\
                 F \arrow[rr,"\varphi"{description}] & &F'
             \end{tikzcd}
         ```
