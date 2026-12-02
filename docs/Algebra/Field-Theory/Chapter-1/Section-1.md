@@ -3,18 +3,13 @@
 Recall that a field \(F\) is a commutative ring with \(1\neq 0\), whose every nonzero element is invertible (w.r.t multiplication). We have the following basic observations.
 
 - If \(I\) is a nonzero ideal of \(F\), let \(a\in I\setminus\{0\}\). Then for any \(b\in F\), \(b = (ba^{-1})a\in ba^{-1}I\subset I\), so that \(I = F\). Thus we see that only ideals of \(F\) are \((0)\) and \((1)\).
-- Therefore, if \(\varphi:F\to K\) is a morphism of fields (a unital ring homomorphism between the fields), then the ideal \(\varphi^{-1}((0))\) of \(F\) do not contain \(1\), hence must be \((0)\). That is, \(\varphi\) is injective, and we can identify it with the inclusion of a subfield, up to an isomorphism (i.e. by replacing the domain with its image, which is a subring of a field and hence is a subfield). However, one can also replace the codomain to have a subfield; \(K\) is isomorphic to the field whose underlying set is \(F\cup(K\setminus\varphi(F))\), and whose operations are defines by regarding \(a\in F\) with \(\varphi(a)\in K\).
-    { #obs-identifying-with-subfield }
-
-In the theory of fields, we often focus on the codomain, and this leads to the following definition.
+- Therefore, if \(\varphi:F\to K\) is a morphism of fields (a unital ring homomorphism between the fields), then the ideal \(\varphi^{-1}((0))\) of \(F\) do not contain \(1\), hence must be \((0)\). That is, \(\varphi\) is injective.
 
 !!! definition "Field Extension"
 
-    When \(F\) is a subfield of a field \(K\) (i.e. a subset which is a field under inherited binary operations), we say that \(K\) is a *(field) extension* of \(F\). Similarly, we say that \(K\) is a field over \(F\), or \(K/F\) is an extension of fields.
+    Let \(F\) be a field. A *field extension* is a morphism of fields \(\iota:F\to K\). A morphism of field extensions of \(F\), from \(\iota:F\to K\) to \(\iota':F\to K'\) is a morphism of \(F\)-algebras \(\vaprhi:K\to K'\), in which case \(\iota\) is called a *subextension* of \(\iota'\). That is, the field extensions of \(F\) form the under category \(F/\Field\).
 
-    The morphism from \(K/F\) to \(L/F\) is a morphism of \(F\)-algebras \(\varphi:K\to L\). We shall simply call this by an *\(F\)-embedding*, and denote the set of such embeddings by \(\Emb_F(K,L)\).
-
-This is more or less a morphism of fields, with emphasis on the codomain, rather than the domain or the morphism itself. Note that the intersection of subfields of a field \(F\) is again a subfield of \(F\): hence the following definition arises.
+When the morphism \(\iota\) is obvious from the context, we say that \(K\) is an extension of \(F\), \(K/F\) is an extension of \(F\), or \(K\) is a field over \(F\) (it is unfortunate they form under category although we call them by fields over \(F\)).
 
 !!! definition "Generated Subfield"
 
