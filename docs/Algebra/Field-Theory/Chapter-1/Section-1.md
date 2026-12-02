@@ -7,7 +7,7 @@ Recall that a field \(F\) is a commutative ring with \(1\neq 0\), whose every no
 
 !!! definition "Field Extension"
 
-    Let \(F\) be a field. A *field extension* is a morphism of fields \(\iota:F\to K\). A morphism of field extensions of \(F\), from \(\iota:F\to K\) to \(\iota':F\to K'\) is a morphism of \(F\)-algebras \(\varphi:K\to K'\), in which case \(\iota\) is called a *subextension* of \(\iota'\). That is, the field extensions of \(F\) form the under category \(F/\Field\).
+    Let \(F\) be a field. A *field extension* is a morphism of fields \(\iota:F\to K\). A *morphism of field extensions of \(F\)*, also called an *\(F\)-embedding*, from \(\iota:F\to K\) to \(\iota':F\to K'\) is a morphism of \(F\)-algebras \(\varphi:K\to K'\). If such morphism exists, then \(\iota\) is called a *subextension* of \(\iota'\) via \(\varphi\). That is, the field extensions of \(F\) form the under category \(F/\Field\).
 
 When the morphism \(\iota\) is obvious from the context, we also say that \(K\) is an extension of \(F\), \(K/F\) is the field extension, or \(K\) is a field over \(F\) (it is unfortunate they form under category although we call them by fields over \(F\)).
 
@@ -82,7 +82,7 @@ The following class of fields are nice in several ways; a first application will
 
 For perfect fields, we call the Frobeninus endomorphism by the *Frobenius automorphism*.
 
-From now on, let \(K/F\) be a field extension, unless otherwise specified. We shall define various properties (and classes of such properties) of field extensions, and we say that such a property (or the class with such property) is *transitive*, if whenever \(\iota:F\to K\) and \(\iota':K\to L\) has the property, so is their composite \(\iota'\circ\iota:F\to L\).
+From now on, let \(\iota:F\to K\) be a field extension, unless otherwise specified. We shall define various properties (and classes of such properties) of field extensions, and we say that such a property (or the class with such property) is *transitive*, if whenever \(\iota:F\to K\) and \(\iota':K\to L\) has the property, so is their composite \(\iota'\circ\iota:F\to L\).
 
 In studying fields, polynomials over those fields are central, and we introduce one definition.
 

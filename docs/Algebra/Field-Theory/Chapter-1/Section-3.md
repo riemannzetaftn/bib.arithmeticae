@@ -4,9 +4,9 @@ We now introduce algebraic extensions, and relate this with finite / finitely ge
 
 !!! definition "Zero"
 
-    Let \(\alpha\in K/F\), and \(f\in F[x]\subset K[x]\) be a polynomial. Then \(f(\alpha)\) denotes the image of \(f\) under the evaluation homomorphism \(K[x]\to K\), \(x\mapsto\alpha\). If \(f(\alpha) = 0\), we say that \(\alpha\) is a *zero* of \(f\), or that \(f\) *vanishes* at \(\alpha\).
+    Let \(\alpha\in K/F\), and \(f\in F[x]\) be a polynomial. Then \(f(\alpha)\) denotes the image of \(\iota_\ast f\) under the evaluation homomorphism \(K[x]\to K\), \(x\mapsto\alpha\). If \(f(\alpha) = 0\), we say that \(\alpha\) is a *zero* of \(f\), or that \(f\) *vanishes* at \(\alpha\).
 
-Note that the composition \(F[x]\subset K[x]\to K\) is the universal \(F\)-algebra morphism sending \(x\) to \(\alpha\in K\). Thus \(f(\alpha) = 0\) if and only if \(f\) is in the kernel of this universal morphism. Also, recall that \(f(\alpha) = 0\) iff \((x-\alpha)\mid f\) in \(K[x]\), by the division algorithm.
+Note that the composition \(F[x]\to K[x]\to K\) is the universal \(F\)-algebra morphism sending \(x\) to \(\alpha\in K\). Thus \(f(\alpha) = 0\) if and only if \(f\) is in the kernel of this universal morphism. Also, recall that \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm.
 
 !!! definition "Algebraic Elements / Extensions"
 
