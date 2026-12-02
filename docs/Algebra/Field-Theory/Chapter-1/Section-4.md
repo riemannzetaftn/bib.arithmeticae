@@ -110,11 +110,27 @@ The nature of finite separable extensions is captured by the following property.
     ```
     where the number is independent of \(L\), and equals \([K:F]\) iff \(K/F\) is separable.
 
-    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the embedding has image inside \(\bar{F'}\subset L\) by [](<Section-3.md#prop-alg-closure-weak-universal>) and [](<Section-3.md#thm-Artin-alg-closure>). Thus we may replace \(L\) by \(\bar{F'}\) inside \(L\), and any two algebraic closures are \(F'\)-isomorphic, hence the number is independent of the choice of \(L\).
+    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the embedding has image inside the algebraic closure of \(F'\) in \(L\) by [](<Section-3.md#prop-alg-closure-weak-universal>) and [](<Section-3.md#thm-Artin-alg-closure>). Thus we may replace \(L\) by the algebraic closure of \(F') inside \(L\), and as any two algebraic closures are \(F'\)-isomorphic, the number is regardless of the choice of \(L\).
 
-    Then we prove the inequality and the equality when \(K/F\) is separable, by induction on the degree. If \([K:F] = 1\), then \(K = F\), hence there is only one lifting, so the inequality and moreover the equality holds. If \([K:F] > 1\), take \(\alpha\in K\setminus F\). Then the lifting of \(\varphi\) to \(\phi:F(\alpha)\to L\) corresponds to the zeros of \(\varphi_\ast m_{\alpha,F}\) in \(L\) by [](Section-3.md#rmk-simple-ext-repn-zeros); there are at most \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) of them, and the number equals \([F(\alpha):F]\) if \(K/F\) is separable. Moreover, each such lifting has at most \([K:F(\alpha)]\) liftings \(K\to L\), by induction hypothesis, as \([K:F(\alpha)]<[K:F]\) and \(\phi\) induces an isomorphism from \(F(\alpha)\) to its image in \(L\), an algebraically closed field containing the image. The number equals \([K:F(\alpha)]\) when \(K/F\) is separable, since then \(K/F(\alpha)\) is also separable by [observation 2](#obs-sep-base-change). Combining them, we see that there are at most \([K:F(\alpha)]\cdot[F(\alpha):F] = [K:F]\) liftings of \(\varphi\) to \(\psi:K\to L\); note that any such embedding is obtained by a lifting of some \(\phi:F(\alpha)\to L\), namely, \(\phi = \psi|_{F(\alpha)}\). Moreover, if \(K/F\) is separable then the number equals \([K:F]\).
+    Then we prove the inequality by induction on the degree.
+    
+    - If \([K:F] = 1\), then \(K = F\), hence there is only one lifting, so the inequality holds.
+    - If \([K:F] > 1\), take \(\alpha\in K\setminus F\). Consider the following tower of liftings: 
 
-    If \(\alpha\in K\) is not separable, then \(\varphi_\ast m_{\alpha,F}\) has less zeros in \(L\) then the degree \([F(\alpha):F]\); thus there are \(<[F(\alpha):F]\) liftings of \(\varphi\) to \(F(\alpha)\), and each such lifting admits at most \([K:F(\alpha)]\) liftings to \(K\to L\). Since every lifting of \(\varphi\) to \(K\to L\) is obtained in this way, we see that there are less than \([K:F]\) liftings, proving the only if direction.
+        ```tikzcd
+            \begin{tikzcd}
+                K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &L \arrow[dd,no head]\\
+                \\
+                F(\alpha) \arrow[rr,"\phi"{description}]\arrow[dd, no head] & &E \arrow[dd,no head]
+                F \arrow[rr,"\varphi"{description}] & &F'
+            \end{tikzcd}
+        ```
+
+        We first lift \(\varphi\) to \(\phi\). Specifically, we find an embedding \(F(\alpha)\to L\), and let \(E\) be the image of this map, so that \(\phi\) is the induced isomorphism. Then we lift such \(\phi\) to \(\psi\), where \(L\) is an algebraically closed field containing \(E\). Every lifting \(\psi\) of \(\varphi\) is obtained in this way, since we may take \(E = \psi(F(\alpha))\) and \(\phi = \psi|_{F(\alpha)}^{\psi(F(\alpha))}\). Moreover, if \(\psi_1\) and \(\psi_2\) are obtained by lifting two different liftings \(\phi_1, \phi_2\) from \(F(\alpha)\) to \(E_1, E_2\), then \(\psi_1\neq\psi_2\); they are not the same on the subfield \(F(\alpha)\).
+
+        Therefore, the set of liftings \(\psi\) is a disjoint union of the set of liftings of \(\phi\), where \(\phi\) runs over all liftings of \(\varphi:F(\alpha)\to E\) for some \(E\).
+
+        Now we count those liftings. The number of \(\phi\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\) in \(L\), which is the number of zeros of \(m_{\alpha,F}\) in an algebraic closure of \(F\); TBU
 
 
 <!-- !!! theorem
