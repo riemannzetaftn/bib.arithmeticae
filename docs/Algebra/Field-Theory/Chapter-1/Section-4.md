@@ -95,15 +95,42 @@ Observe that if \(E/F\) is a subextension, then by [](Section-3.md#obs-min-poly-
 
 The nature of finite separable extensions is captured by the following property.
 
-!!! theorem
+!!! proposition
+
+    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to L\) where \(L\) is any algebraically closed field containing \(F\) is independent of \(L\). The number is at most \([K:F]\), and the equality holds if and only if \(K/F\) is separable.
+
+!!! proof
+
+    We prove a slightly more general statement. Let \(\varphi:F\to F'\) be an isomorphism of fields. Then there are at most \([K:F]\) embeddings \(\psi:K\to L\) (called liftings) making the following diagram commutative: 
+
+    ```tikzcd
+        \begin{tikzcd}
+            K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &L \arrow[dd,no head]\\
+            \\
+            F \arrow[rr,"\varphi"{description}] & &F'
+        \end{tikzcd}
+    ```
+    where the number is independent of \(L\), and equals \([K:F]\) iff \(K/F\) is separable.
+
+    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the embedding has image inside \(\bar{F'}\subset L\) by [](<Section-3.md#prop-alg-closure-weak-universal>) and [](<Section-3.md#thm-Artin-alg-closure>). Thus we may replace \(L\) by \(\bar{F'}\) inside \(L\), and any two algebraic closures are \(F'\)-isomorphic, hence the number is independent of the choice of \(L\).
+
+    Then we prove the inequality and the equality when \(K/F\) is separable, by induction on the degree. If \([K:F] = 1\), then \(K = F\), hence there is only one lifting, so the inequality and moreover the equality holds. If \([K:F] > 1\), take \(\alpha\in K\setminus F\). Then the lifting of \(\varphi\) to \(\phi:F(\alpha)\to L\) corresponds to the zeros of \(\varphi_\ast m_{\alpha,F}\) in \(L\) by [](Section-3.md#rmk-simple-ext-repn-zeros); there are at most \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) of them, and the number equals \([F(\alpha):F]\) if \(K/F\) is separable. Moreover, each such lifting has at most \([K:F(\alpha)]\) liftings \(K\to L\), by induction hypothesis, as \([K:F(\alpha)]<[K:F]\) and \(\phi\) induces an isomorphism from \(F(\alpha)\) to its image in \(L\), an algebraically closed field containing the image. The number equals \([K:F(\alpha)]\) when \(K/F\) is separable, since then \(K/F(\alpha)\) is also separable by [observation 2](#obs-sep-base-change). Combining them, we see that there are at most \([K:F(\alpha)]\cdot[F(\alpha):F] = [K:F]\) liftings of \(\varphi\) to \(\psi:K\to L\); note that any such embedding is obtained by a lifting of some \(\phi:F(\alpha)\to L\), namely, \(\phi = \psi|_{F(\alpha)}\). Moreover, if \(K/F\) is separable then the number equals \([K:F]\).
+
+    If \(\alpha\in K\) is not separable, then \(\varphi_\ast m_{\alpha,F}\) has less zeros in \(L\) then the degree \([F(\alpha):F]\); thus there are \(<[F(\alpha):F]\) liftings of \(\varphi\) to \(F(\alpha)\), and each such lifting admits at most \([K:F(\alpha)]\) liftings to \(K\to L\). Since every lifting of \(\varphi\) to \(K\to L\) is obtained in this way, we see that there are less than \([K:F]\) liftings, proving the only if direction.
+
+
+<!-- !!! theorem
 
     Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F]\), and this equals \([K:F]\) if and only if \(K/F\) is separable. In general, an extension is separable if and only if it is union of finite separable subextensions.
 
 !!! proof
 
-    We use induction on the degree \([K:F]\). If the degree is \(1\), then there is nothing to prove; the extension is always separable, as minimal polynomials are linear. Suppose that \([K:F]\ge 2\), and choose an element \(\alpha\in K\setminus F\). Then the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\), by [](<Section-3.md#rmk-simple-ext-repn-zeros>). Each such embedding has at most \([K:F(\alpha)]\) distinct extensions to \(K\to\bar{F}\); since extensions of different embeddings are different, we see that there are at most \([K:F(\alpha)]\deg_s(m_{\alpha,F})\le[K:F(\alpha)][F(\alpha):F] = [K:F]\) embeddings of extensions.
+    We use induction on the degree \([K:F]\). To avoid delicacy regarding identification, we slightly generalize the statement: given an isomorphism of fields \(\varphi:F\to F'\), and a finite extension \(K/F\), there is at most \([K:F]\) liftings \(\psi:K\to\bar{F'}\), and the equality holds iff \(K/F\) is separable. Here, the lifting means a morphism making the following diagram commutative:
 
-    Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable. If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
+    
+    Then our theorem follows by taking \(\varphi = \id_F\). If the degree is \(1\), then there is nothing to prove; the extension is always separable, as minimal polynomials are linear, and the lifting is unique. Suppose that \([K:F]\ge 2\), and choose an element \(\alpha\in K\setminus F\). Then the number of liftings \(F(\alpha)\to\bar{F'}\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\) in \(\bar{F'}\), by [](<Section-3.md#rmk-simple-ext-repn-zeros>), which is at most \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) and the equality holds iff \(\alpha\) is separable over \(F\). Each such lifting has at most \([K:F(\alpha)]\) distinct extensions to \(K\to\bar{F'}\) by the induction hypothesis, as \([K:F(\alpha)] < [K:F]\). since extensions of different embeddings are different, we see that there are at most \([K:F(\alpha)]\deg_s(m_{\alpha,F})\le[K:F(\alpha)][F(\alpha):F] = [K:F]\) embeddings of extensions.
 
-    Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are separable by the [observation 1](#obs-sep-sub-and-union). Conversely, if \(K/F\) is union of finite separable subextensions, then it is separable by the same [observation](#obs-sep-sub-and-union).
+    Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable by the [observation 2](#obs-sep-base-change). If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
+
+    Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are separable by the [observation 1](#obs-sep-sub-and-union). Conversely, if \(K/F\) is union of finite separable subextensions, then it is separable by the same [observation](#obs-sep-sub-and-union). -->
 
