@@ -150,6 +150,7 @@ def main():
             target_url = unquote(urlsplit(urljoin(page.url, a["href"])).path)
             target = by_url.get(target_url) or by_url.get(target_url.rstrip("/") + "/")
             frag = unquote(parts.fragment)
+            label = target.labels.get(frag) if target else None
             if label is None and target and target.loc:
                 h1 = target.root.find("h1") if target.root else None
                 if not frag or (h1 is not None and h1.get("id") == frag):

@@ -77,7 +77,7 @@ This is called the *Frobenius endomorphism* of \(F\).
 
     We have binomial expansion \((a+b)^p = \sum_{i=0}^{p}\binom{p}{i}a^ib^{p-i}\), and for \(1\le i\le p-1\) we see that \(p\mid\binom{p}{i}\); thus the middle terms vanish and we obtain \(a^p+b^p\). Since the map \(x\mapsto x^p\) clearly preserves multiplication and \(1\), it is an endomorphism of fields. For subtraction, note that if \(p\) is odd then \((-1)^p = -1\) and if \(p = 2\) then \((-1)^p = 1 = -1\) in \(F\).
 
-The following class of fields are nice in several ways; a first application will appear in [](Section 4.md).
+The following class of fields are nice in several ways; a first application will appear in [](Section-4.md).
 
 !!! definition "Perfect Field"
 
@@ -99,6 +99,6 @@ We conclude the section with a basic principle, which states that divisibility a
 
 !!! proof
 
-    If \(f\mid g\) in \(F[x]\), then \(g = fh\) in \(F[x]\) for some \(h\in F[x]\), and hence in \(K[x]\), so that \(f\mid g\) in \(K[x]\). Suppose that \(f\mid g\) in \(K[x]\). By the division algorithm on \(F[x]\), we have unique \(q, r\in F[x]\) with \(g = qf + r\), \(\deg(r)<\deg(f)\). This is in fact the division in \(K[x]\), by uniqueness. Since \(f\mid g\) in \(K[x]\), we see that \(r = 0\) and hence \(f\mig g\) in \(F[x]\).
+    If \(f\mid g\) in \(F[x]\), then \(g = fh\) in \(F[x]\) for some \(h\in F[x]\), and hence in \(K[x]\), so that \(f\mid g\) in \(K[x]\). Suppose that \(f\mid g\) in \(K[x]\). By the division algorithm on \(F[x]\), we have unique \(q, r\in F[x]\) with \(g = qf + r\), \(\deg(r)<\deg(f)\). This is in fact the division in \(K[x]\), by uniqueness. Since \(f\mid g\) in \(K[x]\), we see that \(r = 0\) and hence \(f\mid g\) in \(F[x]\).
 
     Let \(d = \gcd(f,g)\) in \(F[x]\). Then \(d\) divides \(f, g\) in \(F[x]\), and hence in \(K[x]\), so that \(d\) divides the gcd in \(K[x]\). Also, \(d = af+bg\) for some \(a, b\in F[x]\), so that the gcd of \(f,g\) in \(K[x]\) divides \(d\). As both gcds are monic, they are the same.

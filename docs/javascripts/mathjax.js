@@ -168,6 +168,7 @@ window.MathJax = {
       Ob: "{\\rm Ob}",
       Fun: "{\\rm Fun}",
       End: "{\\rm End}",
+      Emb: "{\\rm Emb}",
       Aut: "{\\rm Aut}",
       Set: "{\\sf Set}",
       poSet: "{\\sf poSet}",

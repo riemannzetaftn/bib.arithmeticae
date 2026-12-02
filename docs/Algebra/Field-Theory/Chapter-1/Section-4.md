@@ -84,6 +84,13 @@ Now we introduce the separable extensions.
 
     An element \(\alpha\in K/F\) is called *separable* (or *separably algebraic*) if it is algebraic over \(F\) and the minimal polynomial \(m_{\alpha,F}\) is separable. The extension \(K/F\) is called *seprable* (or *seprably algebraic*) if every element of \(K\) is separable over \(F\).
 
+The following observations are immediate: let \(E/F\) be a subextension of a separable extension \(K/F\).
+
+- From the [observation 1](<Section-3.md#obs-min-poly-indep>), we see that if \(\alpha\in E\), then the minimal polynomial over \(F\) is the same in \(E\) or \(K\), hence any subextension of a separable extension \(K/F\) is also separable. Conversely, this argument shows that any union of separable subextensions is also separable.
+    { #obs-sep-sub-and-union }
+- From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in K\), \(m_{\alpha,E}\mid m_{\alpha,F}\), so that \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
+    { #obs-sep-base-change }
+
 Observe that if \(E/F\) is a subextension, then by [](Section-3.md#obs-min-poly-base-change), \(m_{\alpha,E}\mid m_{\alpha,F}\). Thus if \(\alpha\) is separable over \(F\), then it is separable over \(E\). In particular, if \(K/F\) is separable, then so are \(K/E\) and \(E/F\) (the latter is clear from [](Section-3.md#obs-min-poly-indep)).
 
 The nature of finite separable extensions is captured by the following property.
@@ -98,4 +105,5 @@ The nature of finite separable extensions is captured by the following property.
 
     Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable. If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
 
-    Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are finite and separable. Conversely, suppose that TBU
+    Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are separable by the [observation 1](#obs-sep-sub-and-union). Conversely, if \(K/F\) is union of finite separable subextensions, then it is separable by the same [observation](#obs-sep-sub-and-union).
+
