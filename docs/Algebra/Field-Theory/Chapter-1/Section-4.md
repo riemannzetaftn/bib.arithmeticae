@@ -91,8 +91,6 @@ The following observations are immediate: let \(E/F\) be a subextension of a sep
 - From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in K\), \(m_{\alpha,E}\mid m_{\alpha,F}\), so that \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
     { #obs-sep-base-change }
 
-Observe that if \(E/F\) is a subextension, then by [](Section-3.md#obs-min-poly-base-change), \(m_{\alpha,E}\mid m_{\alpha,F}\). Thus if \(\alpha\) is separable over \(F\), then it is separable over \(E\). In particular, if \(K/F\) is separable, then so are \(K/E\) and \(E/F\) (the latter is clear from [](Section-3.md#obs-min-poly-indep)).
-
 The nature of finite separable extensions is captured by the following property.
 
 !!! proposition
