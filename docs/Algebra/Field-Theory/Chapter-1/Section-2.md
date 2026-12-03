@@ -27,7 +27,7 @@ Here comes the second finiteness condition.
 
 !!! definition "Finitely Generated Extension"
 
-    The extension \(K/F\) is said to be *finitely generated*, or \(K\) is *finitely generated over \(F\)* if \(K = F(S)\) for some finite set \(S\). In particular, if \(S\) is a singleton, we say that \(K = F(S)\) is a *simple extension*.
+    The extension \(K/F\) is said to be *finitely generated*, or \(K\) is *finitely generated over \(F\)* if \(K = F(S)\) for some finite subset \(S\) of \(K\). In particular, if \(S\) is a singleton, we say that \(K = F(S)\) is a *simple extension*.
 
 By the formula \(F(S)(T) = F(\iota'(S)\cup T)\) following [](<Section-1.md#def-gen-subfield>), it is clear that finitely generated extensions are transitive.
 
