@@ -105,3 +105,5 @@ Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is 
     If \(g\mid f\) in \(F[x]\), then \(f = gh\) for some \(h\in F[x]\), and hence \(\iota_\ast f = (\iota_\ast g)(\iota_\ast h)\), so that \(\iota_\ast f\mid\iota_\ast g\). Suppose that \(\iota_\ast f\mid\iota_\ast g\). By the division algorithm on \(F[x]\), we have unique \(q, r\in F[x]\) with \(f = qg + r\), \(\deg(r)<\deg(g)\). Then \(\iota_\ast f = (\iota_\ast q)(\iota_\ast g) + \iota_\ast r\) where \(\deg(\iota_\ast r) = \deg(r) < \deg(g) = \deg(\iota_\ast g)\), so that by uniqueness of division in \(K[x]\), \(\iota_\ast r = 0\) and hence \(r = 0\).
 
     Let \(d = \gcd(f,g)\) and \(d' = \gcd(\iota_\ast f,\iota_\ast g)\). Then \(\iota_\ast d \mid \iota_\ast f, \iota_\ast g\), so that \(\iota_\ast d\mid d'\). Also, \(d = af+bg\) for some \(a, b\in F[x]\), so that \(d\mid(\iota_\ast a)(\iota_\ast f)+(\iota_\ast b)(\iota_\ast g) = \iota_\ast d\). Since both \(\iota_\ast d\) and \(d'\) are monic, we see that they are equal.
+
+<!-- direct limit of fields -->
