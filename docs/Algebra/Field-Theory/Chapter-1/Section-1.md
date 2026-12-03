@@ -9,7 +9,7 @@ Recall that a field \(F\) is a commutative ring with \(1\neq 0\), whose every no
 
     Let \(F\) be a field. A *field extension* is a morphism of fields \(\iota:F\to K\). A *morphism of field extensions of \(F\)*, also called an *\(F\)-embedding*, from \(\iota:F\to K\) to \(\iota':F\to K'\) is a morphism of \(F\)-algebras \(\varphi:K\to K'\). If such morphism exists, then \(\iota\) is called a *subextension* of \(\iota'\) via \(\varphi\). That is, the field extensions of \(F\) form the under category \(F/\Field\).
 
-When the morphism \(\iota\) is obvious from the context, we also say that \(K\) is an extension of \(F\), \(K/F\) is the field extension, or \(K\) is a field over \(F\) (it is unfortunate they form under category although we call them by fields over \(F\)).
+When the morphism \(\iota\) is obvious from the context, we also say that \(K\) is an extension of \(F\), \(K/F\) is the field extension, or \(K\) is a field over \(F\) (it is unfortunate they form under category although we call them by fields over \(F\)). The Hom-sets in this category will be denoted by \(\Emb_F(K,L)\), to avoid confusion with the morphisms of \(F\)-algebras.
 
 !!! definition "Generated Subfield"
 
@@ -90,7 +90,7 @@ In studying fields, polynomials over those fields are central, and we introduce 
 
     If \(\iota:F\to K\) is an extension of fields, then the induced map \(F[x]\to K[x]\), given by applying \(\iota\) to coefficients, is denoted by \(\iota_\ast\).
 
-Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is an inclusion of subfields, then \(\iota_\ast\) is an inclusion of subring. We conclude the section with a basic principle, which states that divisibility and gcd is invariant when we extend the field.
+Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is an inclusion of a subfield, then \(\iota_\ast\) is an inclusion of a subring. We conclude the section with a basic principle, which states that divisibility and gcd is invariant when we extend the field.
 
 !!! lemma
 
