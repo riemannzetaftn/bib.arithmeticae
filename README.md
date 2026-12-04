@@ -1,7 +1,5 @@
 # Bibliotheca Arithmeticae
  
-[![Documentation](https://github.com/riemannzetaftn/bib.arithmeticae/actions/workflows/docs.yml/badge.svg)](https://github.com/riemannzetaftn/bib.arithmeticae/actions/workflows/docs.yml)
- 
 **A blog dedicated to number theory** — a record of my studies in mathematics, built with [Zensical](https://zensical.org) and published on GitHub Pages.
  
 🔗 **https://riemannzetaftn.github.io/bib.arithmeticae/**
@@ -11,30 +9,6 @@
 ## About
  
 I am an undergraduate student in the Department of Mathematics at KAIST, with a particular interest in analytic number theory. This site collects my notes on the background material needed to understand the deeper results of number theory. The aim is to reinterpret standard theories carefully and fill in the details often left out of the literature.
- 
-The notes are a work in progress, and new subjects are added over time. See the site for the current table of contents.
- 
-## Repository Structure
- 
-````
-.
-├── docs/                    # Site content (Markdown)
-│   ├── index.md             # Home page
-│   ├── <Area>/<Subject>/Chapter-N/Section-M.md
-│   ├── javascripts/         # MathJax config & macros, theorem numbering, tikzcd
-│   └── stylesheets/         # Theorem boxes, tikzcd diagrams
-├── scripts/
-│   ├── gen_nav.py           # Builds the nav in zensical.toml from front-matter `weight`
-│   ├── cite.py              # Resolves [@key] citations against references.bib
-│   ├── tikzcd_fence.py      # SuperFences custom fence: ```tikzcd → inline SVG
-│   ├── render_tikzcd.py     # Renders tikzcd blocks to SVG (needs TeX + dvisvgm)
-│   ├── tikzcd_preamble.tex  # LaTeX preamble used for diagrams
-│   └── number_theorems.py   # Numbers definitions/theorems in the built HTML
-├── tikzcd/                  # Cached SVGs of rendered diagrams (content-hashed)
-├── references.bib           # Bibliography (BibTeX)
-├── zensical.toml            # Site configuration
-└── .github/workflows/docs.yml
-````
  
 ## Writing Conventions
  
@@ -67,22 +41,6 @@ Use admonitions (or collapsible `???` blocks) with one of the types `definition`
 ````
  
 All environments share one counter, numbered by chapter (e.g. *Definition 1.3*), continuing across sections of the same chapter.
- 
-### Choosing an environment
- 
-Whether a fact is numbered depends on how it is used later, not on how elementary it is.
- 
-| Role | Criterion | Form |
-|---|---|---|
-| Background | Checked once, then used silently everywhere (e.g. field morphisms are injective) | Plain prose / bullet observation, ending with the convention it justifies; optionally an [unnumbered anchor](#unnumbered-anchors) |
-| Tool | Invoked at specific points in later proofs | `proposition`, `lemma`, `corollary` |
-| Goal | The result a section or chapter is aiming at | `theorem` (one or two per chapter) |
- 
-- Checks that a definition is well-defined stay as unnumbered prose right after the definition.
-- **Proposition** is the default for a standalone fact; **lemma** is a step split off mainly to prove something else; **corollary** follows from the result just before it with no new idea.
-- Several small facts that are used together go into one environment as numbered items, cited as e.g. *Proposition 1.4 (2)*.
-- `example` is for concrete instances, not for general statements that need a proof.
-- A claim that needs an argument should not hide in a bullet without one.
  
 ### Cross-references
  
@@ -146,34 +104,5 @@ Write a `tikzcd` fenced block (it also works inside admonitions):
 \end{tikzcd}
 ```
 ````
- 
+
 Diagrams are rendered to SVG once and cached in `tikzcd/` by a hash of their source. They follow the theme's text color, including dark mode.
- 
-## Building Locally
- 
-````bash
-pip install zensical pybtex beautifulsoup4
- 
-python scripts/gen_nav.py              # update navigation
-PYTHONPATH=scripts zensical serve      # preview at http://localhost:8000
-````
- 
-To render new diagrams locally (optional; CI does this too), install TeX Live with `tikz-cd` and `dvisvgm`, then run:
- 
-````bash
-python scripts/render_tikzcd.py        # render missing diagrams
-python scripts/render_tikzcd.py --prune  # delete unused SVGs
-````
- 
-> `cite.py` and the "last updated" step modify `docs/*.md` in place, so they are meant to run only in CI.
- 
-## Deployment
- 
-Every push to `main` triggers the GitHub Actions workflow, which:
- 
-1. Checks for unrendered `tikzcd` diagrams; if any, installs TeX, renders them, and commits the SVGs back (`[skip ci]`).
-2. Resolves citations from `references.bib`.
-3. Appends a *Last updated* date to each page from its git history.
-4. Generates the navigation and builds the site with Zensical.
-5. Numbers theorem environments in the built HTML.
-6. Deploys to GitHub Pages.
