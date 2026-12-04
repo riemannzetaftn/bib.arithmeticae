@@ -148,16 +148,16 @@ The proof is a tedious check.
 
     We first check that the structures are well-defined.
 
-    - If \(k, k'\) are \(\ge i, j\), then take \(k"\ge k, k'\), so that 
+    - If \(k, k'\) are \(\ge i, j\), then take \(k''\ge k, k'\), so that 
 
         \begin{align*}
-            \varphi_{kk"}(\varphi_{ik}(a_i)+\varphi_{jk}(a_j)) &= \varphi_{kk"}(\varphi_{ik}(a_i)) + \varphi_{kk"}(\varphi_{jk}(a_j))\\
-            &= \varphi_{ik"}(a_i) + \varphi_{jk"}(a_j)\\
-            &= \varphi_{k'k"}(\varphi_{ik'}(a_i)) + \varphi_{k'k"}(\varphi_{jk'}(a_j))\\
-            &= \varphi_{k'k"}(\varphi_{ik'}(a_i)+\varphi_{jk'}(a_j))
+            \varphi_{kk''}(\varphi_{ik}(a_i)+\varphi_{jk}(a_j)) &= \varphi_{kk''}(\varphi_{ik}(a_i)) + \varphi_{kk''}(\varphi_{jk}(a_j))\\
+            &= \varphi_{ik''}(a_i) + \varphi_{jk''}(a_j)\\
+            &= \varphi_{k'k''}(\varphi_{ik'}(a_i)) + \varphi_{k'k''}(\varphi_{jk'}(a_j))\\
+            &= \varphi_{k'k''}(\varphi_{ik'}(a_i)+\varphi_{jk'}(a_j))
         \end{align*}
 
-        since \(\varphi_{kk"}\) and \(\varphi_{k'k"}\) are morphisms of fields, hence preserves the addition. Thus \(\varphi_{ik}(a_i)+\varphi_{jk}(a_j)\sim\varphi_{ik'}(a_i)+\varphi_{jk'}(a_j)\), and the addition is well-defined.
+        since \(\varphi_{kk''}\) and \(\varphi_{k'k''}\) are morphisms of fields, hence preserves the addition. Thus \(\varphi_{ik}(a_i)+\varphi_{jk}(a_j)\sim\varphi_{ik'}(a_i)+\varphi_{jk'}(a_j)\), and the addition is well-defined.
     - The commutativity of addition is clear from the commutativity of addition in \(F_k\).
     - Let us prove the associativity of addition. Given \(i,j,k\), choose \(l'\ge i, j\) and \(l\ge l', k\), so that \(l\ge i, j, k\). Then we have 
 
