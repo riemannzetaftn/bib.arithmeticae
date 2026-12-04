@@ -131,6 +131,7 @@ We conclude with the construction of direct limits.
 !!! proposition "Direct Limits of Fields"
 
     Let \(((F_i)_{i\in I},(\varphi_{ij})_{i,j\in I, i\le j})\) be a directed system of fields over the directed set \((I,\le)\). Consider the direct limit 
+    { #prop-direct-lim-fields }
     
     \[F = \varinjlim_{I}F_i = \left(\bigsqcup_{i\in I}F_i\right)\big/\sim\]
     
