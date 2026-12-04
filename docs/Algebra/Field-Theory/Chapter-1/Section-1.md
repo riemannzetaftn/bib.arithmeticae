@@ -228,3 +228,96 @@ The proof is a tedious check.
     - It preserves the unit, since \(\varphi(1) = \varphi([(1_{F_i},i)]) = \varphi(\iota_i(1_{F_i})) = \iota'_i(1_{F_i}) = 1_{F'}\).
 
     Since it is a fortiori unique as a function, it is the unique morphism of cones of fields. This completes the proof.
+
+
+<!--
+Field-Theory Section 1~4를 최신 커밋(42284ef) 기준으로 다시 읽었습니다. 파일은 수정하지 않았고, 아래 줄 번호는 현재 파일 기준입니다.
+
+현재 Section 1 정의(L10)에서 subextension은 "F→K'의 상 ι'(F)를 포함하는 K'의 부분체 E, 그리고 F→E는 ι'를 제한한 사상"과 같습니다. 그래서 주석에서 "subextension은 F-embedding이니 상(image)이나 φ(α)로 바꾸라"고 한 항목은 모두 필요 없어졌습니다. 남는 수정은 다음 세 경우뿐입니다.
+
+- **탑의 둘째 사상이 포함이 아닌 경우:** `L/K/F`, `F→E→K`처럼 일반 사상으로 이어지는 곳.
+- **푸시포워드가 빠진 경우:** `ι_*f`를 써야 하는데 `f`로 쓴 곳.
+- **F와 ι(F)를 구분하지 않은 경우:** `F`를 `ι(F)`로 써야 하는 곳.
+
+## 이제 고칠 필요가 없는 항목 (주석에서 지우면 됩니다)
+
+- Section 3 cor-alg-elt-char (L69~75): "finite subextension에 들어 있다"는 지금 정의로 그대로 맞습니다.
+- Section 3 prop-fin-alg-relation (L80~92): "union of finite subextensions"는 K의 부분체들의 합집합이라 그대로 됩니다.
+- Section 3 cor-alg-elts-form-subext (L94~100): 이미 `ι(F)`로 고쳐져 있습니다.
+- Section 3 prop-alg-closure-weak-universal의 진술 (L123): 이미 "algebraically closed extension `ι:F→L`"로 고쳐져 있습니다.
+- Section 3 Zorn poset (L130): `E/F`가 K/F의 subextension이면 곧 ι(F)를 포함하는 K의 부분체이므로 그대로 둬도 됩니다.
+- Section 4 obs-sep-sub-and-union (L89): 그대로 맞습니다. "union of separable subextensions"도 마찬가지입니다.
+- 주석 끝의 "K/F 분리 ⇔ 유한 분리 subextension들의 합집합": "부분체들의 합집합으로 쓰라"는 주의는 필요 없습니다. 다만 이 진술은 아직 본문에 없으니 나중에 추가해야 합니다.
+
+## 여전히 고쳐야 하는 곳
+
+### Section 2
+- **L45 (prop-fin-ext-fin-gen 증명):**
+  - `[K(α):K] > 1`은 `[F(α):F] > 1`의 오타입니다.
+  - `α∈K∖F`는 `α∈K∖ι(F)`로 바꿉니다.
+
+### Section 3
+- **L30 (prop-adjoining-zero 1):** "contains a zero α of F"는 "of f"의 오타입니다.
+- **L111 (cor-alg-ext-transitive, 뒷부분):** 범위가 줄었지만 아직 고쳐야 합니다.
+  - 계수 `a_i`는 K의 원소인데, `F(a_0,…,a_{n-1},α)`는 L 안의 부분체입니다. 그래서 `F(ι'(a_0),…,ι'(a_{n-1}),α)`로 쓰거나, Section 1의 공식 `F(S)(T)=F(ι'(S)∪T)`를 써서 `E=F(a_0,…)⊂K`를 잡고 `E(α)⊂L`로 써야 합니다.
+  - α가 대수적임을 보이는 다항식도 `ι'_*`로 보낸 것이어야 합니다.
+  - "`ι'(a_i)`가 F 위에서 대수적"이라는 근거로 관찰 1을 인용하면 됩니다.
+  - L109(앞부분)는 관찰 1·2가 이미 일반 탑으로 쓰여 있어서 그대로 됩니다.
+- **L117 (algebraically closed 정의):** "every polynomial"을 "every nonconstant polynomial"로 고칩니다. 새 정의와는 무관한 기존 문제입니다.
+- **L136 (prop-alg-closure-weak-universal, 전사성 부분):**
+  - `f=∏(x−α_i)`는 `ι_{K*}f`에 대한 식입니다.
+  - `f = φ_*f (since φ preserves F)`는 성립하지 않습니다. `φ∘ι_K = ι_L`이므로 `φ_*(ι_{K*}f) = ι_{L*}f = ∏(x−φ(α_i))`로 써야 합니다.
+  - "unique factorization of L"은 `L[x]`의 오타입니다.
+  - L134의 `f(φ(α)) = φ(f(α))`도 같은 등식 `φ∘ι_K=ι_L`로 정당화된다는 한마디를 덧붙이면 좋습니다.
+- **L153 (Artin 증명, 아이디얼이 proper임을 보이는 부분):**
+  - 영점을 귀납적으로 붙일 때, i번째 단계에서는 이미 확대된 체로 보낸 `f_i`의 푸시포워드에서 기약인수를 골라 붙여야 합니다.
+  - 마지막의 "each `f(α_i)` is 0"은 "`f_i(α_i)=0`"입니다.
+- **L157 (Artin 증명, 체인 부분):** `[observation](<Section-1.md#obs-identifying-with-subfield>)`는 여전히 깨진 링크입니다. Section 1에 그 앵커가 없습니다.
+  - Section 1 끝에 Direct Limits 명제가 생겼으니, `K = lim→ F_n`과 표준 사상 `ι_n:F_n→K`로 쓰는 것이 자연스럽습니다.
+  - 그러면 "계수가 어떤 F_n에 들어 있다"는 "다항식이 어떤 `g∈F_n[x]`의 `ι_{n*}g`이다"로 바뀌고, g의 영점을 F_{n+1}에서 찾아 K로 보내면 됩니다.
+- **L159 (Artin 증명, 마지막 문단):** "any polynomial in F̄"를 "any nonconstant polynomial in F̄[x]"로 고칩니다. subextension 부분은 그대로 둬도 됩니다.
+
+### Section 4
+- **L7 (separable polynomial 정의):** "in F̄"와 "factorization in F̄[x]"는 고정한 `ι:F→F̄`에 대한 `ι_*f`로 써야 합니다.
+- **L9 (F̄ 대신 다른 분해체를 써도 된다는 설명):**
+  - `E=F(α_i)`를 subextension이라 부르는 것은 이제 괜찮습니다.
+  - `f = φ_*f`는 성립하지 않습니다. `φ_*(ι_{E*}f)=ι_{F̄*}f`로 써야 합니다.
+  - E가 유한이라는 인용은 prop-fin-alg-relation보다 cor-subfield-gen-by-alg-elts가 정확합니다.
+- **L17:** "확대해도 도함수가 불변"이라는 문장은 `(ι_*f)' = ι_*(f')`로 명시합니다.
+- **L21~30 (prop-sep-poly-derivative-test):**
+  - "a zero α of f"가 어느 확대에서의 영점인지 밝혀야 합니다.
+  - 증명의 `f(x)=(x−α)²g(x)`는 `ι_*f`에 대한 식입니다.
+  - L24의 "extending (or restricting) the base field"는 "임의의 확대 ι에 대해 f가 분리 ⇔ `ι_*f`가 분리"로 바꿉니다.
+- **L36, L41 (prop-sep-into-irred-factors):** "common zeros"를 "임의의 확대에서의 공통 영점"으로 명시합니다.
+- **L61 (prop-irred-sep-condition 증명):**
+  - `ι_*`가 필요합니다.
+  - `p_k`는 `p^k`의 오타입니다.
+  - "factorization in F[x]"는 F̄[x]의 오타입니다.
+- **L61, L75 (Frobenius 사용):** 다항식환 위에서 Frobenius를 씁니다. 그런데 Section 1의 prop-Frob-endomorphism(L82)은 체에 대해서만 서술돼 있습니다. 새 정의와 무관한 기존 gap이고, 그 명제를 "표수 p인 가환환"으로 일반화하면 해결됩니다.
+- **L77 (perfect 체 corollary):**
+  - `b^p = a`는 `b^p = ι(a)`로 써야 합니다.
+  - `(X−b)^p`는 F̄[x]에서의 식입니다.
+  - 대문자 X와 소문자 x가 섞여 있습니다.
+- **L85:** `seprable`, `seprably`는 오타입니다.
+- **L91 (obs-sep-base-change):** 이 항목은 아직 남아 있습니다. E가 부분체여도 F→E는 포함이 아니기 때문입니다.
+  - `m_{α,E} ∣ m_{α,F}`는 `m_{α,E} ∣ ι_{E*}m_{α,F}`로 고칩니다.
+  - 근거로 두 사실이 필요한데, 본문 어디에도 명시돼 있지 않습니다.
+    - 분리다항식의 푸시포워드는 분리다항식이다(L24를 고친 뒤의 내용).
+    - 분리다항식의 약수는 분리다항식이다.
+- **L96~134 (finite 확대의 embedding 개수 명제):** 주석 내용이 그대로 적용됩니다.
+  - L98: "algebraically closed field containing F"는 "대수적으로 닫힌 확대 L"로 바꿉니다.
+  - 일반화는 "`φ:F→L`(L은 대수적으로 닫힘)에 대해 `ψ∘ι=φ`인 ψ의 개수"로 쓰는 편이 간단합니다. 그러면 F′와 E가 필요 없어지고, φ/ϕ를 섞어 쓴 것도 정리됩니다.
+  - tikzcd(L104~110, L120~128)의 `no head` 선은 ι가 붙은 화살표로 바꿉니다.
+  - L113: `F')`는 괄호가 짝이 안 맞습니다.
+  - L117: "K = F"는 "ι가 동형"으로 바꿉니다.
+  - L118: `α∈K∖F`는 `α∈K∖ι(F)`로 바꿉니다.
+  - L134: TBU 이후 마무리 순서(주석의 1~5)는 그대로 쓸 수 있습니다.
+  - 주석 처리된 옛 증명(L146)이 인용하는 `rmk-simple-ext-repn-zeros`는 존재하지 않는 앵커입니다. 옮겨 쓸 때 `prop-adjoining-zero`로 바꿔야 합니다.
+
+## 정의와 무관하게 이번에 보인 것
+- **Section 1 L125 (lem-div-gcd-invariant 증명):**
+  - "so that `ι_*f ∣ ι_*g`"와 "Suppose that `ι_*f ∣ ι_*g`"의 나눗셈 방향이 반대입니다. 둘 다 `ι_*g ∣ ι_*f`여야 합니다.
+- **Section 1 L127 (같은 증명):** "`d ∣ (ι_*a)(ι_*f)+…`"는 `d' ∣ …`의 오타입니다.
+- **Section 1 L16:** `\sqrt(2)`는 `\sqrt{2}`의 오타입니다.
+- **마무리:** 모두 고친 뒤 `Chapter-1/index.md`의 "Warning: this is going under revision…" 문구를 지우면 됩니다. Section 3 끝의 주석 블록도 위 내용으로 바꾸면 됩니다.
+-->
