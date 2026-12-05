@@ -5,6 +5,7 @@ We now introduce algebraic extensions, and relate this with finite / finitely ge
 !!! definition "Zero"
 
     Let \(\alpha\in K/F\), and \(f\in F[x]\) be a polynomial. Then \(f(\alpha)\) denotes the image of \(\iota_\ast f\) under the evaluation homomorphism \(K[x]\to K\), \(x\mapsto\alpha\). If \(f(\alpha) = 0\), we say that \(\alpha\) is a *zero* of \(f\), or that \(f\) *vanishes* at \(\alpha\).
+    { #def-zero }
 
 - The composition \(F[x]\to K[x]\to K\) is the universal \(F\)-algebra morphism sending \(x\) to \(\alpha\in K\), and \(f(\alpha) = 0\) if and only if \(f\) is in the kernel of this universal morphism.
 - Suppose that \(\varphi:K\to L\) is an \(F\)-embedding. Then \(\alpha\in K\) is a zero of \(f\) iff \(\varphi(\alpha)\in L\) is a zero of \(f\); indeed, the composition \(F[x]\to K\xrightarrow{\varphi}L\) is the universal morphism of \(F\)-algebras sending \(x\) to \(\varphi(\alpha)\), and as \(\varphi\) is injective it preserves kernels.
@@ -158,7 +159,7 @@ We now introduce algebraic closures.
 
 !!! definition
 
-    A field \(K\) is said to be *algebraically closed* if every nonconstant polynomial in \(K[x]\) has a zero in \(K\). An *algebraic closure* of a field \(F\), denoted by \(\bar{F}\), is an algebraic extension \(K/F\) which is algebraically closed.
+    A field \(K\) is said to be *algebraically closed* if every nonconstant polynomial in \(K[x]\) has a zero in \(K\). An *algebraic closure* of a field \(F\), denoted by \(\overline{F}\), is an algebraic extension \(K/F\) which is algebraically closed.
 
 Note that in an algebraically closed field \(K\), every polynomial \(f\) of degree \(n\ge 1\) has \(n\) roots, when counted with multiplicity. Indeed, if \(\alpha\) is a zero of \(f\), then \((x-\alpha)\mid f\), and the quotient \(g(x) = f(x)/(x-\alpha)\) is also a polynomial, which is either constant or has a root. By inducting on degree we observe that \(f\) splits completely into linear factors. The important property of these field is the following.
 
@@ -175,30 +176,30 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
 
     By Zorn's lemma, there is a maximal element \((E,\varphi)\), and we claim that \(E = K\). If not, there is some \(\alpha\in K\setminus E\), and \(E(\alpha)\) is a subextension of \(K\), where \(\alpha\) is algebraic over \(F\) and hence over \(E\). The polynomial \(m_{\alpha,E}\in E[x]\) is sent to \(\varphi_\ast m_{\alpha,E}\in L[x]\), which has a zero in \(L\) since \(L\) is algebraically closed. Thus there is an extension of \(\varphi\) to \(E(\alpha)\), which sends \(\alpha\) to some zero of \(\varphi_\ast m_{\alpha,E}\). Since \(E\subsetneq E(\alpha)\), this contradicts the maximality of \((E,\varphi)\); thus we must have \(E = K\), and the proof is complete.
 
-    For any such \(F\)-embedding \(\varphi:K\to L\), it is clear that if \(\alpha\in K\), it is algebraic over \(F\), so that \(f(\alpha) = 0\) for some nonzero \(f\in F[x]\); then it follows that \((\iota'_\ast f)(\varphi(\alpha)) = (\varphi_\ast(\iota_\ast f))(\varphi(\alpha)) = \varphi((\iota_\ast f)(\alpha)) = \varphi(0) = 0\) (as \(\varphi\) is a ring homomorphism), and the image lies within the algebraic elements.
+    For any such \(F\)-embedding \(\varphi:K\to L\), it is clear that if \(\alpha\in K\), it is algebraic over \(F\), and its image is also algebraic over \(F\) by the observation following [](#def-zero). Thus the image lies within algebraic elements of \(L\).
 
-    Let \(K, L\) be two algebraic closures of \(F\). Then there is an \(F\)-embedding \(\varphi:K\to L\), and we claim that this is surjective. If \(\alpha\in L\), it is algebraic over \(F\). Let \(f\) be its minimal polynomial over \(F\). Then \(f\in F[x]\) splits completely into linear factors as \(\iota_\ast f = \prod_{i=1}^{n}(x-\alpha_i)\) in \(K[x]\). Thus we see that \(\iota'_\ast f = \varphi_\ast\iota_\ast f = \prod_{i=1}^{n}(x-\varphi(\alpha_i))\), and this is the unique factorization of \(L[x]\), so that \(\alpha\) is one of \(\varphi(\alpha_i)\). This proves the surjectivity.
+    Let \(K, L\) be two algebraic closures of \(F\). Then there is an \(F\)-embedding \(\varphi:K\to L\), and we claim that this is surjective. If \(\alpha\in L\), it is algebraic over \(F\). Let \(f\) be its minimal polynomial over \(F\). Then \(f\in F[x]\) splits completely into linear factors as \(\iota_\ast f = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(K[x]\). Thus we see that \(\iota'_\ast f = \varphi_\ast\iota_\ast f = a\prod_{i=1}^{n}(x-\varphi(\alpha_i))\), and this is the unique factorization of \(L[x]\), so that \(\alpha\) is one of \(\varphi(\alpha_i)\). This proves the surjectivity.
 
 !!! corollary
 
-    If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':\bar{F}\to\bar{K}\) making the following diagram commutative.
+    If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':\overline{F}\to\overline{K}\) making the following diagram commutative.
     { #cor-alg-clos-functorial-and-isom }
     
     ```tikzcd
         \begin{tikzcd}
-            \bar{F} \arrow[rr,shift left = 3pt,"\iota'"{description}] & &\bar{K} \arrow[ll,shift left = 3pt,dashed]\\
+            \overline{F} \arrow[rr,shift left = 3pt,"\iota'"{description}] & &\overline{K} \arrow[ll,shift left = 3pt,dashed]\\
             \\
             F \arrow[rr,"\iota"{description}]\arrow[uu] & &K \arrow[uu]\arrow[uull,dashed]
         \end{tikzcd}
     ```
 
-    The dashed arrows exist iff \(K\) is algebraic over \(F\), in which case the arrow \(\bar{K}\to\bar{F}\) is an isomorphism.
+    The dashed arrows exist iff \(K\) is algebraic over \(F\), in which case the arrow \(\overline{K}\to\overline{F}\) is an isomorphism.
 
 !!! proof
 
-    Since the composition \(F\to K\to\bar{K}\) is an algebraically closed extension of \(F\), and \(\bar{F}/F\) is an algebraic extension, we have an \(F\)-embedding \(\bar{F}\to\bar{K}\); thus we have the above commutative diagram.
+    Since the composition \(F\to K\to\overline{K}\) is an algebraically closed extension of \(F\), and \(\overline{F}/F\) is an algebraic extension, we have an \(F\)-embedding \(\overline{F}\to\overline{K}\); thus we have the above commutative diagram.
 
-    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\to\bar{F}\), and this again extends to an \(K\)-embedding \(\bar{K}\to\bar{F}\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(\bar{F}\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by the [observation](#obs-min-poly-base-change).
+    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\to\overline{F}\), and this again extends to an \(K\)-embedding \(\overline{K}\to\overline{F}\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(\overline{F}\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by the [observation](#obs-min-poly-base-change).
 
 There are many proof that the field \(\bbC\) is algebraically closed (in particular, it is an algebraic closure of \(\bbR\)), using complex analysis, algebraic topology, or even Galois theory with little real analysis. In general, it is not obvious that a field has an algebraic closure, or even an algebraically closed extension: the following proof is due to Emil Artin.
 
@@ -221,6 +222,6 @@ Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a sub
 
     Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_3\to\cdots\). Their direct limit \(K\), as constructed in [](<Section-1.md#prop-direct-lim-fields>), is an extension of \(F\). Every nonconstant polynomial in \(K\) has finitely many terms, and the coefficients are contained in an image of a single subfield \(F_n\). Then it has a zero in \(F_{n+1}\), so that it has a zero in \(K\). Therefore, \(K\) is the desired algebraically closed extension of \(F\).
 
-    The elements in \(K\) which are algebraic over \(F\) form a subextension \(\bar{F}\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(\bar{F}\), it has a zero \(\alpha\in K\). It is algebraic over \(\bar{F}\), which is algebraic over \(F\), so that the extension \(\bar{F}(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in\bar{F}\), and \(f\) has a zero in \(\bar{F}\).
+    The elements in \(K\) which are algebraic over \(F\) form a subextension \(\overline{F}\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(\overline{F}\), it has a zero \(\alpha\in K\). It is algebraic over \(\overline{F}\), which is algebraic over \(F\), so that the extension \(\overline{F}(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in\overline{F}\), and \(f\) has a zero in \(\overline{F}\).
 
-Having established its existence and uniqueness (up to (possibly non-unique) isomorphisms), we shall now identify an algebraic closure, so that it contains the original field as a subfield. That is, we shall assume that \(F\subset\bar{F}\) for any field \(F\), unless otherwise specified.
+Having established its existence and uniqueness (up to (possibly non-unique) isomorphisms), we shall now identify an algebraic closure, so that it contains the original field as a subfield. That is, we shall assume that \(F\subset\overline{F}\) for any field \(F\), unless otherwise specified.
