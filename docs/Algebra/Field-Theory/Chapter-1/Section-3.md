@@ -161,12 +161,13 @@ We now introduce algebraic closures.
 
     A field \(K\) is said to be *algebraically closed* if every nonconstant polynomial in \(K[x]\) has a zero in \(K\). An *algebraic closure* of a field \(F\), denoted by \(\overline{F}\), is an algebraic extension \(K/F\) which is algebraically closed.
 
-Note that in an algebraically closed field \(K\), every polynomial \(f\) of degree \(n\ge 1\) has \(n\) roots, when counted with multiplicity. Indeed, if \(\alpha\) is a zero of \(f\), then \((x-\alpha)\mid f\), and the quotient \(g(x) = f(x)/(x-\alpha)\) is also a polynomial, which is either constant or has a root. By inducting on degree we observe that \(f\) splits completely into linear factors. The important property of these field is the following.
+- In an algebraically closed field \(K\), every polynomial \(f\) of degree \(n\ge 1\) has \(n\) roots, when counted with multiplicity. Indeed, if \(\alpha\) is a zero of \(f\), then \((x-\alpha)\mid f\), and the quotient \(g(x) = f(x)/(x-\alpha)\) is also a polynomial, which is either constant or has a root. By inducting on degree we observe that \(f\) splits completely into linear factors. The important property of these field is the following.
+- By definition, if \(K\) is algebraically closed, then \(K\) itself is an algebraic closure of \(K\).
 
 !!! proposition
 
     Let \(\iota:F\to L\) be an algebraically closed extension. Any algebraic extension \(K/F\) embeds into \(L/F\), with image lies within the algebraic elements of \(L\) over \(F\). It follows that any two algebraic closures of \(F\) are \(F\)-isomorphic.
-    { #prop-alg-closure-weak-universal }
+    { #prop-alg-cl-weak-universal }
 
 The next proof essentially inductively extend embeddings in the sense of [](#prop-adjoining-zero), but deal with infinite procedure by Zorn's lemma. Note that the result resembles universal property, but not quite: there can be many such embeddings, and many such isomorphisms. This richness of morphisms is what makes field theory distinctive.
 
@@ -183,7 +184,7 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
 !!! corollary
 
     If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':\overline{F}\to\overline{K}\) making the following diagram commutative.
-    { #cor-alg-clos-functorial-and-isom }
+    { #cor-alg-cl-functorial-and-isom }
     
     ```tikzcd
         \begin{tikzcd}
@@ -206,7 +207,7 @@ There are many proof that the field \(\bbC\) is algebraically closed (in particu
 !!! theorem "Artin"
 
     Any field \(F\) has an extension \(K\) which is algebraically closed. In particular, the set of algebraic elements in \(K/F\) form an algebraic closure of \(F\).
-    { #thm-Artin-alg-closure }
+    { #thm-Artin-alg-cl }
 
 Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a subfield of \(\bbC\).
 

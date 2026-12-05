@@ -7,7 +7,7 @@ Now we introduce separable extensions, which are special types of algebraic exte
     A polynomial \(f\in F[x]\) is said to be *separable* if in \(\overline{F}\), it has no multiple zeros: i.e. in the factorization \(f(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\overline{F}[x]\), the zeros \(\alpha_i\) are distinct.
     { #def-sep-poly }
 
-- Let \(\iota:F\to K\) be any extension. Then \(\iota\) can be extended to an extension \(\iota':\overline{F}\to\overline{K}\) by [](<Section-3.md#cor-alg-clos-functorial-and-isom>). Thus the factorization in \(\overline{F}[x]\) induces a factorization \(\iota_\ast f = a\prod_{i=1}^{n}(x-\iota(\alpha_i))\) in \(\overline{K}[x]\), so that the zeros and their multiplicities are preserved by \(\iota\). In particular, \(f\) is separable iff \(\iota_\ast f\) is.
+- Let \(\iota:F\to K\) be any extension. Then \(\iota\) can be extended to an extension \(\iota':\overline{F}\to\overline{K}\) by [](<Section-3.md#cor-alg-cl-functorial-and-isom>). Thus the factorization in \(\overline{F}[x]\) induces a factorization \(\iota_\ast f = a\prod_{i=1}^{n}(x-\iota(\alpha_i))\) in \(\overline{K}[x]\), so that the zeros and their multiplicities are preserved by \(\iota\). In particular, \(f\) is separable iff \(\iota_\ast f\) is.
 - As a consequence, the above definition can be generalized: \(f\) is separable iff it has no multiple zero in some field extension \(\iota:F\to K\) where \(\iota_\ast f\) splits into linear factors. Indeed, the factorization \(f = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\overline{F}[x]\) gives the factorization in \(\overline{K}[x]\), and as zeros lie in \(K\), it is a factorization in \(K[x]\), so the zeros and their multiplicities are preserved by \(\iota\).
     { #obs-zero-multi-sep-preserved }
 - If \(g\mid f\) in \(F[x]\), then it does in \(\overline{F}[x]\). It follows that the zeros of \(g\) form a sub-multiset of the zeros of \(f\), and hence if \(f\) is separable, then so is \(g\).
@@ -100,32 +100,34 @@ The nature of finite separable extensions is captured by the following property.
 
 !!! proposition
 
-    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to L\), where \(L\) is any algebraically closed extension of \(F\), is independent of \(L\). The number is at most \([K:F]\), and the equality holds if and only if \(K/F\) is separable.
+    Let \(\iota:F\to K\) be a finite extension. The number of \(F\)-embeddings \(K\to L\), where \(L\) is any algebraically closed extension of \(F\), is independent of \(L\). The number is at most \([K:F]\), and the equality holds if and only if \(K/F\) is separable.
 
 !!! proof
 
-    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the embedding has image inside the algebraic closure of \(F'\) in \(L\) by [](<Section-3.md#prop-alg-closure-weak-universal>) and [](<Section-3.md#thm-Artin-alg-closure>). Thus we may replace \(L\) by the algebraic closure of \(F'\) inside \(L\), and as any two algebraic closures are \(F'\)-isomorphic, the number is regardless of the choice of \(L\).
+    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the image of \(F\)-embedding \(K\to L\) lie within the algebraic closure of \(F\) in \(L\) by [](<Section-3.md#prop-alg-cl-weak-universal>). Thus we may take \(L\) to be algebraic closures of \(F\), and since any algebraic closures are \(F\)-isomorphic, the number is independent of \(L\).
 
-    Then we prove the inequality by induction on the degree.
+    Then we prove the inequality for \(L = \bar{F}\) by induction on the degree.
     
     - If \([K:F] = 1\), then \(K = F\), hence there is only one lifting, so the inequality holds.
-    - If \([K:F] > 1\), take \(\alpha\in K\setminus F\). Consider the following tower of liftings: 
+    - If \([K:F] > 1\), take \(\alpha\in K\setminus F\). Consider the following tower of extensions: 
 
         ```tikzcd
             \begin{tikzcd}
-                K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &L \arrow[dd,no head]\\
-                \\
-                F(\alpha) \arrow[rr,"\phi"{description}]\arrow[dd, no head] & &E \arrow[dd,no head]\\
-                \\
-                F \arrow[rr,"\varphi"{description}] & &F'
+                K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &\bar{F}\\
+                F(\alpha) \arrow[urr,"\varphi"{description}]\arrow[d, no head]\\
+                F \arrow[uurr,hook]
             \end{tikzcd}
         ```
 
-        We first lift \(\varphi\) to \(\phi\). Specifically, we find an embedding \(F(\alpha)\to L\), and let \(E\) be the image of this map, so that \(\phi\) is the induced isomorphism. Then we lift such \(\phi\) to \(\psi\), where \(L\) is an algebraically closed field containing \(E\). Every lifting \(\psi\) of \(\varphi\) is obtained in this way, since we may take \(E = \psi(F(\alpha))\) and \(\phi = \psi|_{F(\alpha)}^{\psi(F(\alpha))}\). Moreover, if \(\psi_1\) and \(\psi_2\) are obtained by lifting two different liftings \(\phi_1, \phi_2\) from \(F(\alpha)\) to \(E_1, E_2\), then \(\psi_1\neq\psi_2\); they are not the same on the subfield \(F(\alpha)\).
+        If \(\psi\) is such an \(F\)-embedding, then \(\varphi = \psi|_{F(\alpha)}\) is an \(F\)-embedding \(F(\alpha)\to L\). This is a surjection, since \(K/F(\alpha)\) is a finite and hence algebraic extension, so that there is at least one extension \(\psi\) of \(\varphi\), by [](<Section-3.md#prop-alg-cl-weak-universal>).
 
-        Therefore, the set of liftings \(\psi\) is a disjoint union of the set of liftings of \(\phi\), where \(\phi\) runs over all liftings of \(\varphi:F(\alpha)\to E\) for some \(E\).
+        The number of \(\varphi\) is, by [](<Section-3.md#prop-adjoining-zero>), the number of distinct zeros of \(m_{\alpha,F}\) in \(L\), which is at most \(\deg_F(m_{\alpha,F}) = [F(\alpha),F]\).
 
-        Now we count those liftings. The number of \(\phi\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\) in \(L\), which is the number of zeros of \(m_{\alpha,F}\) in an algebraic closure of \(F\); TBU
+        Given an \(F\)-embedding \(F(\alpha)\to L\), the number of preimages of the restriction map is the number of \(F(\alpha)\)-embeddings \(K\to L\). By induction hypothesis (note that \([K:F(\alpha)] = [K:F]/[F(\alpha):F] < [K:F]\)), this is at most \([K:F(\alpha)]\).
+
+        Thus by combining these results, we see that the number of \(\psi\) is at most \([K:F(\alpha)][F(\alpha):F] = [K:F]\).
+    
+    We now prove the equality for the separable extensions. TBU
 
 
 <!-- !!! theorem
