@@ -129,7 +129,7 @@ The nature of finite separable extensions is captured by the following property.
 
         Thus by combining these results, we see that the number of \(\psi\) is at most \([K:F(\alpha)][F(\alpha):F] = [K:F]\).
     
-    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros in \(\overline{F}\), so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by [](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
+    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros in \(\overline{F}\), so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by the [observation](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
 
     Suppose that there is a non-separable element \(\alpha\in K/F\). Then the number of \(F\)-embeddings \(F(\alpha)\to L\) is strictly less than \([F(\alpha):F]\). Since each such embedding has at most \([K:F(\alpha)]\) extensions to \(K\), we see that the total number of \(F\)-embeddings \(K\to L\) is strictly less than the product \([K:F]\). Therefore, we have established the equivalence of separability and equality, and the proof is complete.
 
@@ -144,12 +144,12 @@ From this important principle, we can deduce a series of corollaries to characte
 
     If \(\alpha\) is separable, then by [](<Section-3.md#prop-adjoining-zero>) there are exactly \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) distinct \(F\)-embeddings \(F(\alpha)\to L\), thus \(F(\alpha)/F\) is separable by [](#prop-fin-sep-emb).
 
-    If \(F(\alpha)/F\) is separable, it is clearly a separable subextension of \(K\). If \(\alpha\) is contained in a separable subextension \(E/F\), then it is separable over \(F\); cf. [](#obs-sep-indep).
+    If \(F(\alpha)/F\) is separable, it is clearly a separable subextension of \(K\). If \(\alpha\) is contained in a separable subextension \(E/F\), then it is separable over \(F\); recall the [observation](#obs-sep-indep).
 
 !!! corollary
 
     Let \(L/K/F\) be a tower of extensions. Then \(L/F\) is finite separable iff both \(L/K\) and \(K/F\) are.
-    { #prop-fin-sep-tower }
+    { #cor-fin-sep-tower }
 
 !!! proof
 
@@ -164,7 +164,7 @@ From this important principle, we can deduce a series of corollaries to characte
 
 !!! proof
 
-    If \(\alpha,\beta\in K/F\) are separable, then the subextension \(F(\alpha,\beta)/F\) is finite by [](<Section-3.md#prop-fin-alg-relation>). It is also separable by [](#cor-fin-sep-tower), since \(F(\alpha,\beta)/F(\alpha)\) and \(F(\alpha)/F\) are finite separable, by [](#cor-sep-elt) and [](#obs-sep-indep). Thus the elements \(\alpha\pm\beta\), \(\alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some finite separable subextension, hence are separable over \(F\) by [](#cor-sep-elt). Clearly, every element of \(\iota(F)\) is also separable over \(F\), as the minimal polynomial is linear, hence the separable elements form a subextension.
+    If \(\alpha,\beta\in K/F\) are separable, then the subextension \(F(\alpha,\beta)/F\) is finite by [](<Section-3.md#prop-fin-alg-relation>). It is also separable by [](#cor-fin-sep-tower), since \(F(\alpha,\beta)/F(\alpha)\) and \(F(\alpha)/F\) are finite separable, by [](#cor-sep-elt) and the [observation](#obs-sep-indep). Thus the elements \(\alpha\pm\beta\), \(\alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some finite separable subextension, hence are separable over \(F\) by [](#cor-sep-elt). Clearly, every element of \(\iota(F)\) is also separable over \(F\), as the minimal polynomial is linear, hence the separable elements form a subextension.
 
 !!! proposition
 
