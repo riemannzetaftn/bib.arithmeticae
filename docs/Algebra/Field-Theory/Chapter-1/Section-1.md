@@ -11,6 +11,13 @@ Recall that a field \(F\) is a commutative ring with \(1\neq 0\), whose every no
 
 When the morphism \(\iota\) is obvious from the context, we also say that \(K\) is an extension of \(F\), \(K/F\) is the field extension, or \(K\) is a field over \(F\) (it is unfortunate that they form under category although we call them by fields over \(F\)). The Hom-sets in this category will be denoted by \(\Emb_F(K,L)\), to avoid confusion with the morphisms of \(F\)-algebras or of \(F\)-vector spaces.
 
+We can identify any field extension to the inclusion of subfields, in two ways.
+
+- If \(\iota:F\to K\) is a field extension, the image \(F' = \iota(F)\) is a subfield of \(K\), which is isomorphic to \(F\) via the corestriction \(\iota|^{F'}\). Then the extension is the composite \(F\xrightarrow{\iota|^{F'}}F'\hookrightarrow K\), where the left one is an isomorphism of fields and the right one is the inclusion of field extension.
+- If \(\iota:F\to K\) is a field extension, then the set \(K' = F\cup(K-\iota(F))\), by identifying \(a\in F\) with its image \(\iota(a)\in\iota(F)\subset K\), is a field with an isomorphism \(\iota'\) into \(K\), given by \(\iota\) on \(F\) and identity on other elements. Then the extension is the composite \(F\hookrightarrow K'\xrightarrow{\iota'}K\), where the left one is the inclusion of subfield and the right one is the isomorphism.
+
+That is, we can either modify the domain or the codomain, to factorize the given extension to the inclusion and an isomorphism. However, this process is not needed in general, and often makes reasoning complicated or implicit. Therefore we chose not to restrict to inclusions. We shall occasionally to this identification.
+
 !!! example "Field Extension"
 
     We have classical extension of fields \(\bbC/\bbQ\) and its subextension \(\bbR/\bbQ\). There are many other subextensions: for instance, \(\bbQ[\sqrt{2}] = \{a+b\sqrt{2}:a,b\in\bbQ\}\) is easily seen to be a subfield of \(\bbR\) containing \(\bbQ\), hence is a subextension of \(\bbR/\bbQ\). Note that there are two \(\bbQ\)-embeddings of \(\bbQ[\sqrt(2)]/\bbQ\) to \(\bbR/\bbQ\), the classical inclusion and the one sending \(\sqrt{2}\) to \(-\sqrt{2}\); i.e. \(a+b\sqrt{2}\mapsto a-b\sqrt{2}\).

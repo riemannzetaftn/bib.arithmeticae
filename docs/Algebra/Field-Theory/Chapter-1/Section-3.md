@@ -138,6 +138,7 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
 !!! corollary
 
     If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':\bar{F}\to\bar{K}\) making the following diagram commutative.
+    { #cor-alg-clos-functorial-and-isom }
     
     ```tikzcd
         \begin{tikzcd}
@@ -177,3 +178,5 @@ Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a sub
     Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_3\to\cdots\). Their direct limit \(K\), as constructed in [](<Section-1.md#prop-direct-lim-fields>), is an extension of \(F\). Every nonconstant polynomial in \(K\) has finitely many terms, and the coefficients are contained in an image of a single subfield \(F_n\). Then it has a zero in \(F_{n+1}\), so that it has a zero in \(K\). Therefore, \(K\) is the desired algebraically closed extension of \(F\).
 
     The elements in \(K\) which are algebraic over \(F\) form a subextension \(\bar{F}\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(\bar{F}\), it has a zero \(\alpha\in K\). It is algebraic over \(\bar{F}\), which is algebraic over \(F\), so that the extension \(\bar{F}(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in\bar{F}\), and \(f\) has a zero in \(\bar{F}\).
+
+Having established its existence and uniqueness (up to (possibly non-unique) isomorphisms), we shall now identify an algebraic closure, so that it contains the original field as a subfield. That is, we shall assume that \(F\subset\bar{F}\) for any field \(F\), unless otherwise specified.

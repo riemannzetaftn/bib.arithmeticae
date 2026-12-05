@@ -6,7 +6,7 @@ In this section, we consider some finiteness assumptions of field extensions. Si
 
     The *degree* of the extension \(K/F\) is the dimension \(\dim_F K\), and is denoted by \([K:F]\). If \([K:F]<\infty\), we say that the extension is *finite*, and if \([K:F] = 1\), we say that it is *trivial*.
 
-Note that the degree is always positive, since \(K\neq 0\). The extension is trivial iff the map \(\iota:F\to K\) is an isomorphism; for trivial extensions, \(1_K\) is a basis, and every \(b\in K\) equals \(\iota(a)1_K = \iota(a)\), and conversely if \(\iota\) is an isomorphism, it is an \(F\)-linear isomorphism and preserves dimension.
+Note that the degree is always positive, since \(K\neq 0\). The extension is trivial iff the map \(\iota:F\to K\) is an isomorphism; for trivial extensions, \(1_K\) is a basis, and every \(b\in K\) equals \(\iota(a)1_K = \iota(a)\), and conversely if \(\iota\) is an isomorphism, it is an \(F\)-linear isomorphism and preserves dimension. Finally, note that isomorphisms of field extensions clearly preserve degree and hence the finiteness.
 
 !!! example
 
@@ -33,7 +33,7 @@ Here comes the second finiteness condition.
 
     The extension \(K/F\) is said to be *finitely generated*, or \(K\) is *finitely generated over \(F\)* if \(K = F(S)\) for some finite subset \(S\) of \(K\). In particular, if \(S\) is a singleton, we say that \(K = F(S)\) is a *simple extension*.
 
-By the formula \(F(S)(T) = F(\iota'(S)\cup T)\) following [](<Section-1.md#def-gen-subfield>), it is clear that finitely generated extensions are transitive.
+By the formula \(F(S)(T) = F(\iota'(S)\cup T)\) following [](<Section-1.md#def-gen-subfield>), it is clear that finitely generated extensions are transitive. Also, isomorphisms of field extensions preserve finite generation.
 
 !!! proposition
 
