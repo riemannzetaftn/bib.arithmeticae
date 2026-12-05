@@ -135,6 +135,26 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
 
     Let \(K, L\) be two algebraic closures of \(F\). Then there is an \(F\)-embedding \(\varphi:K\to L\), and we claim that this is surjective. If \(\alpha\in L\), it is algebraic over \(F\). Let \(f\) be its minimal polynomial over \(F\). Then \(f\in F[x]\) splits completely into linear factors as \(\iota_\ast f = \prod_{i=1}^{n}(x-\alpha_i)\) in \(K[x]\). Thus we see that \(\iota'_\ast f = \varphi_\ast\iota_\ast f = \prod_{i=1}^{n}(x-\varphi(\alpha_i))\), and this is the unique factorization of \(L[x]\), so that \(\alpha\) is one of \(\varphi(\alpha_i)\). This proves the surjectivity.
 
+!!! corollary
+
+    If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':\bar{F}\to\bar{K}\) making the following diagram commutative.
+    
+    ```tikzcd
+        \begin{tikzcd}
+            \bar{F} \arrow[rr,shift left = 3pt,"\iota'"{description}] & &\bar{K} \arrow[ll,shift left = 3pt,dashed]\\
+            \\
+            F \arrow[rr,"\iota"{description}]\arrow[uu] & &K \arrow[uu]\arrow[uull,dashed]
+        \end{tikzcd}
+    ```
+
+    The dashed arrows exist iff \(K\) is algebraic over \(F\), in which case the arrow \(\bar{K}\to\bar{F}\) is an isomorphism.
+
+!!! proof
+
+    Since the composition \(F\to K\to\bar{K}\) is an algebraically closed extension of \(F\), and \(\bar{F}/F\) is an algebraic extension, we have an \(F\)-embedding \(\bar{F}\to\bar{K}\); thus we have the above commutative diagram.
+
+    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\to\bar{F}\), and this again extends to an \(K\)-embedding \(\bar{K}\to\bar{F}\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(\bar{F}\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by [](#obs-min-poly-base-change).
+
 There are many proof that the field \(\bbC\) is algebraically closed (in particular, it is an algebraic closure of \(\bbR\)), using complex analysis, algebraic topology, or even Galois theory with little real analysis. In general, it is not obvious that a field has an algebraic closure, or even an algebraically closed extension: the following proof is due to Emil Artin.
 
 !!! theorem "Artin"
@@ -150,10 +170,10 @@ Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a sub
 
     \[g_1f_1(x_{f_1}) + \cdots + g_nf_n(x_{f_n}) = 1,\]
 
-    where \(g_1, \cdots, g_n\) are elements of \(R\). Only finitely many variables arise in the equation; thus we may say that \(g_1, \cdots, g_n\) are polynomials in \(x_{f_1}, \cdots, x_{f_m}\) for some \(m\in\bbN\), which we may assume to be \(\ge n\). Then the equality is in a polynomial ring \(F[x_{f_1},\cdots,x_{f_m}]\). We can adjoin \(F\) a zero \(\alpha_i\) of \(f_i\) (or its pushforward in the intermediate extension) for each \(i=1, 2,\cdots,n\) to form an extension \(L/F\); this is done by inductively adjoining zero as in [](#prop-adjoining-zero). Then there is an \(F\)-algebra homomorphism \(F[x_{f_1},\cdots,x_{f_m}]\to L\) which sends \(x_{f_i}\to\alpha_i\) for \(i = 1, 2, \cdots, n\) and other variables to \(0\); by applying this to the above equality we obtain \(0 = 1\) as each \(f(\alpha_i)\) is \(0\); this is a contradiction, and the ideal is proper.
+    where \(g_1, \cdots, g_n\) are elements of \(R\). Only finitely many variables arise in the equation; thus we may say that \(g_1, \cdots, g_n\) are polynomials in \(x_{f_1}, \cdots, x_{f_m}\) for some \(m\in\bbN\), which we may assume to be \(\ge n\). Then the equality is in a polynomial ring \(F[x_{f_1},\cdots,x_{f_m}]\). We can adjoin \(F\) a zero \(\alpha_i\) of \(f_i\) (or its pushforward in the intermediate extension) for each \(i=1, 2,\cdots,n\) to form an extension \(L/F\); this is done by inductively adjoining zero as in [](#prop-adjoining-zero). Then there is an \(F\)-algebra homomorphism \(F[x_{f_1},\cdots,x_{f_m}]\to L\) which sends \(x_{f_i}\to\alpha_i\) for \(i = 1, 2, \cdots, n\) and other variables to \(0\); by applying this to the above equality we obtain \(0 = 1\) as each \(f_i(\alpha_i)\) is \(0\); this is a contradiction, and the ideal is proper.
 
     Therefore, the ideal \(I\) is contained in some maximal ideal \(\frm\); then there is a field extension \(F\to R/\frm\), and \(x_f+\frm\) is a zero of \(f\), since the associated morphism \(F[x]\to R/\frm\), \(x\mapsto x_f+\frm\), is the composition of inclusion \(F[x]\to R\), \(g(x)\mapsto g(x_f)\) and the quotient map by \(\frm\ni f(x_f)\). Hence this is a field extension of \(F\) containing a zero of each polynomial in \(F[x]\); let us denote this by \(F_1\).
 
-    Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_3\to\cdots\). Their direct limit \(K\), as constructed in [](<Section-1.md#prop-direct-lim-fields>), is an extension of \(F\). Every nonconstant polynomial in \(K\) has finitely many terms, and the coefficients are contained in an image of a single subfield \(F_n\). Then it has zero in \(F_{n+1}\), so that it has zero in \(K\). Therefore, \(K\) is the desired algebraically closed extension of \(F\).
+    Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_3\to\cdots\). Their direct limit \(K\), as constructed in [](<Section-1.md#prop-direct-lim-fields>), is an extension of \(F\). Every nonconstant polynomial in \(K\) has finitely many terms, and the coefficients are contained in an image of a single subfield \(F_n\). Then it has a zero in \(F_{n+1}\), so that it has a zero in \(K\). Therefore, \(K\) is the desired algebraically closed extension of \(F\).
 
     The elements in \(K\) which are algebraic over \(F\) form a subextension \(\bar{F}\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(\bar{F}\), it has a zero \(\alpha\in K\). It is algebraic over \(\bar{F}\), which is algebraic over \(F\), so that the extension \(\bar{F}(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in\bar{F}\), and \(f\) has a zero in \(\bar{F}\).

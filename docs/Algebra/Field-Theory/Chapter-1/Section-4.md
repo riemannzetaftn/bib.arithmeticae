@@ -4,9 +4,11 @@ Now we introduce separable extensions, which are special types of algebraic exte
 
 !!! definition "Separable Polynomial"
 
-    A polynomial \(f\in F[x]\) is said to be *separable* if in \(\bar{F}\), it has no multiple zeros: i.e. in the factorization \(f(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\bar{F}[x]\), the numbers \(\alpha_i\) are distinct.
+    A polynomial \(f\in F[x]\) is said to be *separable* if in \(\bar{F}\), it has no multiple zeros: i.e. in the factorization \((\iota_\ast f)(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\bar{F}[x]\), the numbers \(\alpha_i\) are distinct.
 
-We may replace \(\bar{F}\) with any other extension where \(f\) splits completely. If \(K\) is such extension, with zeros \(\alpha_i\), then the factorization holds in the finite subextension \(E = F(\alpha_i:i=1,\cdots,n)\) (see [](<Section-3.md#prop-fin-alg-relation>)), which can be embedded by \(\varphi:E\to\bar{F}\). Then \(f = \varphi_\ast f\) factors as \(a\prod_{i=1}^{n}(x-\varphi(\alpha_i))\), and as \(\varphi\) is injective, the elements \(\alpha_i\) are distinct iff the elements \(\varphi(\alpha_i)\) are. Moreover, this argument shows that the multiplicities of zeros remain invariant for such extensions.
+Let us observe the following.
+
+- We may replace \(\bar{F}\) with any other extension where \(f\) splits completely. If \(K\) is such extension, with zeros \(\alpha_i\), then the factorization holds in the finite subextension \(\iota':F\to E = F(\alpha_i:i=1,\cdots,n)\) (see [](<Section-3.md#prop-fin-alg-relation>)), which can be embedded as \(\varphi:E\to\bar{F}\). Then \(\iota_\ast f = \varphi_\ast\iota'_\ast f\) factors as \(a\prod_{i=1}^{n}(x-\varphi(\alpha_i))\), and as \(\varphi\) is injective, the elements \(\alpha_i\) are distinct iff the elements \(\varphi(\alpha_i)\) are. Moreover, this argument shows that the multiplicities of zeros remain invariant for such extensions.- Moreover, let \(\iota:F\to K\) be an extension. Then \(\bar{F}\) can be \(F\)-embedded into \(\bar{K}\), as \(\bar{K}\) is an algebraically closed extension of \(F\) and \(\bar{F}\) is an algebraic extension of \(F\).
 
 There are various characterizations of separable polynomials, and we introduce them before diving into separable elements and extensions. A first is the derivative criterion, which you have seen in calculus: derivative of polynomials can be defined in algebraic settings, and the criterion continues to hold.
 
@@ -14,18 +16,18 @@ There are various characterizations of separable polynomials, and we introduce t
 
     Given a polynomial \(f\in F[x]\), \(f(x) = \sum_{i=0}^{n}a_ix^i\), its *(algebraic) derivative* is given by \(f'(x) = \sum_{i=1}^{n}ia_ix^{i-1}\).
 
-Then the usual laws of derivation, namely the \(F\)-linearity and the product rule \((fg)' = f'g + fg'\), continues to hold; it is a straightforward computation. Obviously, this remains invariant if we extend the base field.
+Then the usual laws of derivation, namely the \(F\)-linearity and the product rule \((fg)' = f'g + fg'\), continues to hold; it is a straightforward computation. Obviously, this remains invariant if we extend the base field; we have \((\iota_\ast f)' = \iota_\ast(f')\).
 
 !!! proposition
 
-    A zero \(\alpha\) of a polynomial \(f\) is a multiple zero if and only if it is also a zero of \(f'\). Therefore, \(f\) is separable if and only if \(\gcd(f,f') = 1\).
+    A zero \(\alpha\in K\) of a polynomial \(f\in F[x]\) is a multiple zero if and only if it is also a zero of \(f'\). Therefore, \(f\) is separable if and only if \(\gcd(f,f') = 1\).
     { #prop-sep-poly-derivative-test }
 
-In particular, this shows that extending (or restricting) the base field do not change the separability, when combined with [](<Section-1.md#lem-div-gcd-invariant>).
+Being a zero, their multiplicity, derivative, and gcds are preserved by \(F\)-embeddings and their induced map on polynomials; thus we may replace \(K\) by \(\bar{F}\), which we do below.
 
 !!! proof
 
-    If \(\alpha\) is a multiple zero, then \(f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\in\bar{F}[x]\). Then \(f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(f(x) = (x-\alpha)g(x)\) for some \(g(x)\in\bar{F}[x]\), and \(f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(f(x) = (x-\alpha)^2h(x)\) as desired.
+    If \(\alpha\) is a multiple zero, then \(\iota_\ast f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\in\bar{F}[x]\). Then \(\iota_\ast f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(\iota_\ast f(x) = (x-\alpha)g(x)\) for some \(g(x)\in\bar{F}[x]\), and \(\iota_\ast f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(\iota_\ast f(x) = (x-\alpha)^2h(x)\) as desired.
 
     If \(\gcd(f,f')\neq 1\), take an irreducible factor \(g\) of the gcd. Then any zero of \(g\) (which exists in the algebraic closure) is a zero of both \(f\) and \(f'\), hence a multiple zero of \(f\), and \(f\) is not separable. Conversely, if \(f\) is not separable, then there is a multiple zero \(\alpha\), which is also a zero of \(f'\). Then \(m_{\alpha,F}\) divides both \(f\) and \(f'\), so that \(\gcd(f,f')\neq 1\).
 
@@ -33,12 +35,12 @@ Determining separability reduces to irreducible ones.
 
 !!! proposition
 
-    Distinct monic irreducible polynomials do not have common zeros. Therefore, a polynomial is separable if and only if its monic irreducible factors are distinct and separable.
+    Distinct monic irreducible polynomials do not have common zeros in any extension. Therefore, a polynomial is separable if and only if its monic irreducible factors are distinct and separable.
     { #prop-sep-into-irred-factors }
 
 !!! proof
 
-    Let \(f, g\) be two different monic irreducible polynomials. Then they are non-associate and hence \(\gcd(f,g) = 1\). If \(\alpha\) is a common zero, then \(m_{\alpha,F}\) divides both \(f\) and \(g\), which is a contradiction.
+    Let \(f, g\) be two different monic irreducible polynomials. Then they are non-associate and hence \(\gcd(f,g) = 1\). If \(\alpha\in K\) is a common zero, then \(m_{\alpha,F}\) divides both \(f\) and \(g\), which is a contradiction.
 
     Let \(f = a\prod_{i=1}^{n}p_i\) be the factorization into monic irreducibles. If \(f\) is separable, then \(p_i\)'s are distinct, for otherwise a zero of \(p_i = p_j\) is a multiple zero. Also, each \(p_i\) must be separable, for otherwise its multiple zero is a multiple zero of \(f\). Conversely, if \(p_i\)'s are distinct and separable, then there's no multiple zero of \(f\) by the first assertion.
 
@@ -58,7 +60,7 @@ Then the derivative criterion tells which irreducible polynomials are separable.
 
     Suppose that the characteristic is \(p\). If \(f\) is separable, then we may take \(k = 0\) and \(g = f\). If \(f\) is not separable, then as above we have \(f' = 0\). If we write \(f(x) = \sum_{i=0}^{n}a_ix^i\), this implies that \(ia_i = 0\) for all \(i = 1, \cdots, n\); thus either \(a_i = 0\) or \(i = 0\). That is, \(a_i = 0\) whenever \(p\mid i\), or \(f\) is a polynomial in \(x^p\). Thus there is some polynomial \(g\) with \(f(x) = g(x^p)\). The polynomial \(g\) is irreducible, for otherwise a nontrivial factorization \(g = g_1g_2\) (where both \(g_1, g_2\) are nonconstant) would lead to a nontrivial factorization \(f(x) = g_1(x^p)g_2(x^p)\). If \(g\) is separable, then we are done with \(k = 1\), and if not, there is further irreducible polynomial \(h\) such that \(g(x) = h(x^p)\) and hence \(f(x) = h(x^{p^2})\). By continuing this, we must stop at a point, since \(f\) and the polynomials \(g, h, \cdots\) are nonconstant, and the degree of \(f\) is finite. Thus we end up with the expression \(f(x) = g(x^{p^k})\) where \(g\) is separable and irreducible.
 
-    Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) in \(\bar{F}\), where all \(\alpha_i\) are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(\bar{F}\) is algebraically closed, there is some \(\beta_i\in\bar{F}\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p_k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
+    Let \(\iota:F\to\bar{F}\), and factorize such \(\iota_\ast g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(\bar{F}\) is algebraically closed, there is some \(\beta_i\in\bar{F}\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
 
 !!! definition
 
@@ -74,7 +76,7 @@ Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f
 
     If \(F\) has characteristic \(0\), then we are done by [](#prop-irred-sep-condition). If it has characteristic \(p\), then let us write an irreducible polynomial \(f\) as \(g(x^{p^k})\) with \(g\) separable. Writing \(g(x) = \sum_{i=0}^{n}a_ix^i\), we see that each \(a_i\) is \(p^k\)-th power of some \(b_i\in F\), since the powering by \(p^k\) is \(k\)-times composition of the Frobenius automorphism. Then \(f(x) = \sum_{i=0}^{n}b_i^{p^k}x^{ip^k} = \left(\sum_{i=0}^{n}b_ix^i\right)^{p^k}\), hence if \(k\ge 1\), \(f\) is not irreducible; thus we must have \(k = 0\) and \(f\) is separable.
     
-    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(X^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in\bar{F}\), then \(X^p-a = (X-b)^p\). It is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
+    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = \iota(a)\) for some \(b\in\bar{F}\), then \(x^p-\iota(a) = (x-b)^p\). Thus \(x^p-a\) is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
     
     The second assertion follows from the first and [](#prop-sep-into-irred-factors).
 
@@ -82,13 +84,13 @@ Now we introduce the separable extensions.
 
 !!! definition "Separable Element / Extension"
 
-    An element \(\alpha\in K/F\) is called *separable* (or *separably algebraic*) if it is algebraic over \(F\) and the minimal polynomial \(m_{\alpha,F}\) is separable. The extension \(K/F\) is called *seprable* (or *seprably algebraic*) if every element of \(K\) is separable over \(F\).
+    An element \(\alpha\in K/F\) is called *separable* (or *separably algebraic*) if it is algebraic over \(F\) and the minimal polynomial \(m_{\alpha,F}\) is separable. The extension \(K/F\) is called *separable* (or *separably algebraic*) if every element of \(K\) is separable over \(F\).
 
 The following observations are immediate: let \(E/F\) be a subextension of a separable extension \(K/F\).
 
 - From the [observation 1](<Section-3.md#obs-min-poly-indep>), we see that if \(\alpha\in E\), then the minimal polynomial over \(F\) is the same in \(E\) or \(K\), hence any subextension of a separable extension \(K/F\) is also separable. Conversely, this argument shows that any union of separable subextensions is also separable.
     { #obs-sep-sub-and-union }
-- From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in K\), \(m_{\alpha,E}\mid m_{\alpha,F}\), so that \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
+- From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in K\), \(m_{\alpha,E}\mid\iota_\ast m_{\alpha,F}\), so that \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
     { #obs-sep-base-change }
 
 The nature of finite separable extensions is captured by the following property.
