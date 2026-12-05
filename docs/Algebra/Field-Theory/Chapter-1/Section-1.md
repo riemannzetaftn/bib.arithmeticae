@@ -7,16 +7,20 @@ Recall that a field \(F\) is a commutative ring with \(1\neq 0\), whose every no
 
 !!! definition "Field Extension"
 
-    Let \(F\) be a field. A *field extension* is a morphism of fields \(\iota:F\to K\). A *morphism of field extensions of \(F\)*, also called an *\(F\)-embedding*, from \(\iota:F\to K\) to \(\iota':F\to K'\) is a morphism of \(F\)-algebras \(\varphi:K\to K'\). The field extensions of \(F\) and \(F\)-embeddings constitute the category \(F/\Field\). If \(\varphi\) is moreover an inclusion of subfield \(K\subset K'\), then \(\iota\) is called a *subextension* of \(\iota'\).
+    Let \(F\) be a field. A *field extension* is a morphism of fields \(\iota:F\to K\). A *morphism of field extensions of \(F\)*, also called an *\(F\)-embedding*, from \(\iota:F\to K\) to \(\iota':F\to K'\) is a morphism of \(F\)-algebras \(\varphi:K\to K'\). The field extensions of \(F\) and \(F\)-embeddings constitute the category \(F/\Field\). If \(\varphi\) is moreover an inclusion of a subfield \(K\subset K'\), then \(\iota\) is called a *subextension* of \(\iota'\).
 
-When the morphism \(\iota\) is obvious from the context, we also say that \(K\) is an extension of \(F\), \(K/F\) is the field extension, or \(K\) is a field over \(F\) (it is unfortunate that they form under category although we call them by fields over \(F\)). The Hom-sets in this category will be denoted by \(\Emb_F(K,L)\), to avoid confusion with the morphisms of \(F\)-algebras or of \(F\)-vector spaces.
+- When the morphism \(\iota\) is obvious from the context, we also say that \(K\) is an extension of \(F\), \(K/F\) is the field extension, or \(K\) is a field over \(F\).
+- The Hom-sets in this category will be denoted by \(\Emb_F(K,L)\), to avoid confusion with the morphisms of \(F\)-algebras or of \(F\)-vector spaces.
+- If \(\iota:F\to K\) and \(\iota':K\to L\) are field extensions, then the composition \(\iota'\circ\iota:F\to L\) is a field extension, where \(\iota'\) becomes an \(F\)-embedding. In this case, we say that \(L/K/F\) is a *tower* of extensions.
+
+Fancy Remark: One may wonder why we use the word 'over' for under category; this could be explained by looking at morphisms of one-pointed schemes \(\Spec(K)\to\Spec(F)\).
 
 We can identify any field extension to the inclusion of subfields, in two ways.
 
 - If \(\iota:F\to K\) is a field extension, the image \(F' = \iota(F)\) is a subfield of \(K\), which is isomorphic to \(F\) via the corestriction \(\iota|^{F'}\). Then the extension is the composite \(F\xrightarrow{\iota|^{F'}}F'\hookrightarrow K\), where the left one is an isomorphism of fields and the right one is the inclusion of field extension.
 - If \(\iota:F\to K\) is a field extension, then the set \(K' = F\cup(K-\iota(F))\), by identifying \(a\in F\) with its image \(\iota(a)\in\iota(F)\subset K\), is a field with an isomorphism \(\iota'\) into \(K\), given by \(\iota\) on \(F\) and identity on other elements. Then the extension is the composite \(F\hookrightarrow K'\xrightarrow{\iota'}K\), where the left one is the inclusion of subfield and the right one is the isomorphism.
 
-That is, we can either modify the domain or the codomain, to factorize the given extension to the inclusion and an isomorphism. However, this process is not needed in general, and often makes reasoning complicated or implicit. Therefore we chose not to restrict to inclusions. We shall occasionally to this identification.
+That is, we can either modify the domain or the codomain, to factorize the given extension to the inclusion and an isomorphism. However, this process is not needed in general, and often makes reasoning complicated or implicit. Therefore we chose not to restrict to inclusions. We shall occasionally use this identification.
 
 !!! example "Field Extension"
 
