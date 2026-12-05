@@ -78,7 +78,7 @@ Note that if \(f\in F[x]\) is any non-constant polynomial, we can choose one of 
         x^2-x+2 &= 1(x^2-2x-2) + (x+4)\\
         x^2-2x-2 &= (x-6)(x+4) + 22\\
         x+4 &= \frac{x+4}{22}\cdot 22 + 0
-    \end{ailgn*}
+    \end{align*}
 
     so that
     
