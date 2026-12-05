@@ -15,7 +15,13 @@ We now introduce algebraic extensions, and relate this with finite / finitely ge
 
     and \(f(\alpha) = 0\) iff \(f(\varphi(\alpha)) = 0\), as \(\varphi\) is injective ring homomorphism. In particular, \(\alpha\) being a zero of \(F\) is independent of which extension of \(F\) containing \(\alpha\) we are considering (although the value depends).
 
-- Also, \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm.
+- Also, \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm. This could be used to provide another simple proof of the above fact, when combined with [](<Section-1.md#prop-div-gcd-preserved>).
+
+!!! example
+
+    For instance, \(\pm i\in\bbC/\bbQ\) are zeros of the polynomial \(x^2+1\). Similarly, \(\pm\sqrt{2}\in\bbQ(\sqrt{2})/\bbQ\) are zeros of the polynomial \(x^2-2\), and so on.
+
+    The element \(x\in F(x)/F\) is not a zero of any polynomial in \(f\neq 0\). Indeed, the universal map \(F[x]\to F(x)\) is just the inclusion of subring, hence the kernel is trivial.
 
 !!! definition "Algebraic Elements / Extensions"
 
@@ -29,7 +35,7 @@ That is, \(\alpha\) is algebraic iff the kernel of the morphism \(F[x]\to K\) is
 
 Let us observe the following.
 
-- If \(F\xrightarrow{\iota}E\xrightarrow{\iota'}K\) be a tower of extensions, and \(\alpha\in E\). Then the composition of evaluation map \(F[x]\to E\) with \(\iota'\) becomes the evaluation map \(F[x]\to K\) at \(\iota'(\alpha)\). Since \(\iota'\) is injective, the kernel is the same regardless of the codomain. That is, a polynomial \(f\) vanishes at \(\alpha\in E\) iff it does at \(\iota'(\alpha)\in K\). Thus \(\alpha\in E/F\) algebraic iff \(\iota'(\alpha)\) is algebraic over \(F\), and we have \(m_{\alpha,F} = m_{\iota'(\alpha),F}\). In particular, if \(E/F\) is a subextension of \(K/F\), then \(m_{\alpha,F}\) is independent of which ambient field containing \(\alpha\) considered; thus the notation omitting the ambient field is legitimate.
+- If \(F\xrightarrow{\iota}E\xrightarrow{\iota'}K\) be a tower of extensions, and \(\alpha\in E\). Then the composition of evaluation map \(F[x]\to E\) with \(\iota'\) becomes the evaluation map \(F[x]\to K\) at \(\iota'(\alpha)\). Since \(\iota'\) is injective, the kernel is the same regardless of the codomain. That is, a polynomial \(f\) vanishes at \(\alpha\in E\) iff it does at \(\iota'(\alpha)\in K\). Thus \(\alpha\in E/F\) algebraic iff \(\iota'(\alpha)\) is algebraic over \(F\), and we have \(m_{\alpha,F} = m_{\iota'(\alpha),F}\). In particular, if \(E/F\) is a subextension of \(K/F\), then \(m_{\alpha,F}\) is independent of which extended field containing \(\alpha\) considered; thus the notation omitting the extended field is legitimate.
     { #obs-min-poly-indep }
 - Now let \(F\xrightarrow{\iota}E\xrightarrow{\iota'}K\) be a tower of extensions and consider \(\alpha\in K\). We have another factorization \(F[x]\xrightarrow{\iota_\ast}E[x]\to K\), \(x\mapsto x\mapsto\alpha\). Thus if \(\alpha\) is algebraic over \(F\), then the polynomial \(\iota_\ast m_{\alpha,F}\) vanishes at \(\alpha\), so that \(m_{\alpha,E}\mid\iota_\ast m_{\alpha,F}\). Indeed, two minimal polynomials can be different, even if \(\iota\) is an inclusion. For if \(\iota:F\to K\) is an extension and \(\alpha\in K-\iota(F)\) is algebraic over \(F\), then we have subextension \(F(\alpha)/F\) of \(K/F\), and the minimal polynomial of \(\alpha\) over \(F(\alpha)\) is simply \(x-\alpha\), but this not an image of a polynomial in \(F[x]\) (moreover, the minimal polynomial over \(F\) is not linear).
     { #obs-min-poly-base-change }
@@ -53,13 +59,38 @@ Note that if \(f\in F[x]\) is any non-constant polynomial, we can choose one of 
 
     If \(L/F\) is any extension with \(\beta\in L\) being a zero of \(f\), then the evaluation map \(F[x]\to L\), \(x\mapsto\beta\) annihilates the maximal ideal \((f)\), so that it uniquely factors through to form an \(F\)-embedding \(K\to L\), \(\alpha\mapsto\beta\). Conversely, any \(F\)-embedding \(K\to L\), \(\alpha\mapsto\beta\) precomposes to the evaluation map \(F[x]\to L\), \(x\mapsto\beta\), thus such \(F\)-embedding is unique.
 
-    If \(\varphi:L\to L'\) is an \(F\)-embedding, then it sends a zero \(\beta\) of \(f\) to a zero of \(f\); the composition \(F[x]\to L\to L'\), \(x\mapsto\beta\to\varphi(\beta)\) is the evaluation at \(\varphi(\beta)\), hence it sends \(f\) to \(0\), so that \(\varphi(\beta)\) is a zero of \(f\). This is clearly functorial, and the above map is natural.
+    If \(\varphi:L\to L'\) is an \(F\)-embedding, then it sends a zero \(\beta\) of \(f\) to a zero of \(f\), and this is clearly functorial. Then the above bijection is clearly natural.
 
     Now we prove 3. We show that \(F(\alpha)/F\) is isomorphic to the above construction, say, \(E = F[x]/(m_{\alpha,F})\). Since \(F(\alpha)\) is an extension of \(F\), and it contains a zero of \(m_{\alpha,F}\) by the [observation](#obs-min-poly-indep), we see that there is unique \(F\)-embedding \(\varphi:E\to F(\alpha)\), \(x+(m_{\alpha,F})\mapsto\alpha\). The image of \(\varphi\) is a subfield of \(K\) containing the image of \(F\) and \(\alpha\), hence must contain \(F(\alpha)\); i.e. the embedding is surjective, hence is an isomorphism, as desired. This completes the proof.
 
 !!! remark
 
     For algebraic \(\alpha\in K\), finding an inverse of a polynomial in \(\alpha\) in \(F(\alpha)\subset K\) can be done by Euclidean algorithm with the minimal polynomial \(m_{\alpha,F}\); if \(f\notin(m_{\alpha,F})\), then their gcd is \(1\), and finding \(g,h\in F[x]\) with \(fg + hm_{\alpha,F} = 1\) gives the inverse \(g\) of \(f\) modulo \(m_{\alpha,F}\); i.e. the inverse \(g(\alpha)\) of \(f(\alpha)\) in \(F(\alpha)\subset K\).
+
+!!! example
+
+    For instance, the extensions \(\bbC/\bbR\) and \(\bbQ(i)/\bbQ\) are isomorphic to the fields \(\bbR[x]/(x^2+1)\) and \(\bbQ[x]/(x^2+1)\) (the polynomial is irreducible, since it has no zero in \(\bbR\) and the degree is \(2\)), and similarly \(\bbQ(\sqrt{2})/\bbQ\) is isomorphic to \(\bbQ[x]/(x^2-2)\). Hence the elements of this field admit unique representations such as \(a+bi, a+b\sqrt{2}\).
+
+    It is not completely obvious that the extension \(\bbQ(\sqrt[3]{2})\) has basis \(1,\sqrt[3]{2},\sqrt[3]{2^2}\); i.e. it is closed under division. If you want to find the inverse of \(2-\sqrt[3]{2}+\sqrt[3]{2^2}\), let us perform Euclid's algorithm.
+
+    \begin{align*}
+        x^3-2 &= x(x^2-x+2) + (x^2-2x-2)\\
+        x^2-x+2 &= 1(x^2-2x-2) + (x+4)\\
+        x^2-2x-2 &= (x-6)(x+4) + 22\\
+        x+4 &= \frac{x+4}{22}\cdot 22 + 0
+    \end{ailgn*}
+
+    so that
+    
+    \begin{align*}
+        22 &= (x^2-2x-2) - (x-6)(x+4)\\
+        &= (x^2-2x-2) - (x-6)((x^2-x+2)-(x^2-2x-2))\\
+        &= (x-5)(x^2-2x-2) - (x-6)(x^2-x+2)\\
+        &= (x-5)((x^3-2)-x(x^2-x+2)) - (x-6)(x^2-x+2)\\
+        &= (x-5)(x^3-2) - (x^2-6x+6)(x^2-x+2)
+    \end{align*}
+
+    and the inverse is \((6-6\sqrt[3]{2}+\sqrt[3]{2^2})/22\).
 
 The proposition extends to extensions generated by algebraic elements.
 

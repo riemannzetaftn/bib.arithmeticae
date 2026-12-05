@@ -123,7 +123,7 @@ Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is 
 !!! lemma
 
     Let \(f, g\in F[x]\), and \(\iota:F\to K\) be an extension.
-    { #lem-div-gcd-invariant }
+    { #lem-div-gcd-preserved }
 
     1. \(g\mid f\) iff \(\iota_\ast g\mid\iota_\ast f\).
     2. \(\iota_\ast\gcd(f,g) = \gcd(\iota_\ast f,\iota_\ast g)\).
