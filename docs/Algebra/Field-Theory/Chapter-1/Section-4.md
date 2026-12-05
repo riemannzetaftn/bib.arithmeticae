@@ -88,11 +88,12 @@ Now we introduce the separable extensions.
 !!! definition "Separable Element / Extension"
 
     An element \(\alpha\in K/F\) is called *separable* (or *separably algebraic*) if it is algebraic over \(F\) and the minimal polynomial \(m_{\alpha,F}\) is separable. The extension \(K/F\) is called *separable* (or *separably algebraic*) if every element of \(K\) is separable over \(F\).
+    { #def-sep-elt-ext }
 
 Let \(\iota:F\to K, \iota':K\to L\) be a tower of extensions.
 
-- From the [observation 1](<Section-3.md#obs-min-poly-indep>), we see that if \(\alpha\in E\), then \(\iota'_\ast m_{\alpha,F} = m_{\iota'(\alpha),F}\). Thus from the observations following [](#def-sep-poly), we see that if \(L/F\) is separable then so is \(E/F\).
-    { #obs-sep-sub-and-union }
+- From the [observation 1](<Section-3.md#obs-min-poly-indep>), we see that if \(\alpha\in E\), then \(\iota'_\ast m_{\alpha,F} = m_{\iota'(\alpha),F}\). Thus from the observations following [](#def-sep-poly), we see that \(\alpha\) is separable over \(F\) iff \(\iota'(\alpha)\) is. In particular, separability of an element do not depend on the ambient field. Moreover, separability of \(L/F\) implies separability of \(E/F\), and if \(L/F\) is union of separable subextensions, then \(L/F\) itself is separable.
+    { #obs-sep-indep }
 - From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in L\), \(m_{\alpha,E}\mid\iota_\ast m_{\alpha,F}\). Thus from the observations following [](#def-sep-poly), \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
     { #obs-sep-base-change }
 
@@ -101,14 +102,15 @@ The nature of finite separable extensions is captured by the following property.
 !!! proposition
 
     Let \(\iota:F\to K\) be a finite extension. The number of \(F\)-embeddings \(K\to L\), where \(L\) is any algebraically closed extension of \(F\), is independent of \(L\). The number is at most \([K:F]\), and the equality holds if and only if \(K/F\) is separable.
+    { #prop-fin-sep-emb }
 
 !!! proof
 
     We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the image of \(F\)-embedding \(K\to L\) lie within the algebraic closure of \(F\) in \(L\) by [](<Section-3.md#prop-alg-cl-weak-universal>). Thus we may take \(L\) to be algebraic closures of \(F\), and since any algebraic closures are \(F\)-isomorphic, the number is independent of \(L\).
 
-    Then we prove the inequality for \(L = \bar{F}\) by induction on the degree.
+    Then we prove the inequality for \(L = \overline{F}\) by induction on the degree.
     
-    - If \([K:F] = 1\), then \(K = F\), hence there is only one lifting, so the inequality holds.
+    - If \([K:F] = 1\), then \(\iota\) is an isomorphism, hence there is only one lifting, so the inequality holds.
     - If \([K:F] > 1\), take \(\alpha\in K\setminus\iota(F)\). Consider the following tower of extensions: 
 
         ```tikzcd
@@ -127,23 +129,58 @@ The nature of finite separable extensions is captured by the following property.
 
         Thus by combining these results, we see that the number of \(\psi\) is at most \([K:F(\alpha)][F(\alpha):F] = [K:F]\).
     
-    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros, so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by [](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
+    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros in \(\overline{F}\), so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by [](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
 
     Suppose that there is a non-separable element \(\alpha\in K/F\). Then the number of \(F\)-embeddings \(F(\alpha)\to L\) is strictly less than \([F(\alpha):F]\). Since each such embedding has at most \([K:F(\alpha)]\) extensions to \(K\), we see that the total number of \(F\)-embeddings \(K\to L\) is strictly less than the product \([K:F]\). Therefore, we have established the equivalence of separability and equality, and the proof is complete.
 
+From this important principle, we can deduce a series of corollaries to characterize (finite) separable extensions, as in [](<Section-3.md>).
 
-<!-- !!! theorem
+!!! corollary
 
-    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to\overline{F}\) is at most \([K:F]\), and this equals \([K:F]\) if and only if \(K/F\) is separable. In general, an extension is separable if and only if it is union of finite separable subextensions.
+    An element \(\alpha\in K/F\) is separable iff \(F(\alpha)/F\) is separable, iff it is contained in a separable subextension of \(K/F\).
+    { #cor-sep-elt }
 
 !!! proof
 
-    We use induction on the degree \([K:F]\). To avoid delicacy regarding identification, we slightly generalize the statement: given an isomorphism of fields \(\varphi:F\to F'\), and a finite extension \(K/F\), there is at most \([K:F]\) liftings \(\psi:K\to\overline{F'}\), and the equality holds iff \(K/F\) is separable. Here, the lifting means a morphism making the following diagram commutative:
+    If \(\alpha\) is separable, then by [](<Section-3.md#prop-adjoining-zero>) there are exactly \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) distinct \(F\)-embeddings \(F(\alpha)\to L\), thus \(F(\alpha)/F\) is separable by [](#prop-fin-sep-emb).
 
-    
-    Then our theorem follows by taking \(\varphi = \id_F\). If the degree is \(1\), then there is nothing to prove; the extension is always separable, as minimal polynomials are linear, and the lifting is unique. Suppose that \([K:F]\ge 2\), and choose an element \(\alpha\in K\setminus F\). Then the number of liftings \(F(\alpha)\to\overline{F'}\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\) in \(\overline{F'}\), by [](<Section-3.md#rmk-simple-ext-repn-zeros>), which is at most \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) and the equality holds iff \(\alpha\) is separable over \(F\). Each such lifting has at most \([K:F(\alpha)]\) distinct extensions to \(K\to\overline{F'}\) by the induction hypothesis, as \([K:F(\alpha)] < [K:F]\). since extensions of different embeddings are different, we see that there are at most \([K:F(\alpha)]\deg_s(m_{\alpha,F})\le[K:F(\alpha)][F(\alpha):F] = [K:F]\) embeddings of extensions.
+    If \(F(\alpha)/F\) is separable, it is clearly a separable subextension of \(K\). If \(\alpha\) is contained in a separable subextension \(E/F\), then it is separable over \(F\); cf. [](#obs-sep-indep).
 
-    Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable by the [observation 2](#obs-sep-base-change). If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\overline{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\overline{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
+!!! corollary
 
-    Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are separable by the [observation 1](#obs-sep-sub-and-union). Conversely, if \(K/F\) is union of finite separable subextensions, then it is separable by the same [observation](#obs-sep-sub-and-union). -->
+    Let \(L/K/F\) be a tower of extensions. Then \(L/F\) is finite separable iff both \(L/K\) and \(K/F\) are.
+    { #prop-fin-sep-tower }
 
+!!! proof
+
+    The forward implication was observed after [](#def-sep-elt-ext).
+
+    Suppose that \(L/K\), \(K/F\) are finite separable. By [](#prop-fin-sep-emb), the number of \(F\)-embeddings \(K\to\overline{F}\) is \([K:F]\), and each such embedding has \([L:K]) extensions to \(L\to\overline{F}\). This furnishes every \(F\)-embedding \(L\to\overline{F}\), so the number of embeddings is \([L:F]\); thus the composite \(L/F\) is separable by [](#prop-fin-sep-emb).
+
+!!! corollary
+
+    Separable elemetns of an extension \(\iota:F\to K\) form a subextension.
+    { #cor-sep-elts-form-subext }
+
+!!! proof
+
+    If \(\alpha,\beta\in K/F\) are separable, then the subextension \(F(\alpha,\beta)/F\) is finite by [](<Section-3.md#prop-fin-alg-relation>). It is also separable by [](#cor-fin-sep-tower), since \(F(\alpha,\beta)/F(\alpha)\) and \(F(\alpha)/F\) are finite separable, by [](#cor-sep-elt) and [](#obs-sep-indep). Thus the elements \(\alpha\pm\beta\), \(\alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some finite separable subextension, hence are separable over \(F\) by [](#cor-sep-elt). Clearly, every element of \(\iota(F)\) is also separable over \(F\), as the minimal polynomial is linear, hence the separable elements form a subextension.
+
+!!! proposition
+
+    An extension \(K/F\) is
+
+    1. finite separable iff it is separable and finitely generated, iff it is finitely generated by separable elements.
+    2. separable iff it is union of finite separable extensions, iff it is generated by separable elements.
+
+!!! proof
+
+    If \(K/F\) is finite separable, then it is clearly separable, and finitely generated by [](<Section-2.md#prop-fin-ext-fin-gen>). If it is separable and finitely generated, then it is clearly finitely generated by separable elements. If it is finitely generated by separable elements, then it is finite by [](<Section-3.md#cor-subfield-gen-by-alg-elts>). The subextension consisting of separable elements of \(K/F\) (well-defined by [](#cor-sep-elts-form-subext)) containing the generators, hence must be \(K/F\); that is, \(K/F\) is separable.
+
+    If \(K/F\) is separable, then it is union of finite separable subextensions \(F(\alpha)/F\) by [](#cor-sep-elt), where \(\alpha\) runs over \(K\). If it is union of finite separable subextensions, then each such subextensions are finitely generated by separable elements by the first assertion, so that all such generators together generates \(K/F\). If \(K/F\) is generated by separable elements, then the subextension consisting of separable elements of \(K/F\) (well-defined by [](#cor-sep-elts-form-subext)) containing the generators, hence must be \(K/F\); that is, \(K/F\) is separable.
+
+Next, we introduce separable closure.
+
+!!! definition
+
+    A *separable closure* of a field \(F\)

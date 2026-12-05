@@ -153,7 +153,7 @@ We conclude with the construction of direct limits.
 
 The proof is a tedious check.
 
-??? proof
+!!! proof
 
     We first check that the structures are well-defined.
 
@@ -236,19 +236,3 @@ The proof is a tedious check.
     - It preserves the unit, since \(\varphi(1) = \varphi([(1_{F_i},i)]) = \varphi(\iota_i(1_{F_i})) = \iota'_i(1_{F_i}) = 1_{F'}\).
 
     Since it is a fortiori unique as a function, it is the unique morphism of cones of fields. This completes the proof.
-
-
-<!--
-Field-Theory Section 1~4를 최신 커밋(42284ef) 기준으로 다시 읽었습니다. 파일은 수정하지 않았고, 아래 줄 번호는 현재 파일 기준입니다.
-
-### Section 4
-- **L96~134 (finite 확대의 embedding 개수 명제):** 주석 내용이 그대로 적용됩니다.
-  - L98: "algebraically closed field containing F"는 "대수적으로 닫힌 확대 L"로 바꿉니다.
-  - 일반화는 "`φ:F→L`(L은 대수적으로 닫힘)에 대해 `ψ∘ι=φ`인 ψ의 개수"로 쓰는 편이 간단합니다. 그러면 F′와 E가 필요 없어지고, φ/ϕ를 섞어 쓴 것도 정리됩니다.
-  - tikzcd(L104~110, L120~128)의 `no head` 선은 ι가 붙은 화살표로 바꿉니다.
-  - L113: `F')`는 괄호가 짝이 안 맞습니다.
-  - L117: "K = F"는 "ι가 동형"으로 바꿉니다.
-  - L118: `α∈K∖F`는 `α∈K∖ι(F)`로 바꿉니다.
-  - L134: TBU 이후 마무리 순서(주석의 1~5)는 그대로 쓸 수 있습니다.
-  - 주석 처리된 옛 증명(L146)이 인용하는 `rmk-simple-ext-repn-zeros`는 존재하지 않는 앵커입니다. 옮겨 쓸 때 `prop-adjoining-zero`로 바꿔야 합니다.
--->
