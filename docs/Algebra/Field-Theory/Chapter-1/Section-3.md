@@ -6,7 +6,16 @@ We now introduce algebraic extensions, and relate this with finite / finitely ge
 
     Let \(\alpha\in K/F\), and \(f\in F[x]\) be a polynomial. Then \(f(\alpha)\) denotes the image of \(\iota_\ast f\) under the evaluation homomorphism \(K[x]\to K\), \(x\mapsto\alpha\). If \(f(\alpha) = 0\), we say that \(\alpha\) is a *zero* of \(f\), or that \(f\) *vanishes* at \(\alpha\).
 
-Note that the composition \(F[x]\to K[x]\to K\) is the universal \(F\)-algebra morphism sending \(x\) to \(\alpha\in K\). Thus \(f(\alpha) = 0\) if and only if \(f\) is in the kernel of this universal morphism. Also, recall that \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm.
+- The composition \(F[x]\to K[x]\to K\) is the universal \(F\)-algebra morphism sending \(x\) to \(\alpha\in K\), and \(f(\alpha) = 0\) if and only if \(f\) is in the kernel of this universal morphism.
+- Suppose that \(\varphi:K\to L\) is an \(F\)-embedding. Then \(\alpha\in K\) is a zero of \(f\) iff \(\varphi(\alpha)\in L\) is a zero of \(f\); indeed, the composition \(F[x]\to K\xrightarrow{\varphi}L\) is the universal morphism of \(F\)-algebras sending \(x\) to \(\varphi(\alpha)\), and as \(\varphi\) is injective it preserves kernels.
+    
+    A more direct proof is given. Writing \(f(x) = \sum_{i=0}^{n}a_ix^i\),
+    
+    \[f(\varphi(\alpha)) = \sum_{i=0}^{n}\iota'(a_i)\varphi(\alpha)^i = \sum_{i=0}^{n}\varphi(\iota(a_i))\varphi(\alpha^i) = \varphi\left(\sum_{i=0}^{n}\iota(a_i)\alpha^i\right) = \varphi(f(\alpha))\]
+
+    and \(f(\alpha) = 0\) iff \(f(\varphi(\alpha)) = 0\), as \(\varphi\) is injective ring homomorphism. In particular, \(\alpha\) being a zero of \(F\) is independent of which extension of \(F\) containing \(\alpha\) we are considering (although the value depends).
+
+- Also, \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm.
 
 !!! definition "Algebraic Elements / Extensions"
 
