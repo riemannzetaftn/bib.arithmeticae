@@ -109,11 +109,11 @@ The nature of finite separable extensions is captured by the following property.
     Then we prove the inequality for \(L = \bar{F}\) by induction on the degree.
     
     - If \([K:F] = 1\), then \(K = F\), hence there is only one lifting, so the inequality holds.
-    - If \([K:F] > 1\), take \(\alpha\in K\setminus F\). Consider the following tower of extensions: 
+    - If \([K:F] > 1\), take \(\alpha\in K\setminus\iota(F)\). Consider the following tower of extensions: 
 
         ```tikzcd
             \begin{tikzcd}
-                K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &\bar{F}\\
+                K \arrow[rr,"\psi"{description}]\arrow[d, no head] & &\bar{F}\\
                 F(\alpha) \arrow[urr,"\varphi"{description}]\arrow[d, no head]\\
                 F \arrow[uurr,hook]
             \end{tikzcd}
@@ -123,11 +123,13 @@ The nature of finite separable extensions is captured by the following property.
 
         The number of \(\varphi\) is, by [](<Section-3.md#prop-adjoining-zero>), the number of distinct zeros of \(m_{\alpha,F}\) in \(L\), which is at most \(\deg_F(m_{\alpha,F}) = [F(\alpha),F]\).
 
-        Given an \(F\)-embedding \(F(\alpha)\to L\), the number of preimages of the restriction map is the number of \(F(\alpha)\)-embeddings \(K\to L\). By induction hypothesis (note that \([K:F(\alpha)] = [K:F]/[F(\alpha):F] < [K:F]\)), this is at most \([K:F(\alpha)]\).
+        Given an \(F\)-embedding \(F(\alpha)\to L\), the number of preimages of the restriction map is the number of \(F(\alpha)\)-embeddings \(K\to L\). By induction hypothesis (by the [](<Section-2.md#prop-deg-multi>), \([K:F(\alpha)] = [K:F]/[F(\alpha):F] < [K:F]\)), this is at most \([K:F(\alpha)]\).
 
         Thus by combining these results, we see that the number of \(\psi\) is at most \([K:F(\alpha)][F(\alpha):F] = [K:F]\).
     
-    We now prove the equality for the separable extensions. TBU
+    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros, so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by [](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
+
+    Suppose that there is a non-separable element \(\alpha\in K/F\). Then the number of \(F\)-embeddings \(F(\alpha)\to L\) is strictly less than \([F(\alpha):F]\). Since each such embedding has at most \([K:F(\alpha)]\) extensions to \(K\), we see that the total number of \(F\)-embeddings \(K\to L\) is strictly less than the product \([K:F]\). Therefore, we have established the equivalence of separability and equality, and the proof is complete.
 
 
 <!-- !!! theorem
