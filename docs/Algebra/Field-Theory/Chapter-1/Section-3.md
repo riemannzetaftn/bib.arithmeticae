@@ -154,7 +154,7 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
 
     Since the composition \(F\to K\to\bar{K}\) is an algebraically closed extension of \(F\), and \(\bar{F}/F\) is an algebraic extension, we have an \(F\)-embedding \(\bar{F}\to\bar{K}\); thus we have the above commutative diagram.
 
-    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\to\bar{F}\), and this again extends to an \(K\)-embedding \(\bar{K}\to\bar{F}\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(\bar{F}\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by [](#obs-min-poly-base-change).
+    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\to\bar{F}\), and this again extends to an \(K\)-embedding \(\bar{K}\to\bar{F}\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(\bar{F}\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by the [observation](#obs-min-poly-base-change).
 
 There are many proof that the field \(\bbC\) is algebraically closed (in particular, it is an algebraic closure of \(\bbR\)), using complex analysis, algebraic topology, or even Galois theory with little real analysis. In general, it is not obvious that a field has an algebraic closure, or even an algebraically closed extension: the following proof is due to Emil Artin.
 
