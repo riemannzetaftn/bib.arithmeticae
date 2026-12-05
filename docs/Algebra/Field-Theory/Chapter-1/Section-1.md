@@ -22,7 +22,7 @@ That is, we can either modify the domain or the codomain, to factorize the given
 
 !!! example "Field Extension"
 
-    We have classical tower of fields \(\bbC/\bbR/\bbQ\). The field \(\bbQ[\sqrt{2}] = \{a+b\sqrt{2}:a,b\in\bbQ\}\) is easily seen to be a subfield of \(\bbR\) containing \(\bbQ\), hence is a subextension of \(\bbR/\bbQ\). Note that there are two \(\bbQ\)-embeddings of \(\bbQ[\sqrt(2)]/\bbQ\) to \(\bbR/\bbQ\), the classical inclusion and the one sending \(\sqrt{2}\) to \(-\sqrt{2}\); i.e. \(a+b\sqrt{2}\mapsto a-b\sqrt{2}\).
+    We have classical tower of fields \(\bbC/\bbR/\bbQ\). The field \(\bbQ[\sqrt{2}] = \{a+b\sqrt{2}:a,b\in\bbQ\}\) is easily seen to be a subfield of \(\bbR\) containing \(\bbQ\), hence is a subextension of \(\bbR/\bbQ\). Note that there are two \(\bbQ\)-embeddings of \(\bbQ[\sqrt{2}]/\bbQ\) to \(\bbR/\bbQ\), the classical inclusion and the one sending \(\sqrt{2}\) to \(-\sqrt{2}\); i.e. \(a+b\sqrt{2}\mapsto a-b\sqrt{2}\).
 
     This tells us the difference of \(F\)-embeddings and of subextensions. Even if there is a subextension, its inclusion may not be the only \(F\)-embedding.
 
@@ -130,9 +130,9 @@ Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is 
 
 !!! proof
 
-    If \(g\mid f\) in \(F[x]\), then \(f = gh\) for some \(h\in F[x]\), and hence \(\iota_\ast f = (\iota_\ast g)(\iota_\ast h)\), so that \(\iota_\ast f\mid\iota_\ast g\). Suppose that \(\iota_\ast f\mid\iota_\ast g\). By the division algorithm on \(F[x]\), we have unique \(q, r\in F[x]\) with \(f = qg + r\), \(\deg(r)<\deg(g)\). Then \(\iota_\ast f = (\iota_\ast q)(\iota_\ast g) + \iota_\ast r\) where \(\deg(\iota_\ast r) = \deg(r) < \deg(g) = \deg(\iota_\ast g)\), so that by uniqueness of division in \(K[x]\), \(\iota_\ast r = 0\) and hence \(r = 0\).
+    If \(g\mid f\) in \(F[x]\), then \(f = gh\) for some \(h\in F[x]\), and hence \(\iota_\ast f = (\iota_\ast g)(\iota_\ast h)\), so that \(\iota_\ast g\mid\iota_\ast f\). Suppose that \(\iota_\ast g\mid\iota_\ast f\). By the division algorithm on \(F[x]\), we have unique \(q, r\in F[x]\) with \(f = qg + r\), \(\deg(r)<\deg(g)\). Then \(\iota_\ast f = (\iota_\ast q)(\iota_\ast g) + \iota_\ast r\) where \(\deg(\iota_\ast r) = \deg(r) < \deg(g) = \deg(\iota_\ast g)\), so that by uniqueness of division in \(K[x]\), \(\iota_\ast r = 0\) and hence \(r = 0\).
 
-    Let \(d = \gcd(f,g)\) and \(d' = \gcd(\iota_\ast f,\iota_\ast g)\). Then \(\iota_\ast d \mid \iota_\ast f, \iota_\ast g\), so that \(\iota_\ast d\mid d'\). Also, \(d = af+bg\) for some \(a, b\in F[x]\), so that \(d\mid(\iota_\ast a)(\iota_\ast f)+(\iota_\ast b)(\iota_\ast g) = \iota_\ast d\). Since both \(\iota_\ast d\) and \(d'\) are monic, we see that they are equal.
+    Let \(d = \gcd(f,g)\) and \(d' = \gcd(\iota_\ast f,\iota_\ast g)\). Then \(\iota_\ast d \mid \iota_\ast f, \iota_\ast g\), so that \(\iota_\ast d\mid d'\). Also, \(d = af+bg\) for some \(a, b\in F[x]\), so that \(d'\mid(\iota_\ast a)(\iota_\ast f)+(\iota_\ast b)(\iota_\ast g) = \iota_\ast d\). Since both \(\iota_\ast d\) and \(d'\) are monic, we see that they are equal.
 
 We conclude with the construction of direct limits.
 
@@ -241,30 +241,7 @@ The proof is a tedious check.
 <!--
 Field-Theory Section 1~4를 최신 커밋(42284ef) 기준으로 다시 읽었습니다. 파일은 수정하지 않았고, 아래 줄 번호는 현재 파일 기준입니다.
 
-현재 Section 1 정의(L10)에서 subextension은 "F→K'의 상 ι'(F)를 포함하는 K'의 부분체 E, 그리고 F→E는 ι'를 제한한 사상"과 같습니다. 그래서 주석에서 "subextension은 F-embedding이니 상(image)이나 φ(α)로 바꾸라"고 한 항목은 모두 필요 없어졌습니다. 남는 수정은 다음 세 경우뿐입니다.
-
-- **탑의 둘째 사상이 포함이 아닌 경우:** `L/K/F`, `F→E→K`처럼 일반 사상으로 이어지는 곳.
-- **푸시포워드가 빠진 경우:** `ι_*f`를 써야 하는데 `f`로 쓴 곳.
-- **F와 ι(F)를 구분하지 않은 경우:** `F`를 `ι(F)`로 써야 하는 곳.
-
-## 이제 고칠 필요가 없는 항목 (주석에서 지우면 됩니다)
-
-- Section 3 cor-alg-elt-char (L69~75): "finite subextension에 들어 있다"는 지금 정의로 그대로 맞습니다.
-- Section 3 prop-fin-alg-relation (L80~92): "union of finite subextensions"는 K의 부분체들의 합집합이라 그대로 됩니다.
-- Section 3 cor-alg-elts-form-subext (L94~100): 이미 `ι(F)`로 고쳐져 있습니다.
-- Section 3 prop-alg-closure-weak-universal의 진술 (L123): 이미 "algebraically closed extension `ι:F→L`"로 고쳐져 있습니다.
-- Section 3 Zorn poset (L130): `E/F`가 K/F의 subextension이면 곧 ι(F)를 포함하는 K의 부분체이므로 그대로 둬도 됩니다.
-- Section 4 obs-sep-sub-and-union (L89): 그대로 맞습니다. "union of separable subextensions"도 마찬가지입니다.
-- 주석 끝의 "K/F 분리 ⇔ 유한 분리 subextension들의 합집합": "부분체들의 합집합으로 쓰라"는 주의는 필요 없습니다. 다만 이 진술은 아직 본문에 없으니 나중에 추가해야 합니다.
-
-## 여전히 고쳐야 하는 곳
-
 ### Section 4
-- **L91 (obs-sep-base-change):** 이 항목은 아직 남아 있습니다. E가 부분체여도 F→E는 포함이 아니기 때문입니다.
-  - `m_{α,E} ∣ m_{α,F}`는 `m_{α,E} ∣ ι_{E*}m_{α,F}`로 고칩니다.
-  - 근거로 두 사실이 필요한데, 본문 어디에도 명시돼 있지 않습니다.
-    - 분리다항식의 푸시포워드는 분리다항식이다(L24를 고친 뒤의 내용).
-    - 분리다항식의 약수는 분리다항식이다.
 - **L96~134 (finite 확대의 embedding 개수 명제):** 주석 내용이 그대로 적용됩니다.
   - L98: "algebraically closed field containing F"는 "대수적으로 닫힌 확대 L"로 바꿉니다.
   - 일반화는 "`φ:F→L`(L은 대수적으로 닫힘)에 대해 `ψ∘ι=φ`인 ψ의 개수"로 쓰는 편이 간단합니다. 그러면 F′와 E가 필요 없어지고, φ/ϕ를 섞어 쓴 것도 정리됩니다.
@@ -274,11 +251,4 @@ Field-Theory Section 1~4를 최신 커밋(42284ef) 기준으로 다시 읽었습
   - L118: `α∈K∖F`는 `α∈K∖ι(F)`로 바꿉니다.
   - L134: TBU 이후 마무리 순서(주석의 1~5)는 그대로 쓸 수 있습니다.
   - 주석 처리된 옛 증명(L146)이 인용하는 `rmk-simple-ext-repn-zeros`는 존재하지 않는 앵커입니다. 옮겨 쓸 때 `prop-adjoining-zero`로 바꿔야 합니다.
-
-## 정의와 무관하게 이번에 보인 것
-- **Section 1 L125 (lem-div-gcd-invariant 증명):**
-  - "so that `ι_*f ∣ ι_*g`"와 "Suppose that `ι_*f ∣ ι_*g`"의 나눗셈 방향이 반대입니다. 둘 다 `ι_*g ∣ ι_*f`여야 합니다.
-- **Section 1 L127 (같은 증명):** "`d ∣ (ι_*a)(ι_*f)+…`"는 `d' ∣ …`의 오타입니다.
-- **Section 1 L16:** `\sqrt(2)`는 `\sqrt{2}`의 오타입니다.
-- **마무리:** 모두 고친 뒤 `Chapter-1/index.md`의 "Warning: this is going under revision…" 문구를 지우면 됩니다. Section 3 끝의 주석 블록도 위 내용으로 바꾸면 됩니다.
 -->

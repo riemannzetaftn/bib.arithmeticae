@@ -1,15 +1,17 @@
 # Section 4. Separable Extensions
 
-Now we introduce separable extensions, which are special types of algebraic extensions. We start with the following definition.
+Now we introduce separable extensions, which are special types of algebraic extensions. We start with separable polynomials.
 
 !!! definition "Separable Polynomial"
 
-    A polynomial \(f\in F[x]\) is said to be *separable* if in \(\bar{F}\), it has no multiple zeros: i.e. in the factorization \((\iota_\ast f)(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\bar{F}[x]\), the numbers \(\alpha_i\) are distinct.
+    A polynomial \(f\in F[x]\) is said to be *separable* if in \(\overline{F}\), it has no multiple zeros: i.e. in the factorization \(f(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\overline{F}[x]\), the zeros \(\alpha_i\) are distinct.
+    { #def-sep-poly }
 
-Let us observe the following.
-
-- Let \(\iota:F\to K\) be any extension. Then \(\bar{F}\) can be \(F\)-embedded into \(\bar{K}\) by [](<Section-3.md#cor-alg-clos-functorial-and-isom>). Thus the factorization in \(\bar{F}\) induces a factorization of \(\iota_\ast f\) in \(\bar{K}\), so that the zeros and their multiplicities are preserved by \(\iota_\ast\). In particular, \(f\) is separable iff \(\iota_\ast f\) is.
-- As a consequence, the above definition can be generalized: \(f\) is separable iff it has no multiple zero in any field extension \(\iota:F\to K\) where \(\iota_\ast f\) splits into linear factors. Indeed, the factorization \(\iota_\ast f = a\prod_{i=1}^{n}(x-\alpha_i)\) gives the factorization in \(\bar{K}\), 
+- Let \(\iota:F\to K\) be any extension. Then \(\iota\) can be extended to an extension \(\iota':\overline{F}\to\overline{K}\) by [](<Section-3.md#cor-alg-clos-functorial-and-isom>). Thus the factorization in \(\overline{F}[x]\) induces a factorization \(\iota_\ast f = a\prod_{i=1}^{n}(x-\iota(\alpha_i))\) in \(\overline{K}[x]\), so that the zeros and their multiplicities are preserved by \(\iota\). In particular, \(f\) is separable iff \(\iota_\ast f\) is.
+- As a consequence, the above definition can be generalized: \(f\) is separable iff it has no multiple zero in some field extension \(\iota:F\to K\) where \(\iota_\ast f\) splits into linear factors. Indeed, the factorization \(f = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\overline{F}[x]\) gives the factorization in \(\overline{K}[x]\), and as zeros lie in \(K\), it is a factorization in \(K[x]\), so the zeros and their multiplicities are preserved by \(\iota\).
+    { #obs-zero-multi-sep-preserved }
+- If \(g\mid f\) in \(F[x]\), then it does in \(\overline{F}[x]\). It follows that the zeros of \(g\) form a sub-multiset of the zeros of \(f\), and hence if \(f\) is separable, then so is \(g\).
+    { #obs-sep-divisor-sep }
 
 There are various characterizations of separable polynomials, and we introduce them before diving into separable elements and extensions. A first is the derivative criterion, which you have seen in calculus: derivative of polynomials can be defined in algebraic settings, and the criterion continues to hold.
 
@@ -17,18 +19,18 @@ There are various characterizations of separable polynomials, and we introduce t
 
     Given a polynomial \(f\in F[x]\), \(f(x) = \sum_{i=0}^{n}a_ix^i\), its *(algebraic) derivative* is given by \(f'(x) = \sum_{i=1}^{n}ia_ix^{i-1}\).
 
-Then the usual laws of derivation, namely the \(F\)-linearity and the product rule \((fg)' = f'g + fg'\), continues to hold; it is a straightforward computation. Obviously, this remains invariant if we extend the base field; we have \((\iota_\ast f)' = \iota_\ast(f')\).
+Then the usual laws of derivation, namely the \(F\)-linearity and the product rule \((fg)' = f'g + fg'\), continues to hold; verifications are done by straightforward computation. Obviously, this remains invariant if we extend the base field; we have \((\iota_\ast f)' = \iota_\ast(f')\).
 
 !!! proposition
 
     A zero \(\alpha\in K\) of a polynomial \(f\in F[x]\) is a multiple zero if and only if it is also a zero of \(f'\). Therefore, \(f\) is separable if and only if \(\gcd(f,f') = 1\).
     { #prop-sep-poly-derivative-test }
 
-Being a zero, their multiplicity, derivative, and gcds are preserved by \(F\)-embeddings and their induced map on polynomials; thus we may replace \(K\) by \(\bar{F}\), which we do below.
+Being a zero, their multiplicity, derivative, and gcds are preserved by \(F\)-embeddings and their induced map on polynomials; thus we may replace \(K\) by \(\overline{F}\), which we do below.
 
 !!! proof
 
-    If \(\alpha\) is a multiple zero, then \(\iota_\ast f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\in\bar{F}[x]\). Then \(\iota_\ast f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(\iota_\ast f(x) = (x-\alpha)g(x)\) for some \(g(x)\in\bar{F}[x]\), and \(\iota_\ast f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(\iota_\ast f(x) = (x-\alpha)^2h(x)\) as desired.
+    If \(\alpha\) is a multiple zero, then \(f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\in\overline{F}[x]\). Then \(f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(f(x) = (x-\alpha)g(x)\) for some \(g(x)\in\overline{F}[x]\), and \(f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(f(x) = (x-\alpha)^2h(x)\) as desired.
 
     If \(\gcd(f,f')\neq 1\), take an irreducible factor \(g\) of the gcd. Then any zero of \(g\) (which exists in the algebraic closure) is a zero of both \(f\) and \(f'\), hence a multiple zero of \(f\), and \(f\) is not separable. Conversely, if \(f\) is not separable, then there is a multiple zero \(\alpha\), which is also a zero of \(f'\). Then \(m_{\alpha,F}\) divides both \(f\) and \(f'\), so that \(\gcd(f,f')\neq 1\).
 
@@ -61,7 +63,7 @@ Then the derivative criterion tells which irreducible polynomials are separable.
 
     Suppose that the characteristic is \(p\). If \(f\) is separable, then we may take \(k = 0\) and \(g = f\). If \(f\) is not separable, then as above we have \(f' = 0\). If we write \(f(x) = \sum_{i=0}^{n}a_ix^i\), this implies that \(ia_i = 0\) for all \(i = 1, \cdots, n\); thus either \(a_i = 0\) or \(i = 0\). That is, \(a_i = 0\) whenever \(p\mid i\), or \(f\) is a polynomial in \(x^p\). Thus there is some polynomial \(g\) with \(f(x) = g(x^p)\). The polynomial \(g\) is irreducible, for otherwise a nontrivial factorization \(g = g_1g_2\) (where both \(g_1, g_2\) are nonconstant) would lead to a nontrivial factorization \(f(x) = g_1(x^p)g_2(x^p)\). If \(g\) is separable, then we are done with \(k = 1\), and if not, there is further irreducible polynomial \(h\) such that \(g(x) = h(x^p)\) and hence \(f(x) = h(x^{p^2})\). By continuing this, we must stop at a point, since \(f\) and the polynomials \(g, h, \cdots\) are nonconstant, and the degree of \(f\) is finite. Thus we end up with the expression \(f(x) = g(x^{p^k})\) where \(g\) is separable and irreducible.
 
-    Let \(\iota:F\to\bar{F}\), and factorize such \(\iota_\ast g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(\bar{F}\) is algebraically closed, there is some \(\beta_i\in\bar{F}\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
+    Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(\overline{F}\) is algebraically closed, there is some \(\beta_i\in\overline{F}\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
 
 !!! definition
 
@@ -75,9 +77,9 @@ Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f
 
 !!! proof
 
-    If \(F\) has characteristic \(0\), then we are done by [](#prop-irred-sep-condition). If it has characteristic \(p\), then let us write an irreducible polynomial \(f\) as \(g(x^{p^k})\) with \(g\) separable. Writing \(g(x) = \sum_{i=0}^{n}a_ix^i\), we see that each \(a_i\) is \(p^k\)-th power of some \(b_i\in F\), since the powering by \(p^k\) is \(k\)-times composition of the Frobenius automorphism. Then \(f(x) = \sum_{i=0}^{n}b_i^{p^k}x^{ip^k} = \left(\sum_{i=0}^{n}b_ix^i\right)^{p^k}\), hence if \(k\ge 1\), \(f\) is not irreducible; thus we must have \(k = 0\) and \(f\) is separable.
+    If a perfect field \(F\) has characteristic \(0\), then we are done by [](#prop-irred-sep-condition) 1. If it has characteristic \(p\), then let us write an irreducible polynomial \(f\) as \(g(x^{p^k})\) with \(g\) separable and irreducible. Writing \(g(x) = \sum_{i=0}^{n}a_ix^i\), we see that each \(a_i\) is \(p^k\)-th power of some \(b_i\in F\), since the powering by \(p^k\) is \(k\)-times composition of the Frobenius automorphism. Then \(f(x) = \sum_{i=0}^{n}b_i^{p^k}x^{ip^k} = \left(\sum_{i=0}^{n}b_ix^i\right)^{p^k}\), hence if \(k\ge 1\), \(f\) is not irreducible; thus we must have \(k = 0\) and \(f = g\) is separable.
     
-    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = \iota(a)\) for some \(b\in\bar{F}\), then \(x^p-\iota(a) = (x-b)^p\). Thus \(x^p-a\) is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
+    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in\overline{F}\), then \(x^p-a = (x-b)^p\). Thus \(x^p-a\) is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
     
     The second assertion follows from the first and [](#prop-sep-into-irred-factors).
 
@@ -87,33 +89,22 @@ Now we introduce the separable extensions.
 
     An element \(\alpha\in K/F\) is called *separable* (or *separably algebraic*) if it is algebraic over \(F\) and the minimal polynomial \(m_{\alpha,F}\) is separable. The extension \(K/F\) is called *separable* (or *separably algebraic*) if every element of \(K\) is separable over \(F\).
 
-The following observations are immediate: let \(E/F\) be a subextension of a separable extension \(K/F\).
+Let \(\iota:F\to K, \iota':K\to L\) be a tower of extensions.
 
-- From the [observation 1](<Section-3.md#obs-min-poly-indep>), we see that if \(\alpha\in E\), then the minimal polynomial over \(F\) is the same in \(E\) or \(K\), hence any subextension of a separable extension \(K/F\) is also separable. Conversely, this argument shows that any union of separable subextensions is also separable.
+- From the [observation 1](<Section-3.md#obs-min-poly-indep>), we see that if \(\alpha\in E\), then \(\iota'_\ast m_{\alpha,F} = m_{\iota'(\alpha),F}\). Thus from the observations following [](#def-sep-poly), we see that if \(L/F\) is separable then so is \(E/F\).
     { #obs-sep-sub-and-union }
-- From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in K\), \(m_{\alpha,E}\mid\iota_\ast m_{\alpha,F}\), so that \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
+- From the [observation 2](<Section-3.md#obs-min-poly-base-change>), we see that if \(\alpha\in L\), \(m_{\alpha,E}\mid\iota_\ast m_{\alpha,F}\). Thus from the observations following [](#def-sep-poly), \(m_{\alpha,E}\) is also separable and hence \(K/E\) is separable.
     { #obs-sep-base-change }
 
 The nature of finite separable extensions is captured by the following property.
 
 !!! proposition
 
-    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to L\) where \(L\) is any algebraically closed field containing \(F\) is independent of \(L\). The number is at most \([K:F]\), and the equality holds if and only if \(K/F\) is separable.
+    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to L\), where \(L\) is any algebraically closed extension of \(F\), is independent of \(L\). The number is at most \([K:F]\), and the equality holds if and only if \(K/F\) is separable.
 
 !!! proof
 
-    We prove a slightly more general statement. Let \(\varphi:F\to F'\) be an isomorphism of fields. Then there are at most \([K:F]\) embeddings \(\psi:K\to L\) (called liftings) making the following diagram commutative: 
-
-    ```tikzcd
-        \begin{tikzcd}
-            K \arrow[rr,"\psi"{description}]\arrow[dd, no head] & &L \arrow[dd,no head]\\
-            \\
-            F \arrow[rr,"\varphi"{description}] & &F'
-        \end{tikzcd}
-    ```
-    where the number is independent of \(L\), and equals \([K:F]\) iff \(K/F\) is separable.
-
-    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the embedding has image inside the algebraic closure of \(F'\) in \(L\) by [](<Section-3.md#prop-alg-closure-weak-universal>) and [](<Section-3.md#thm-Artin-alg-closure>). Thus we may replace \(L\) by the algebraic closure of \(F') inside \(L\), and as any two algebraic closures are \(F'\)-isomorphic, the number is regardless of the choice of \(L\).
+    We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the embedding has image inside the algebraic closure of \(F'\) in \(L\) by [](<Section-3.md#prop-alg-closure-weak-universal>) and [](<Section-3.md#thm-Artin-alg-closure>). Thus we may replace \(L\) by the algebraic closure of \(F'\) inside \(L\), and as any two algebraic closures are \(F'\)-isomorphic, the number is regardless of the choice of \(L\).
 
     Then we prove the inequality by induction on the degree.
     
@@ -139,16 +130,16 @@ The nature of finite separable extensions is captured by the following property.
 
 <!-- !!! theorem
 
-    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F]\), and this equals \([K:F]\) if and only if \(K/F\) is separable. In general, an extension is separable if and only if it is union of finite separable subextensions.
+    Let \(K/F\) be a finite extension. The number of \(F\)-embeddings \(K\to\overline{F}\) is at most \([K:F]\), and this equals \([K:F]\) if and only if \(K/F\) is separable. In general, an extension is separable if and only if it is union of finite separable subextensions.
 
 !!! proof
 
-    We use induction on the degree \([K:F]\). To avoid delicacy regarding identification, we slightly generalize the statement: given an isomorphism of fields \(\varphi:F\to F'\), and a finite extension \(K/F\), there is at most \([K:F]\) liftings \(\psi:K\to\bar{F'}\), and the equality holds iff \(K/F\) is separable. Here, the lifting means a morphism making the following diagram commutative:
+    We use induction on the degree \([K:F]\). To avoid delicacy regarding identification, we slightly generalize the statement: given an isomorphism of fields \(\varphi:F\to F'\), and a finite extension \(K/F\), there is at most \([K:F]\) liftings \(\psi:K\to\overline{F'}\), and the equality holds iff \(K/F\) is separable. Here, the lifting means a morphism making the following diagram commutative:
 
     
-    Then our theorem follows by taking \(\varphi = \id_F\). If the degree is \(1\), then there is nothing to prove; the extension is always separable, as minimal polynomials are linear, and the lifting is unique. Suppose that \([K:F]\ge 2\), and choose an element \(\alpha\in K\setminus F\). Then the number of liftings \(F(\alpha)\to\bar{F'}\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\) in \(\bar{F'}\), by [](<Section-3.md#rmk-simple-ext-repn-zeros>), which is at most \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) and the equality holds iff \(\alpha\) is separable over \(F\). Each such lifting has at most \([K:F(\alpha)]\) distinct extensions to \(K\to\bar{F'}\) by the induction hypothesis, as \([K:F(\alpha)] < [K:F]\). since extensions of different embeddings are different, we see that there are at most \([K:F(\alpha)]\deg_s(m_{\alpha,F})\le[K:F(\alpha)][F(\alpha):F] = [K:F]\) embeddings of extensions.
+    Then our theorem follows by taking \(\varphi = \id_F\). If the degree is \(1\), then there is nothing to prove; the extension is always separable, as minimal polynomials are linear, and the lifting is unique. Suppose that \([K:F]\ge 2\), and choose an element \(\alpha\in K\setminus F\). Then the number of liftings \(F(\alpha)\to\overline{F'}\) is the number of zeros of \(\varphi_\ast m_{\alpha,F}\) in \(\overline{F'}\), by [](<Section-3.md#rmk-simple-ext-repn-zeros>), which is at most \(\deg(m_{\alpha,F}) = [F(\alpha):F]\) and the equality holds iff \(\alpha\) is separable over \(F\). Each such lifting has at most \([K:F(\alpha)]\) distinct extensions to \(K\to\overline{F'}\) by the induction hypothesis, as \([K:F(\alpha)] < [K:F]\). since extensions of different embeddings are different, we see that there are at most \([K:F(\alpha)]\deg_s(m_{\alpha,F})\le[K:F(\alpha)][F(\alpha):F] = [K:F]\) embeddings of extensions.
 
-    Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable by the [observation 2](#obs-sep-base-change). If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\bar{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\bar{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
+    Suppose that \(K/F\) is separable. Then we have equality \(\deg_s(m_{\alpha,F}) = \deg(m_{\alpha,F}) = [F(\alpha),F]\), hence we have equality by induction; note that \(K/F(\alpha)\) is also separable by the [observation 2](#obs-sep-base-change). If \(K/F\) is not separable, then for some \(\alpha\in K/F\), the number of \(F\)-embeddings \(F(\alpha)\to\overline{F}\) is \(\deg_s(m_{\alpha,F}) < [F(\alpha),F]\), so that the number of \(F\)-embeddings \(K\to\overline{F}\) is at most \([K:F(\alpha)]\deg_s(m_{\alpha,F}) < [K:F]\), so we do not have equality. This completes the proof.
 
     Let \(K/F\) be any extension of fields. If it is separable, then by definition it is algebraic, hence is a union of finite subextensions, which are separable by the [observation 1](#obs-sep-sub-and-union). Conversely, if \(K/F\) is union of finite separable subextensions, then it is separable by the same [observation](#obs-sep-sub-and-union). -->
 
