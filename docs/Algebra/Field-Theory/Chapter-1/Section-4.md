@@ -249,3 +249,4 @@ The relative separable closure is the maximal separable subextension of \(K/F\).
     1. \(K/F\) is purely inseparable.
     2. \(K = F\), or \(\char(F) = p\) and every \(\alpha\in K\) has minimal polynomial of the form \(x^{p^k}-a = (x-\alpha)^{p^k}\).
     3. \(K = F\), or \(\char(F) = p\) and for every \(\alpha\in K\), \(\alpha^{p^n}\in K\) for some \(n\ge 0\).
+
