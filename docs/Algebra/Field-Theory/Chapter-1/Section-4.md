@@ -4,13 +4,13 @@ Now we introduce separable extensions, which are special types of algebraic exte
 
 !!! definition "Separable Polynomial"
 
-    A polynomial \(f\in F[x]\) is said to be *separable* if in \(\overline{F}\), it has no multiple zeros: i.e. in the factorization \(f(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\overline{F}[x]\), the zeros \(\alpha_i\) are distinct.
+    A polynomial \(f\in F[x]\) is said to be *separable* if in \(F^a\), it has no multiple zeros: i.e. in the factorization \(f(x) = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(F^a[x]\), the zeros \(\alpha_i\) are distinct.
     { #def-sep-poly }
 
-- Let \(\iota:F\to K\) be any extension. Then \(\iota\) can be extended to an extension \(\iota':\overline{F}\to\overline{K}\) by [](<Section-3.md#cor-alg-cl-functorial-and-isom>). Thus the factorization in \(\overline{F}[x]\) induces a factorization \(\iota_\ast f = a\prod_{i=1}^{n}(x-\iota(\alpha_i))\) in \(\overline{K}[x]\), so that the zeros and their multiplicities are preserved by \(\iota\). In particular, \(f\) is separable iff \(\iota_\ast f\) is.
-- As a consequence, the above definition can be generalized: \(f\) is separable iff it has no multiple zero in some field extension \(\iota:F\to K\) where \(\iota_\ast f\) splits into linear factors. Indeed, the factorization \(f = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(\overline{F}[x]\) gives the factorization in \(\overline{K}[x]\), and as zeros lie in \(K\), it is a factorization in \(K[x]\), so the zeros and their multiplicities are preserved by \(\iota\).
+- Let \(\iota:F\to K\) be any extension. Then \(\iota\) can be extended to an extension \(\iota':F^a\toK^a\) by [](<Section-3.md#cor-alg-cl-functorial-and-isom>). Thus the factorization in \(F^a[x]\) induces a factorization \(\iota_\ast f = a\prod_{i=1}^{n}(x-\iota(\alpha_i))\) in \(K^a[x]\), so that the zeros and their multiplicities are preserved by \(\iota\). In particular, \(f\) is separable iff \(\iota_\ast f\) is.
+- As a consequence, the above definition can be generalized: \(f\) is separable iff it has no multiple zero in some field extension \(\iota:F\to K\) where \(\iota_\ast f\) splits into linear factors. Indeed, the factorization \(f = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(F^a[x]\) gives the factorization in \(K^a[x]\), and as zeros lie in \(K\), it is a factorization in \(K[x]\), so the zeros and their multiplicities are preserved by \(\iota\).
     { #obs-zero-multi-sep-preserved }
-- If \(g\mid f\) in \(F[x]\), then it does in \(\overline{F}[x]\). It follows that the zeros of \(g\) form a sub-multiset of the zeros of \(f\), and hence if \(f\) is separable, then so is \(g\).
+- If \(g\mid f\) in \(F[x]\), then it does in \(F^a[x]\). It follows that the zeros of \(g\) form a sub-multiset of the zeros of \(f\), and hence if \(f\) is separable, then so is \(g\).
     { #obs-sep-divisor-sep }
 
 There are various characterizations of separable polynomials, and we introduce them before diving into separable elements and extensions. A first is the derivative criterion, which you have seen in calculus: derivative of polynomials can be defined in algebraic settings, and the criterion continues to hold.
@@ -26,11 +26,11 @@ Then the usual laws of derivation, namely the \(F\)-linearity and the product ru
     A zero \(\alpha\in K\) of a polynomial \(f\in F[x]\) is a multiple zero if and only if it is also a zero of \(f'\). Therefore, \(f\) is separable if and only if \(\gcd(f,f') = 1\).
     { #prop-sep-poly-derivative-test }
 
-Being a zero, their multiplicity, derivative, and gcds are preserved by \(F\)-embeddings and their induced map on polynomials; thus we may replace \(K\) by \(\overline{F}\), which we do below.
+Being a zero, their multiplicity, derivative, and gcds are preserved by \(F\)-embeddings and their induced map on polynomials; thus we may replace \(K\) by \(F^a\), which we do below.
 
 !!! proof
 
-    If \(\alpha\) is a multiple zero, then \(f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\in\overline{F}[x]\). Then \(f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(f(x) = (x-\alpha)g(x)\) for some \(g(x)\in\overline{F}[x]\), and \(f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(f(x) = (x-\alpha)^2h(x)\) as desired.
+    If \(\alpha\) is a multiple zero, then \(f(x) = (x-\alpha)^2g(x)\) for some \(g(x)\inF^a[x]\). Then \(f'(x) = 2(x-\alpha)g(x) + (x-\alpha)^2g'(x)\), hence it vanishes at \(\alpha\). Conversely, suppose that \(f(\alpha) = f'(\alpha) = 0\). Then \(f(x) = (x-\alpha)g(x)\) for some \(g(x)\inF^a[x]\), and \(f'(x) = g(x) + (x-\alpha)g'(x)\) so that \(g(\alpha) = f'(\alpha) = 0\), \(g(x) = (x-\alpha)h(x)\), and \(f(x) = (x-\alpha)^2h(x)\) as desired.
 
     If \(\gcd(f,f')\neq 1\), take an irreducible factor \(g\) of the gcd. Then any zero of \(g\) (which exists in the algebraic closure) is a zero of both \(f\) and \(f'\), hence a multiple zero of \(f\), and \(f\) is not separable. Conversely, if \(f\) is not separable, then there is a multiple zero \(\alpha\), which is also a zero of \(f'\). Then \(m_{\alpha,F}\) divides both \(f\) and \(f'\), so that \(\gcd(f,f')\neq 1\).
 
@@ -63,11 +63,11 @@ Then the derivative criterion tells which irreducible polynomials are separable.
 
     Suppose that the characteristic is \(p\). If \(f\) is separable, then we may take \(k = 0\) and \(g = f\). If \(f\) is not separable, then as above we have \(f' = 0\). If we write \(f(x) = \sum_{i=0}^{n}a_ix^i\), this implies that \(ia_i = 0\) for all \(i = 1, \cdots, n\); thus either \(a_i = 0\) or \(i = 0\). That is, \(a_i = 0\) whenever \(p\mid i\), or \(f\) is a polynomial in \(x^p\). Thus there is some polynomial \(g\) with \(f(x) = g(x^p)\). The polynomial \(g\) is irreducible, for otherwise a nontrivial factorization \(g = g_1g_2\) (where both \(g_1, g_2\) are nonconstant) would lead to a nontrivial factorization \(f(x) = g_1(x^p)g_2(x^p)\). If \(g\) is separable, then we are done with \(k = 1\), and if not, there is further irreducible polynomial \(h\) such that \(g(x) = h(x^p)\) and hence \(f(x) = h(x^{p^2})\). By continuing this, we must stop at a point, since \(f\) and the polynomials \(g, h, \cdots\) are nonconstant, and the degree of \(f\) is finite. Thus we end up with the expression \(f(x) = g(x^{p^k})\) where \(g\) is separable and irreducible.
 
-    Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(\overline{F}\) is algebraically closed, there is some \(\beta_i\in\overline{F}\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
+    Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(F^a\) is algebraically closed, there is some \(\beta_i\inF^a\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
 
 !!! definition
 
-    In 2 of the above proposition, the degree \(\deg(g)\), which is the number of distinct zeros of \(f\), is called the *separable degree* of \(f\) and denoted by \(\deg_s(f)\). The number \(p^k\) is called the *inseparable degree* of \(f\), and denoted by \(\deg_i(f)\).
+    In 2 of the above proposition, the degree \(\deg(g)\), which is the number of distinct zeros of \(f\), is called the *separable degree* of \(f\) and denoted by \(\deg_s(f)\). The number \(p^k\) is called the *inseparable degree* of \(f\), and denoted by \(\deg_i(f)\). If \(\deg_i(f) = \deg(f)\), or equivalently \(\deg_s(f) = 1\), we say that \(\alpha\) is *purely inseparable* over \(F\).
 
 Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f) = \deg(f)\) and \(\deg_i(f) = 1\) if the characteristic is \(0\).
 
@@ -79,7 +79,7 @@ Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f
 
     If a perfect field \(F\) has characteristic \(0\), then we are done by [](#prop-irred-sep-condition) 1. If it has characteristic \(p\), then let us write an irreducible polynomial \(f\) as \(g(x^{p^k})\) with \(g\) separable and irreducible. Writing \(g(x) = \sum_{i=0}^{n}a_ix^i\), we see that each \(a_i\) is \(p^k\)-th power of some \(b_i\in F\), since the powering by \(p^k\) is \(k\)-times composition of the Frobenius automorphism. Then \(f(x) = \sum_{i=0}^{n}b_i^{p^k}x^{ip^k} = \left(\sum_{i=0}^{n}b_ix^i\right)^{p^k}\), hence if \(k\ge 1\), \(f\) is not irreducible; thus we must have \(k = 0\) and \(f = g\) is separable.
     
-    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in\overline{F}\), then \(x^p-a = (x-b)^p\). Thus \(x^p-a\) is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
+    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = a\) for some \(b\inF^a\), then \(x^p-a = (x-b)^p\). Thus \(x^p-a\) is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
     
     The second assertion follows from the first and [](#prop-sep-into-irred-factors).
 
@@ -108,7 +108,7 @@ The nature of finite separable extensions is captured by the following property.
 
     We first prove independence. Since \(K/F\) is algebraic by [](<Section-3.md#prop-fin-alg-relation>), the image of \(F\)-embedding \(K\to L\) lie within the algebraic closure of \(F\) in \(L\) by [](<Section-3.md#prop-alg-cl-weak-universal>). Thus we may take \(L\) to be algebraic closures of \(F\), and since any algebraic closures are \(F\)-isomorphic, the number is independent of \(L\).
 
-    Then we prove the inequality for \(L = \overline{F}\) by induction on the degree.
+    Then we prove the inequality for \(L = F^a\) by induction on the degree.
     
     - If \([K:F] = 1\), then \(\iota\) is an isomorphism, hence there is only one lifting, so the inequality holds.
     - If \([K:F] > 1\), take \(\alpha\in K\setminus\iota(F)\). Consider the following tower of extensions: 
@@ -129,7 +129,7 @@ The nature of finite separable extensions is captured by the following property.
 
         Thus by combining these results, we see that the number of \(\psi\) is at most \([K:F(\alpha)][F(\alpha):F] = [K:F]\).
     
-    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros in \(\overline{F}\), so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by the [observation](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
+    We now prove the equality for the separable extensions, along the same lines. If \([K:F] = 1\) the equality holds trivially. In the induction step, the separable polynomial \(m_{\alpha,F}\) has \(\deg_F(\alpha)\)-distinct zeros in \(F^a\), so the number of \(\varphi\) is \([F(\alpha):F]\). Also, the extension \(K/F(\alpha)\) is separable by the [observation](#obs-sep-base-change), hence by induction hypothesis we see that the number of \(\psi\) that restricts to a fixed \(\varphi\) is exactly \([K:F(\alpha)]\). Thus by multiplying, we see that the number of \(\psi\) is exactly \([K:F]\).
 
     Suppose that there is a non-separable element \(\alpha\in K/F\). Then the number of \(F\)-embeddings \(F(\alpha)\to L\) is strictly less than \([F(\alpha):F]\). Since each such embedding has at most \([K:F(\alpha)]\) extensions to \(K\), we see that the total number of \(F\)-embeddings \(K\to L\) is strictly less than the product \([K:F]\). Therefore, we have established the equivalence of separability and equality, and the proof is complete.
 
@@ -155,7 +155,7 @@ From this important principle, we can deduce a series of corollaries to characte
 
     The forward implication was observed after [](#def-sep-elt-ext).
 
-    Suppose that \(L/K\), \(K/F\) are finite separable. By [](#prop-fin-sep-emb), the number of \(F\)-embeddings \(K\to\overline{F}\) is \([K:F]\), and each such embedding has \([L:K]) extensions to \(L\to\overline{F}\). This furnishes every \(F\)-embedding \(L\to\overline{F}\), so the number of embeddings is \([L:F]\); thus the composite \(L/F\) is separable by [](#prop-fin-sep-emb).
+    Suppose that \(L/K\), \(K/F\) are finite separable. By [](#prop-fin-sep-emb), the number of \(F\)-embeddings \(K\toF^a\) is \([K:F]\), and each such embedding has \([L:K]\) extensions to \(L\toF^a\). This furnishes every \(F\)-embedding \(L\toF^a\), so the number of embeddings is \([L:F]\); thus the composite \(L/F\) is separable by [](#prop-fin-sep-emb).
 
 !!! corollary
 
@@ -169,6 +169,7 @@ From this important principle, we can deduce a series of corollaries to characte
 !!! proposition
 
     An extension \(K/F\) is
+    { #prop-sep-ext-char }
 
     1. finite separable iff it is separable and finitely generated, iff it is finitely generated by separable elements.
     2. separable iff it is union of finite separable extensions, iff it is generated by separable elements.
@@ -179,8 +180,54 @@ From this important principle, we can deduce a series of corollaries to characte
 
     If \(K/F\) is separable, then it is union of finite separable subextensions \(F(\alpha)/F\) by [](#cor-sep-elt), where \(\alpha\) runs over \(K\). If it is union of finite separable subextensions, then each such subextensions are finitely generated by separable elements by the first assertion, so that all such generators together generates \(K/F\). If \(K/F\) is generated by separable elements, then the subextension consisting of separable elements of \(K/F\) (well-defined by [](#cor-sep-elts-form-subext)) containing the generators, hence must be \(K/F\); that is, \(K/F\) is separable.
 
+!!! corollary
+
+    Let \(L/K/F\) be a tower of extensions. Then \(L/F\) is separable iff both \(L/K\)and \(K/F\) are.
+    { #cor-sep-tower }
+
+This is a generalized version of [](#cor-fin-sep-tower), with finiteness dropped.
+
+!!! proof
+
+    The forward implication was observed after [](#def-sep-elt-ext).
+
+    Suppose that \(\iota':K\to L\) and \(K/F\) are separable. If \(\alpha\in L\), consider its separable minimal polynomial \(f(x) = x^n+a_{n-1}x^{n-1}+\cdots+a_0\) in \(K[x]\). Then \(\alpha\) is separable over \(F(a_0,\cdots,a_{n-1})\), which is finitely generated by separable elements over \(F\), hence finite separable over \(F\) by [](#prop-sep-ext-char). Thus the composite \(F(a_0,\cdots,a_{n-1})(\alpha)/F\) is finite separable over \(F\) by [](#cor-fin-sep-tower), and \(\alpha\) is separable over \(F\) by [](#cor-sep-elt-char).
+
 Next, we introduce separable closure.
 
 !!! definition
 
-    A *separable closure* of a field \(F\)
+    A field \(K\) is called *separably closed* if every separable polynomial has a zero in \(K\). A *separable closure* of a field \(F\), denoted by \(F^s\), is a separably closed and separable extension of \(F\).
+
+If \(K\) is separably closed, then any separable polynomial in \(K[x]\) splits into linear factors:  They have similar property with the algebraic closure.
+
+!!! proposition
+
+    If \(K/F\) is a separable extension and \(L\) is a separably closed extension of \(F\), then there is an \(F\)-embedding \(K\to L\), with image lies within the separable elements of \(L/F\). It follows that any two separable closures of \(F\) are isomorphic.
+
+!!! proof
+
+    The structure of the proof is the same as the proof of [](<Section-3.md#prop-alg.cl-weak-universal>). We consider poset of embeddings \(E\to L\) from subextensions \(E/F\) of \(K/F\). As before, every chain has an upper bound. Taking the maximal element \((E,\varphi)\), we claim that \(E = K\). If not, take \(\alpha\in K\setminus E\), and extend the embedding \(E\to L\) to \(E(\alpha)\to L\); this exists because \(m_{\alpha,F}\) is a separable polynomial, hence has a zero in \(L\). From the [observation](#obs-sep-indep), we see that for any \(\alpha\in K\) and the \(F\)-embedding \(\varphi:K\to L\), \(\varphi(\alpha)\) is separable, and the image lies within the separable elements.
+
+    Consider two separable closures \(\iota:F\to K,\iota':F\to L\) of \(F\). As \(K\) is separable over \(F\) and \(L\) is separably closed, there is an \(F\)-embedding \(\varphi:K\to L\), which we claim to be surjective. If \(\alpha\in L\), it is separable over \(F\). Let \(f\) be its minimal polynomial over \(F\). Then \(\iota_\ast f = a\prod_{i=1}^{n}(x-\alpha_i)\) in \(K[x]\), since \(f\) is separable. Then \(\iota'_\ast f = \varphi_\ast\iota_\ast f = a\prod_{i=1}^{n}(x-\varphi(\alpha_i))\), so that \(\alpha\) is one of \(\varphi(\alpha_i)\).
+
+!!! corollary
+
+    The set of separable elements in \(F^a\) form a separable closure \(F^s\).
+
+!!! proof
+
+    It is a subextension of \(F^a/F\) by [](#cor-sep-elts-form-subext), which is separable, and we claim that it is separably closed. If \(f\) is any non-constant separable polynomial in \(F^s\), then it has a zero \(\alpha\inF^a\). It is separable over \(F^s\), as its minimal polynomial divides \(f\) in \(K^s[x]\). Thus the composite \(F^s(\alpha)/F\) is separable by [](#cor-sep-tower), and \(\alpha\) is separable over \(F\) and \(\alpha\in F^s\), hence \(f\) has a zero in \(F^s\).
+
+!!! definition
+
+    Given an extension \(K/F\), the *relative separable closure* of \(F\) in \(K\), denoted by \(F^s_K\), is the subextension of \(K/F\) consisting of all separable elements over \(F\).
+
+    The *separable degree* of \(K/F\), denoted by \([K:F]_s\), is defined by \([F^s_K:F]\). The *inseparable degree* of \(K/F\), denoted by \([K:F]_i\), is defined by \([K:F^s_K]\).
+
+    The extension is said to be *purely inseparable* if \(F = F^s_K\), or equivalently, if \([K:F]_s = 1\) or \([K:F]_i = [K:F]\).
+
+The relative separable closure is the maximal separable subextension of \(K/F\). Clearly, \([K:F] = [K:F]_i[K:F]_s\), and \(K/F\) is separable iff \(K = F^s_K\), iff \([K:F] = [K:F]_s\), iff \([K:F]_i = 1\). We now investigate purely inseparable extensions.
+
+!!! proposition
+
