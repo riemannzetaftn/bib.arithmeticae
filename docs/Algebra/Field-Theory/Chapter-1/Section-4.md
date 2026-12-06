@@ -238,7 +238,7 @@ If \(K\) is separably closed, then any separable polynomial in \(K[x]\) splits i
 
     The *separable degree* of \(K/F\), denoted by \([K:F]_s\), is defined by \([F^s_K:F]\). The *inseparable degree* of \(K/F\), denoted by \([K:F]_i\), is defined by \([K:F^s_K]\).
 
-    The extension is said to be *purely inseparable* if \(F = F^s_K\), or equivalently, if \([K:F]_s = 1\) or \([K:F]_i = [K:F]\).
+    The extension is said to be *purely inseparable* if \(\iota(F) = F^s_K\), or equivalently, if \([K:F]_s = 1\) or \([K:F]_i = [K:F]\).
 
 The relative separable closure is the maximal separable subextension of \(K/F\). Clearly, \([K:F] = [K:F]_i[K:F]_s\), and \(K/F\) is separable iff \(K = F^s_K\), iff \([K:F] = [K:F]_s\), iff \([K:F]_i = 1\). We now investigate purely inseparable extensions.
 
@@ -254,4 +254,4 @@ The relative separable closure is the maximal separable subextension of \(K/F\).
 
     Suppose that \(K/F\) is purely inseparable. If \(K = F\), then we are done. If not, let \(\alpha\in K\) and \(f\) be its minimal polynomial. Writing \(f(x) = g(x^{p^k})\) for separable \(g\), we see that any zero of \(g\) is separable over \(F\); thus it lies in \(F\), and as \(g\) is irreducible we see that \(g\) is linear; it follows that \(\iota_\ast f = (x-\alpha)^{p^k} = x^{p^k}-\iota(a)\) for some \(a\in F\).
 
-    If 2 holds, then 3 is immediate. Suppose that 3 holds. If \(K = F\), then it is clearly purely inseparable. Suppose that \(\alpha\in K\) is separable over \(F\). Then its minimal polynomial \(f\) divides \(x^{p^k}-a = (x-\alpha)^{p^k}\) for some \(k\ge 0\), \(a\in F\) with \(\iota(a) = \alpha^{p^k}\). Hence \(f = (x-\alpha)^{p^jm}\) for some \(m\in\bbN\), \((m,p) = 1\) and \(0\le j\le k\). But then \(\alpha^{p^jm},\alpha^{p^k}\in\iota(F)\), and as \(\gcd(p^jm,p^k) = p^j\), we see that \(\alpha^{p^j}\in\iota(F)\), and hence \((x-\alpha)^{p^j}\in\iota(F)[x]\); that is, \(m = 1\) by minimality of \(f\). Thus the minimal polynomial is of the form \(x^{p^j}-a\) for some \(a\in F\) with \(\iota(a) = \alpha^{p^j}\).
+    If 2 holds, then 3 is immediate. Suppose that 3 holds. If \(K = F\), then it is clearly purely inseparable. Suppose that \(\alpha\in K\) is separable over \(F\), so that \(\iota_\ast m_{\alpha,F}\) divides the polynomial \(x-\alpha^{p^k} = (x-\alpha)^{p^k}\). Since the polynomial is separable, we must have \(\iota_\ast m_{\alpha,F} = x-\alpha\), and hence \(\alpha\in\iota(F)\), so that \(K/F\) is purely inseparable.
