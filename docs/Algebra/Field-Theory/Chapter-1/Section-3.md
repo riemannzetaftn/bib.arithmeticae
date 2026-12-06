@@ -225,4 +225,4 @@ Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a sub
 
     The elements in \(K\) which are algebraic over \(F\) form a subextension \(F^a\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(F^a\), it has a zero \(\alpha\in K\). It is algebraic over \(F^a\), which is algebraic over \(F\), so that the extension \(F^a(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in F^a\), and \(f\) has a zero in \(F^a\).
 
-Having established its existence and uniqueness (up to (possibly non-unique) isomorphisms), we shall now identify an algebraic closure, so that it contains the original field as a subfield. That is, we shall assume that \(F\subsetF^a\) for any field \(F\), unless otherwise specified.
+Having established its existence and uniqueness (up to (possibly non-unique) isomorphisms), we shall now identify an algebraic closure, so that it contains the original field as a subfield. That is, we shall assume that \(F\subset F^a\) for any field \(F\), unless otherwise specified.

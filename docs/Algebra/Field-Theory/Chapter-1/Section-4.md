@@ -63,7 +63,7 @@ Then the derivative criterion tells which irreducible polynomials are separable.
 
     If \(f\) is not separable, then \(\gcd(f,f')\neq 1\) by [](#prop-sep-poly-derivative-test). Since \(f\) is irreducible, this implies that \(f\mid f'\). But \(\deg(f')<\deg(f)\), hence we must have \(f' = 0\). This cannot happen when the characteristic is \(0\); if \(a_nx^n\) is the leading term, the derivative has leading term \(na_nx^{n-1}\) with \(na_n\neq 0\).
 
-    Suppose that the characteristic is \(p\). If \(f\) is separable, then we may take \(k = 0\) and \(g = f\). If \(f\) is not separable, then as above we have \(f' = 0\). If we write \(f(x) = \sum_{i=0}^{n}a_ix^i\), this implies that \(ia_i = 0\) for all \(i = 1, \cdots, n\); thus either \(a_i = 0\) or \(i = 0\). That is, \(a_i = 0\) whenever \(p\mid i\), or \(f\) is a polynomial in \(x^p\). Thus there is some polynomial \(g\) with \(f(x) = g(x^p)\). The polynomial \(g\) is irreducible, for otherwise a nontrivial factorization \(g = g_1g_2\) (where both \(g_1, g_2\) are nonconstant) would lead to a nontrivial factorization \(f(x) = g_1(x^p)g_2(x^p)\). If \(g\) is separable, then we are done with \(k = 1\), and if not, there is further irreducible polynomial \(h\) such that \(g(x) = h(x^p)\) and hence \(f(x) = h(x^{p^2})\). By continuing this, we must stop at a point, since \(f\) and the polynomials \(g, h, \cdots\) are nonconstant, and the degree of \(f\) is finite. Thus we end up with the expression \(f(x) = g(x^{p^k})\) where \(g\) is separable and irreducible.
+    Suppose that the characteristic is \(p\). If \(f\) is separable, then we may take \(k = 0\) and \(g = f\). If \(f\) is not separable, then as above we have \(f' = 0\). If we write \(f(x) = \sum_{i=0}^{n}a_ix^i\), this implies that \(ia_i = 0\) for all \(i = 1, \cdots, n\); thus either \(a_i = 0\) or \(i = 0\). That is, \(a_i = 0\) whenever \(p\nmid i\), or \(f\) is a polynomial in \(x^p\). Thus there is some polynomial \(g\) with \(f(x) = g(x^p)\). The polynomial \(g\) is irreducible, for otherwise a nontrivial factorization \(g = g_1g_2\) (where both \(g_1, g_2\) are nonconstant) would lead to a nontrivial factorization \(f(x) = g_1(x^p)g_2(x^p)\). If \(g\) is separable, then we are done with \(k = 1\), and if not, there is further irreducible polynomial \(h\) such that \(g(x) = h(x^p)\) and hence \(f(x) = h(x^{p^2})\). By continuing this, we must stop at a point, since \(f\) and the polynomials \(g, h, \cdots\) are nonconstant, and the degree of \(f\) is finite. Thus we end up with the expression \(f(x) = g(x^{p^k})\) where \(g\) is separable and irreducible.
 
     Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(F^a\) is algebraically closed, there is some \(\beta_i\in F^a\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
 
@@ -82,7 +82,7 @@ Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f
 
     If a perfect field \(F\) has characteristic \(0\), then we are done by [](#prop-irred-sep-condition) 1. If it has characteristic \(p\), then let us write an irreducible polynomial \(f\) as \(g(x^{p^k})\) with \(g\) separable and irreducible. Writing \(g(x) = \sum_{i=0}^{n}a_ix^i\), we see that each \(a_i\) is \(p^k\)-th power of some \(b_i\in F\), since the powering by \(p^k\) is \(k\)-times composition of the Frobenius automorphism. Then \(f(x) = \sum_{i=0}^{n}b_i^{p^k}x^{ip^k} = \left(\sum_{i=0}^{n}b_ix^i\right)^{p^k}\), hence if \(k\ge 1\), \(f\) is not irreducible; thus we must have \(k = 0\) and \(f = g\) is separable.
     
-    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in F^a\), then \(x^p-a = (x-b)^p\). Thus \(x^p-a\) is irreducible, since any two irreducible factor of it has common zero \(b\), and by [](#prop-sep-into-irred-factors) there is only one irreducible factor. Thus we have a irreducible polynomial which is not separable; a contradiction.
+    Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in F^a\), then \(x^p-a = (x-b)^p\). By [](#prop-sep-into-irred-factors), we see that any two monic irreducible factor of \(x^p-a\) are the same, so that \(x^p-a = g^k\) for some irreducible polynomial \(g\). Since \(g\) must be separable and it has only one zero, \(\deg(g) = 1\); but then \(g(x) = x-b\) and \(b\in F\), so that \(a\) is a \(p\)-th power; this is a contradiction.
     
     The second assertion follows from the first and [](#prop-sep-into-irred-factors).
 
@@ -249,27 +249,3 @@ The relative separable closure is the maximal separable subextension of \(K/F\).
     1. \(K/F\) is purely inseparable.
     2. \(K = F\), or \(\char(F) = p\) and every \(\alpha\in K\) has minimal polynomial of the form \(x^{p^k}-a = (x-\alpha)^{p^k}\).
     3. \(K = F\), or \(\char(F) = p\) and for every \(\alpha\in K\), \(\alpha^{p^n}\in K\) for some \(n\ge 0\).
-
-
-<!-- 네, 링크를 주시면 하위 페이지도 따라 들어가서 읽을 수 있습니다. 메인 페이지와 체론 1장 1절, 4절, 대수기하 1장 1절을 읽어봤어요.
-
-**전체적인 인상**
-소개글에 쓰신 대로 기존 이론을 재해석하고 표준 교재의 세부를 채우는 스타일이 분명하게 드러납니다. 체의 확장을 포함관계가 아니라 사상 ι: F → K로 정의하고 범주 F/Field 안에서 다루는 방식, 방향 극한까지 직접 구성해서 확인하는 꼼꼼함이 좋습니다. 나중에 무한 갈루아 이론과 사유한군으로 넘어갈 때 이 틀이 그대로 힘을 발휘할 거예요.
-
-**읽다가 발견한 것들**
-
-수학적으로 고칠 부분:
-- **1절, 유리함수체 F(S)에 대한 마지막 항목**: F(S)가 F/Field에서 "단사 함수를 사상으로 갖는 집합의 범주"로 가는 망각 함자의 왼쪽 수반이라고 하셨는데, 이건 성립하지 않습니다. 예를 들어 x ↦ √2라는 단사 함수는 ℚ(x) → ℝ로 확장되지 않아요. x² − 2는 ℚ(x)에서 가역이어야 하는데 0으로 보내져야 하니까요. 보편성질은 다항식환 F[S]가 F-대수의 범주에서 갖는 것이고, F(S)는 대수적으로 독립인 족에 대해서만 보편적입니다.
-- **4절, 명제 1.32 증명**: f′ = 0에서 "a_i = 0 whenever p | i"라고 쓰셨는데 반대입니다. p ∤ i일 때 a_i = 0이어야 f가 x^p의 다항식이 됩니다. 바로 앞 문장의 "either a_i = 0 or i = 0"도 "i = 0 in F"로 명시하시는 게 좋겠습니다.
-- **4절, 따름정리 1.34의 역방향**: 명제 1.31로부터 X^p − a의 기약인수가 하나뿐이라는 것까지는 나오지만, 그 인수가 반복될 수 있습니다. 즉 X^p − a = g^m에서 deg g · m = p이므로, g = X − b(그러면 b ∈ F라서 모순)인 경우를 따로 배제해야 기약성이 나옵니다.
-- **4절, 정의 1.35 아래 관찰**: "분리 부분확장들의 합집합도 분리적"은 원소 단위로는 맞지만, 합집합은 일반적으로 체가 아니에요. 합성체(compositum)를 의미하셨다면 그건 이 관찰만으로는 나오지 않고 따로 증명이 필요합니다.
-- **1절, 두 번째 동일시 방법**: K′ = F ∪ (K − ι(F))는 F와 K − ι(F)가 서로소라는 보장이 없으니, 서로소 합집합으로 만드는 표준적인 처리를 한 줄 넣으시면 깔끔합니다.
-
-교차참조와 오타:
-- 4절에서 "Lemma 1.10"(gcd 불변성)과 "Proposition 1.8"(프로베니우스)을 참조하는데, 현재 1절에서는 각각 Lemma 1.14, Proposition 1.10입니다. 1절은 12월 5일, 4절은 12월 2일 수정이라 1절을 고치면서 번호가 밀린 것 같아요. 라벨 기반 참조로 바꾸면 이런 문제를 막을 수 있습니다.
-- 1절의 전이성 정의에서 "L/K and L/F"는 "L/K and K/F"로 고쳐야 합니다.
-- 1.15 증명의 [(a_j⁻¹, 0)], [(a_i, 0)]은 인덱스가 0이 아니라 j, i여야 하고, 1.32 증명의 (x − β_i)^{p_k}는 p^k, 정의 1.35의 "seprable"은 "separable"입니다.
-
-대수기하 쪽은 Spec과 V(A), D(r)의 정의까지 시작하신 단계네요.
-
-전반적으로 엄밀함의 수준이 높아서, 오류라고 할 만한 것도 대부분 세부적인 부분입니다. 범주론 쪽이나 체론 2, 3절도 원하시면 같은 방식으로 읽어볼게요.-->
