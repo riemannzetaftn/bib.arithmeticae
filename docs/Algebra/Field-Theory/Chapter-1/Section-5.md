@@ -1,6 +1,6 @@
 # Inseparable Extensions
 
-Now we deal with possibly inseparable extensions.
+You may have noticed that inseparable extensions rarely occur, but their theory is sometimes useful.
 
 <!-- !!! definition
 
