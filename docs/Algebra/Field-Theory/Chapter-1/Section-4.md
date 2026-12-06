@@ -67,12 +67,6 @@ Then the derivative criterion tells which irreducible polynomials are separable.
 
     Let us factorize such \(g\) by \(\prod_{i=1}^{m}(x-\alpha_i)\) where \(\alpha_i\)'s are distinct. Then \(f(x) = \prod_{i=1}^{m}(x^{p^k}-\alpha_i)\). Since \(F^a\) is algebraically closed, there is some \(\beta_i\in F^a\) such that \(\beta_i^{p^k} = \alpha_i\). Since \(\alpha_i\) are distinct, so are \(\beta_i\). It follows that \(f(x) = \prod_{i=1}^{m}(x-\beta_i)^{p^k}\) by [](<Section-1.md#prop-Frob-endomorphism>). Since this is the factorization in \(F[x]\) into linear factors, we see that the \(\beta_i\) are zeros of \(f\), each with multiplicity \(p^k\). This shows that \(k\), and hence \(g\), is unique.
 
-!!! definition
-
-    In 2 of the above proposition, the degree \(\deg(g)\), which is the number of distinct zeros of \(f\), is called the *separable degree* of \(f\) and denoted by \(\deg_s(f)\). The number \(p^k\) is called the *inseparable degree* of \(f\), and denoted by \(\deg_i(f)\). If \(\deg_i(f) = \deg(f)\), or equivalently \(\deg_s(f) = 1\), we say that \(\alpha\) is *purely inseparable* over \(F\).
-
-Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f) = \deg(f)\) and \(\deg_i(f) = 1\) if the characteristic is \(0\).
-
 !!! corollary
 
     A field \(F\) is perfect if and only if every irreducible polynomial is separable. In this case, a polynomial is separable iff it is a product of distinct irreducible polynomials.
@@ -85,6 +79,12 @@ Note that \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f
     Conversely, suppose that every irreducible polynomial of \(F\) are separable. If the characteristic is \(0\), then we are done. If the characteristic is \(p\), suppose that \(F\) is not perfect; i.e. there is some \(a\in F\) which is not a \(p\)-th power of any element in \(F\). Then the polynomial \(x^p-a\) has only one zero, for if \(b^p = a\) for some \(b\in F^a\), then \(x^p-a = (x-b)^p\). By [](#prop-sep-into-irred-factors), we see that any two monic irreducible factor of \(x^p-a\) are the same, so that \(x^p-a = g^k\) for some irreducible polynomial \(g\). Since \(g\) must be separable and it has only one zero, \(\deg(g) = 1\); but then \(g(x) = x-b\) and \(b\in F\), so that \(a\) is a \(p\)-th power; this is a contradiction.
     
     The second assertion follows from the first and [](#prop-sep-into-irred-factors).
+
+!!! example
+
+    Any irreducible polynomial over perfect fields (including prime fields, \(\bbR,\bbC\)) are separable.
+
+    Consider the field extension \(\bbF_p(t)\subset\bbF_p(\sqrt[p]{t})\); i.e. the simple extension associated to the polynomial \(x^p-t\). The element \(\sqrt[p]{t}\) is the zero of the polynomial \(x^p-t\in\bbF_p(t)[x]\). It is irreducible, since \(t\) is not a \(p\)-th power as in [](<Section-1.md#ex-perf-field>), and we may apply the proof without the assumption that irreducibles are separable. Then \(\deg(g) = 1\) is impossible and hence \(\deg(g) = p\), or \(x^p-t = g\) is irreducible. Thus it is an example of a non-separable irreducible polynomial.
 
 ## Separable Extensions
 
@@ -229,29 +229,3 @@ If \(K\) is separably closed, then any separable polynomial in \(K[x]\) splits i
 !!! proof
 
     It is a subextension of \(F^a/F\) by [](#cor-sep-elts-form-subext), which is separable, and we claim that it is separably closed. If \(f\) is any non-constant separable polynomial in \(F^s\), then it has a zero \(\alpha\in F^a\). It is separable over \(F^s\), as its minimal polynomial divides \(f\) in \(K^s[x]\). Thus the composite \(F^s(\alpha)/F\) is separable by [](#cor-sep-tower), and \(\alpha\) is separable over \(F\) and \(\alpha\in F^s\), hence \(f\) has a zero in \(F^s\).
-
-## Purely Inseparable Extensions
-
-!!! definition
-
-    Given an extension \(K/F\), the *relative separable closure* of \(F\) in \(K\), denoted by \(F^s_K\), is the subextension of \(K/F\) consisting of all separable elements over \(F\).
-
-    The *separable degree* of \(K/F\), denoted by \([K:F]_s\), is defined by \([F^s_K:F]\). The *inseparable degree* of \(K/F\), denoted by \([K:F]_i\), is defined by \([K:F^s_K]\).
-
-    The extension is said to be *purely inseparable* if \(\iota(F) = F^s_K\), or equivalently, if \([K:F]_s = 1\) or \([K:F]_i = [K:F]\).
-
-The relative separable closure is the maximal separable subextension of \(K/F\). Clearly, \([K:F] = [K:F]_i[K:F]_s\), and \(K/F\) is separable iff \(K = F^s_K\), iff \([K:F] = [K:F]_s\), iff \([K:F]_i = 1\). We now investigate purely inseparable extensions.
-
-!!! proposition
-
-    Let \(\iota:F\to K\) be an algebraic extension. TFAE:
-
-    1. \(K/F\) is purely inseparable.
-    2. \(K = F\), or \(\char(F) = p\) and every \(\alpha\in K\) has minimal polynomial of the form \(x^{p^k}-a\), where \(\iota(a) = \alpha^{p^k}\).
-    3. \(K = F\), or \(\char(F) = p\) and for every \(\alpha\in K\), \(\alpha^{p^k}\in\iota(F)\) for some \(k\ge 0\).
-
-!!! proof
-
-    Suppose that \(K/F\) is purely inseparable. If \(K = F\), then we are done. If not, let \(\alpha\in K\) and \(f\) be its minimal polynomial. Writing \(f(x) = g(x^{p^k})\) for separable \(g\), we see that any zero of \(g\) is separable over \(F\); thus it lies in \(F\), and as \(g\) is irreducible we see that \(g\) is linear; it follows that \(\iota_\ast f = (x-\alpha)^{p^k} = x^{p^k}-\iota(a)\) for some \(a\in F\).
-
-    If 2 holds, then 3 is immediate. Suppose that 3 holds. If \(K = F\), then it is clearly purely inseparable. Suppose that \(\alpha\in K\) is separable over \(F\), so that \(\iota_\ast m_{\alpha,F}\) divides the polynomial \(x-\alpha^{p^k} = (x-\alpha)^{p^k}\). Since the polynomial is separable, we must have \(\iota_\ast m_{\alpha,F} = x-\alpha\), and hence \(\alpha\in\iota(F)\), so that \(K/F\) is purely inseparable.

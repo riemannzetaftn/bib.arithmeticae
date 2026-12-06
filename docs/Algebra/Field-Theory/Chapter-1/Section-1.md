@@ -107,8 +107,9 @@ For perfect fields, we call the Frobeninus endomorphism by the *Frobenius automo
 !!! example
 
     For instance, every field \(\bbF_p\) is perfect: the Frobenius endomorphism is obviously injective, and hence surjective since the domain and codomain are finite of same size. Thus every prime field is perfect.
+    { #ex-perf-field }
 
-    A classic example of a non-perfect field is the field of rational functions \(\bbF_p(x)\); \(x\) itself is not a \(p\)-th power of other rational function, for if it is then \(xg(x)^p = f(x)^p\) for some polynomials \(g\) and \(f\), which contradicts to the degree computation.
+    A classic example of a non-perfect field is the field of rational functions \(\bbF_p(t)\); \(t\) itself is not a \(p\)-th power of other rational function, for if it is then \(tg(t)^p = f(t)^p\) for some polynomials \(g\) and \(f\), which contradicts to the degree computation.
 
 From now on, let \(\iota:F\to K\) be a field extension, unless otherwise specified. We shall define various properties (and classes of such properties) of field extensions, and we say that such a property (or the class of extensions with such property) is *transitive*, if whenever \(L/K\) and \(K/F\) have the property, so is their composite \(L/F\).
 
