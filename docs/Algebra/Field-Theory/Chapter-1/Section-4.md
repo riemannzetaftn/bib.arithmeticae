@@ -244,8 +244,14 @@ The relative separable closure is the maximal separable subextension of \(K/F\).
 
 !!! proposition
 
-    Let \(K/F\) be an algebraic extension. TFAE:
+    Let \(\iota:F\to K\) be an algebraic extension. TFAE:
 
     1. \(K/F\) is purely inseparable.
-    2. \(K = F\), or \(\char(F) = p\) and every \(\alpha\in K\) has minimal polynomial of the form \(x^{p^k}-a = (x-\alpha)^{p^k}\).
-    3. \(K = F\), or \(\char(F) = p\) and for every \(\alpha\in K\), \(\alpha^{p^n}\in K\) for some \(n\ge 0\).
+    2. \(K = F\), or \(\char(F) = p\) and every \(\alpha\in K\) has minimal polynomial of the form \(x^{p^k}-a\), where \(\iota(a) = \alpha^{p^k}\).
+    3. \(K = F\), or \(\char(F) = p\) and for every \(\alpha\in K\), \(\alpha^{p^k}\in\iota(F)\) for some \(k\ge 0\).
+
+!!! proof
+
+    Suppose that \(K/F\) is purely inseparable. If \(K = F\), then we are done. If not, let \(\alpha\in K\) and \(f\) be its minimal polynomial. Writing \(f(x) = g(x^{p^k})\) for separable \(g\), we see that any zero of \(g\) is separable over \(F\); thus it lies in \(F\), and as \(g\) is irreducible we see that \(g\) is linear; it follows that \(\iota_\ast f = (x-\alpha)^{p^k} = x^{p^k}-\iota(a)\) for some \(a\in F\).
+
+    If 2 holds, then 3 is immediate. Suppose that 3 holds. If \(K = F\), then it is clearly purely inseparable. Suppose that \(\alpha\in K\) is separable over \(F\). Then its minimal polynomial \(f\) divides \(x^{p^k}-a = (x-\alpha)^{p^k}\) for some \(k\ge 0\), \(a\in F\) with \(\iota(a) = \alpha^{p^k}\). Hence \(f = (x-\alpha)^{p^jm}\) for some \(m\in\bbN\), \((m,p) = 1\) and \(0\le j\le k\). But then \(\alpha^{p^jm},\alpha^{p^k}\in\iota(F)\), and as \(\gcd(p^jm,p^k) = p^j\), we see that \(\alpha^{p^j}\in\iota(F)\), and hence \((x-\alpha)^{p^j}\in\iota(F)[x]\); that is, \(m = 1\) by minimality of \(f\). Thus the minimal polynomial is of the form \(x^{p^j}-a\) for some \(a\in F\) with \(\iota(a) = \alpha^{p^j}\).
