@@ -169,7 +169,7 @@ We now introduce algebraic closures.
     Let \(\iota:F\to L\) be an algebraically closed extension. Any algebraic extension \(K/F\) embeds into \(L/F\), with image lies within the algebraic elements of \(L\) over \(F\). It follows that any two algebraic closures of \(F\) are \(F\)-isomorphic.
     { #prop-alg-cl-weak-universal }
 
-The next proof essentially inductively extend embeddings in the sense of [](#prop-adjoining-zero), but deal with infinite procedure by Zorn's lemma. Note that the result resembles universal property, but not quite: there can be many such embeddings, and many such isomorphisms. This richness of morphisms is what makes field theory distinctive.
+The next proof essentially inductively extend embeddings in the sense of [](#prop-adjoining-zero), but deal with in Finite procedure by Zorn's lemma. Note that the result resembles universal property, but not quite: there can be many such embeddings, and many such isomorphisms. This richness of morphisms is what makes field theory distinctive.
 
 !!! proof
 
@@ -183,7 +183,7 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
 
 !!! corollary
 
-    If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':F^a\toK^a\) making the following diagram commutative.
+    If \(\iota:F\to K\) is a field extension, then there is some morphism \(\iota':F^a\to K^a\) making the following diagram commutative.
     { #cor-alg-cl-functorial-and-isom }
     
     ```tikzcd
@@ -194,13 +194,13 @@ The next proof essentially inductively extend embeddings in the sense of [](#pro
         \end{tikzcd}
     ```
 
-    The dashed arrows exist iff \(K\) is algebraic over \(F\), in which case the arrow \(K^a\toF^a\) is an isomorphism.
+    The dashed arrows exist iff \(K\) is algebraic over \(F\), in which case the arrow \(K^a\to F^a\) is an isomorphism.
 
 !!! proof
 
-    Since the composition \(F\to K\toK^a\) is an algebraically closed extension of \(F\), and \(F^a/F\) is an algebraic extension, we have an \(F\)-embedding \(F^a\toK^a\); thus we have the above commutative diagram.
+    Since the composition \(F\to K\to K^a\) is an algebraically closed extension of \(F\), and \(F^a/F\) is an algebraic extension, we have an \(F\)-embedding \(F^a\to K^a\); thus we have the above commutative diagram.
 
-    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\toF^a\), and this again extends to an \(K\)-embedding \(K^a\toF^a\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(F^a\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by the [observation](#obs-min-poly-base-change).
+    If \(K\) is algebraic over \(F\), then as in the proposition we have an \(F\)-embedding \(K\to F^a\), and this again extends to an \(K\)-embedding \(K^a\to F^a\). The proof of surjectivity is given in the proof of the proposition, if we can show that \(F^a\) is an algebraic closure of \(K\). It is algebraically closed extension of \(K\), and it is algebraic; every element is algebraic over \(F\), hence also algebraic over \(K\) by the [observation](#obs-min-poly-base-change).
 
 There are many proof that the field \(\bbC\) is algebraically closed (in particular, it is an algebraic closure of \(\bbR\)), using complex analysis, algebraic topology, or even Galois theory with little real analysis. In general, it is not obvious that a field has an algebraic closure, or even an algebraically closed extension: the following proof is due to Emil Artin.
 
@@ -223,6 +223,6 @@ Thus in particular, the algebraic closure of \(\bbQ\) can be considered as a sub
 
     Unfortunately, \(F_1\) might not be algebraically closed, since there might be a nonconstant polynomial of no zero if some of the coefficients are in \(F_1\setminus F\). Thus we repeat this construction successively to form a chain of extensions \(F\to F_1\to F_2\to F_3\to\cdots\). Their direct limit \(K\), as constructed in [](<Section-1.md#prop-direct-lim-fields>), is an extension of \(F\). Every nonconstant polynomial in \(K\) has finitely many terms, and the coefficients are contained in some \(\iota_n(F_n)\); i.e. the polynomial equals \((\iota_n)_\ast g\) for some \(g\in F_n[x]\). Then \(g\) has a zero in \(F_{n+1}\), so that it has a zero in \(K\). Therefore, \(f = (\iota_n)_\ast g\) has a zero in \(K\) by definition, and \(K\) is the desired algebraically closed extension of \(F\).
 
-    The elements in \(K\) which are algebraic over \(F\) form a subextension \(F^a\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(F^a\), it has a zero \(\alpha\in K\). It is algebraic over \(F^a\), which is algebraic over \(F\), so that the extension \(F^a(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\inF^a\), and \(f\) has a zero in \(F^a\).
+    The elements in \(K\) which are algebraic over \(F\) form a subextension \(F^a\) of \(K\), by [](#cor-alg-elts-form-subext), which is algebraic over \(F\). It is algebraically closed: if \(f\) is any nonconstant polynomial in \(F^a\), it has a zero \(\alpha\in K\). It is algebraic over \(F^a\), which is algebraic over \(F\), so that the extension \(F^a(\alpha)/F\) is algebraic by [](#cor-alg-ext-transitive), and \(\alpha\) is algebraic over \(F\). Thus \(\alpha\in F^a\), and \(f\) has a zero in \(F^a\).
 
 Having established its existence and uniqueness (up to (possibly non-unique) isomorphisms), we shall now identify an algebraic closure, so that it contains the original field as a subfield. That is, we shall assume that \(F\subsetF^a\) for any field \(F\), unless otherwise specified.
