@@ -2,3 +2,10 @@
 {% block extrahead %}
   <meta name="google-site-verification" content="bGSg_TTkelio4bXivHZxMG9jjPWkTiY1dJpXr6NMJDc" />
 {% endblock %}
+{% block htmltitle %}
+  {% if page.toc and page.toc | length > 0 %}
+    <title>{{ page.toc[0].title | striptags }} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
