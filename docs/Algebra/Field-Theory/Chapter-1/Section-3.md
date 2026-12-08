@@ -16,7 +16,7 @@ We now introduce algebraic extensions, and relate this with finite / finitely ge
 
     and \(f(\alpha) = 0\) iff \(f(\varphi(\alpha)) = 0\), as \(\varphi\) is injective ring homomorphism. In particular, \(\alpha\) being a zero of \(F\) is independent of which extension of \(F\) containing \(\alpha\) we are considering (although the value depends).
 
-- Also, \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm. This could be used to provide another simple proof of the above fact, when combined with [](<Section-1.md#lem-div-gcd-preserved>).
+- Also, \(f(\alpha) = 0\) iff \((x-\alpha)\mid\iota_\ast f\) in \(K[x]\), by the division algorithm. This could be used to provide another simple proof of the above fact, when combined with [](<Section-1.md#lem-div-gcd-preserved>). One also sees that in any field extension, \(f\) has at most \(\deg(f)\) zeros, counted with multiplicity.
 
 !!! example
 

@@ -135,6 +135,21 @@ Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is 
 
     Let \(d = \gcd(f,g)\) and \(d' = \gcd(\iota_\ast f,\iota_\ast g)\). Then \(\iota_\ast d \mid \iota_\ast f, \iota_\ast g\), so that \(\iota_\ast d\mid d'\). Also, \(d = af+bg\) for some \(a, b\in F[x]\), so that \(d'\mid(\iota_\ast a)(\iota_\ast f)+(\iota_\ast b)(\iota_\ast g) = \iota_\ast d\). Since both \(\iota_\ast d\) and \(d'\) are monic, we see that they are equal.
 
+The following interesting fact will be used occasionally.
+
+!!! lemma
+
+    Let \(F\) be a field. Any finite subgroup of \(F^\times\) is cyclic.
+    { #lem-fin-unit-group-field-cyclic }
+
+The proof can be simplified if one uses the fundamental theorem of finitely generated abelian groups, but there are proofs without the machinery. Exercise: let \(G\) be a group. If \(g, h\in G\) are commuting and have coprime order, then the orders are multiplicative. (Later, this will be added as an exercise in group theory... with a solution.) <!-- sorry -->
+
+!!! proof
+
+    Let \(G\) be the finite subgroup, of order \(n\). Take \(m\) by the maximal order of each element of \(G\). Then we claim that every element has order dividing \(m\); suppose not, and let \(g\) be an element of order \(k\), with \(k\nmid m\). Then \(k\) contains a prime factor \(p\), with \(p^e\|m\) and \(p^{e+1}\mid k\). Then \(g^{k/p^{v_p(k)}}\) has order \(p^{v_p(k)}\), and \(g^{p^e}\) has order \(m/p^e\). Their orders are coprime, and since the elements commute, their product has order \(p^{v_p(k)-e}m > m\); this is a contradiction.
+
+    Thus every element of \(G\) satisfies the equation \(x^m-1 = 0\), so that there are at most \(m\) such element; thus \(m\mid n = \abs{G}\le m\), and \(m = n\); i.e. there is an element of order \(n\), which is the cyclic generator of \(G\).
+
 We conclude with the construction of direct limits.
 
 !!! proposition "Direct Limits of Fields"
