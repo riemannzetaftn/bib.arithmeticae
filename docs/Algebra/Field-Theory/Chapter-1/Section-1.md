@@ -148,7 +148,7 @@ The proof can be simplified if one uses the fundamental theorem of finitely gene
 
     Let \(G\) be the finite subgroup, of order \(n\). Take \(m\) by the maximal order of each element of \(G\). Then we claim that every element has order dividing \(m\); suppose not, and let \(g\) be an element of order \(k\), with \(k\nmid m\). Then \(k\) contains a prime factor \(p\), with \(p^e\|m\) and \(p^{e+1}\mid k\). Then \(g^{k/p^{v_p(k)}}\) has order \(p^{v_p(k)}\), and \(g^{p^e}\) has order \(m/p^e\). Their orders are coprime, and since the elements commute, their product has order \(p^{v_p(k)-e}m > m\); this is a contradiction.
 
-    Thus every element of \(G\) satisfies the equation \(x^m-1 = 0\), so that there are at most \(m\) such element; thus \(m\mid n = \abs{G}\le m\), and \(m = n\); i.e. there is an element of order \(n\), which is the cyclic generator of \(G\).
+    Thus every element of \(G\) satisfies the equation \(x^m-1 = 0\), so that there are at most \(m\) such element; thus \(m\mid n = |G|\le m\), and \(m = n\); i.e. there is an element of order \(n\), which is the cyclic generator of \(G\).
 
 We conclude with the construction of direct limits.
 
