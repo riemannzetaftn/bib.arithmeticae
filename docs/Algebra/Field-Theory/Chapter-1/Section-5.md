@@ -1,4 +1,4 @@
-# Inseparable Extensions
+# Section 5. Inseparable Extensions
 
 You may have noticed that inseparable extensions rarely occur, but their theory is sometimes useful.
 
