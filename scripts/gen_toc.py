@@ -165,13 +165,18 @@ def main():
         folder = index.parent
         if any(p.startswith((".", "_")) for p in folder.relative_to(DOCS).parts):
             continue
-        if CHAPTER_DIR.match(folder.name):
+        heading = HEADING
+        if folder == DOCS:                      # 메인 페이지 → 분야 목록
+            lines, heading = page_list(DOCS, DOCS, ROOT_DEPTH), FIELDS_HEADING
+        elif folder.parent == DOCS:             # 분야 페이지 → 과목 목록
+            lines, heading = page_list(folder, folder, 1), SUBJECTS_HEADING
+        elif CHAPTER_DIR.match(folder.name):
             lines = chapter_toc(folder)
         elif chapters_in(folder):
             lines = subject_toc(folder)
         else:
             continue
-        if insert(index, lines):
+        if insert(index, lines, heading):
             print(f"contents → {index.relative_to(DOCS)}")
 
 
