@@ -101,10 +101,56 @@ def chapter_toc(chapter: Path):
     return section_lines(m, chapter, chapter, "")
 
 
-def insert(index: Path, lines):
+# ---------- 메인 페이지(분야 목록) / 분야 페이지(과목 목록) ----------
+FM_BODY = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
+FM_TITLE = re.compile(r"^title\s*:\s*['\"]?(.+?)['\"]?\s*$", re.M)
+FM_WEIGHT = re.compile(r"^weight\s*:\s*['\"]?(-?\d+(?:\.\d+)?)['\"]?\s*$", re.M)
+
+FIELDS_HEADING = "## Fields { #fields }"
+SUBJECTS_HEADING = "## Subjects { #subjects }"
+ROOT_DEPTH = 1  # 2로 바꾸면 메인 페이지에서 분야 아래에 과목까지 들여써서 보여 줌
+
+
+def front_matter(md: Path) -> str:
+    m = FM_BODY.match(md.read_text(encoding="utf-8-sig"))
+    return m.group(1) if m else ""
+
+
+def page_title(folder: Path) -> str:
+    """front matter의 title > 첫 '# ' 제목 > 폴더 이름(하이픈→공백)."""
+    index = folder / "index.md"
+    t = FM_TITLE.search(front_matter(index))
+    if t:
+        return t.group(1)
+    return title_of(index) or folder.name.replace("-", " ")
+
+
+def page_weight(folder: Path) -> float:
+    w = FM_WEIGHT.search(front_matter(folder / "index.md"))
+    return float(w.group(1)) if w else float("inf")
+
+
+def child_pages(folder: Path):
+    """index.md가 있는 하위 폴더를 사이드바와 같은 순서(weight, 이름)로."""
+    kids = [d for d in folder.iterdir()
+            if d.is_dir() and not d.name.startswith((".", "_"))
+            and (d / "index.md").exists()]
+    return sorted(kids, key=lambda d: (page_weight(d), d.name.lower()))
+
+
+def page_list(folder: Path, base: Path, depth: int, indent: str = ""):
+    lines = []
+    for d in child_pages(folder):
+        lines.append(f"{indent}- [{page_title(d)}]({link(d / 'index.md', base)})")
+        if depth > 1:
+            lines.extend(page_list(d, base, depth - 1, indent + "    "))
+    return lines
+
+
+def insert(index: Path, lines, heading: str = HEADING):
     if not lines:
         return False
-    block = "\n".join([HEADING, "", *lines])
+    block = "\n".join([heading, "", *lines])
     text = index.read_text(encoding="utf-8-sig")
     if MARKER.search(text):
         new = MARKER.sub(lambda _: block, text, count=1)
