@@ -106,7 +106,7 @@ FM_BODY = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", re.S)
 FM_TITLE = re.compile(r"^title\s*:\s*['\"]?(.+?)['\"]?\s*$", re.M)
 FM_WEIGHT = re.compile(r"^weight\s*:\s*['\"]?(-?\d+(?:\.\d+)?)['\"]?\s*$", re.M)
 
-FIELDS_HEADING = "## Fields { #fields }"
+FIELDS_HEADING = ""
 SUBJECTS_HEADING = "## Subjects { #subjects }"
 ROOT_DEPTH = 1  # 2로 바꾸면 메인 페이지에서 분야 아래에 과목까지 들여써서 보여 줌
 
@@ -150,7 +150,7 @@ def page_list(folder: Path, base: Path, depth: int, indent: str = ""):
 def insert(index: Path, lines, heading: str = HEADING):
     if not lines:
         return False
-    block = "\n".join([heading, "", *lines])
+    block = "\n".join(([heading, ""] if heading else []) + lines)
     text = index.read_text(encoding="utf-8-sig")
     if MARKER.search(text):
         new = MARKER.sub(lambda _: block, text, count=1)
