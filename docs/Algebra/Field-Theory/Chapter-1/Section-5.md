@@ -1,13 +1,15 @@
 # Section 5. Inseparable Extensions
 
-You may have noticed that inseparable extensions rarely occur, but their theory is sometimes useful.
+You may have noticed that inseparable extensions only rarely occur, but their theory can be sometimes useful.
 
-<!-- !!! definition
+!!! definition
 
-    In 2 of the above proposition, the degree \(\deg(g)\), which is the number of distinct zeros of \(f\), is called the *separable degree* of \(f\) and denoted by \(\deg_s(f)\). The number \(p^k\) is called the *inseparable degree* of \(f\), and denoted by \(\deg_i(f)\). If \(\deg_i(f) = \deg(f)\), or equivalently \(\deg_s(f) = 1\), we say that \(f\) is *purely inseparable* over \(F\).
+    In 2 of [](<Section-4.md#prop-irred-sep-condition>), the degree \(\deg(g)\), which is the number of distinct zeros of \(f\) (in any extension where \(f\) splits completely), is called the *separable degree* of \(f\) and denoted by \(\deg_s(f)\). The number \(p^k\) is called the *inseparable degree* of \(f\), and denoted by \(\deg_i(f)\). If \(\deg_i(f) = \deg(f)\), we say that \(f\) is *purely inseparable* over \(F\).
 
-- By definition, \(\deg(f) = \deg_s(f)\deg_i(f)\). We make a convention that \(\deg_s(f) = \deg(f)\) and \(\deg_i(f) = 1\) if the characteristic is \(0\).
-- If \(f\) is purely inseparable, then it is either linear or is of the form \(x^{p^k}-a\) for some \(a\in F\), where \(\char(F) = p>0\) and \(k\ge 0\). -->
+    If \(\alpha\in K/F\), the degrees \(\deg_s(m_{\alpha,F})\), \(\deg_i(m_{\alpha,F})\) are called the *separable degree*, *inseparable degree* of \(\alpha\), and denoted by \(\deg_s(\alpha)\), \(\deg_i(\alpha)\), respectively.
+
+- By definition, \(\deg(f) = \deg_s(f)\deg_i(f)\), and hence \(f\) is purely inseparable iff \(\deg_s(f) = 1\). We make a convention that \(\deg_s(f) = \deg(f)\) and \(\deg_i(f) = 1\) when the characteristic is \(0\); this makes sense as \(f(x) = g(x^1)\) for a separable polynomial \(g\), and \(f\) has \(\deg(f)\)-distinct zeros in any extension where \(f\) splits completely.
+- If \(f\) is purely inseparable iff it is either linear or is of the form \(x^{p^k}-a\) for some \(a\in F\), where \(\char(F) = p>0\) and \(k\ge 0\). In other words, it is purely inseparable iff it is of the form \(x^{\deg_i(f)}-a\) for some \(a\in F\).
 
 <!-- ## Purely Inseparable Extensions
 
