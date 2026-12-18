@@ -33,18 +33,16 @@ The next gives basic characterization of purely inseparable extensions, mainly i
 
 !!! proposition
 
-    Let \(\iota:F\to K\) be an algebraic extension. It is purely inseparable iff every element \(\alpha\in K\) is purely inseparable over \(F\).
+    Let \(\iota:F\to K\) be an algebraic extension. It is purely inseparable iff every element \(\alpha\in K\) is purely inseparable over \(F\). In particular, if \(\char(F) = 0\), it is purely inseparable iff it is trivial.
     { #prop-pure-insep-char }
 
 !!! proof
 
-<!--    If the characteristic is zero, then every extension is separable; thus \(F^s_K = K\) trivially, and this equals \(\iota(F)\) iff the degree \([K:F] = 1\).
+    If the characteristic is zero, then every extension is separable; thus \(F^s_K = K\) trivially, and this equals \(\iota(F)\) iff every element of \(K\) is separable, iff the extension is trivial.
 
-    Suppose that the characteristic is \(p>0\). If \(K/F\) is purely inseparable, then take any \(\alpha\in K/F\). By [](<Section-4.md#prop-irred-sep-condition>), we may write the minimal polynomial \(m_{\alpha,F}\) by \(g(x^{p^k})\) where \(g\in F[x]\) is a monic separable irreducible polynomial, hence the minimal polynomial of \(\alpha^{p^k}\). Then \(\alpha^{p^k}\) is separable over \(F\), hence in \(\iota(F)\), and \(g\) is an irreducible polynomial with zero in \(F\) (namely, the preimage of \(\alpha^{p^k}\)), hence is linear. Writing \(g(x) = x-a\), we have deduced the first condition (the pushforward is verified by [](<Section-1.md#prop-Frob-endomorphism>)).
+    Suppose that the characteristic is \(p>0\). If \(K/F\) is purely inseparable, then take any \(\alpha\in K/F\). By [](<Section-4.md#prop-irred-sep-condition>), we may write the minimal polynomial \(m_{\alpha,F}\) by \(g(x^{p^k})\) where \(g\in F[x]\) is a monic separable irreducible polynomial, hence the minimal polynomial of \(\alpha^{p^k}\). Then \(\alpha^{p^k}\) is separable over \(F\), hence in \(\iota(F)\), and \(g\) is an irreducible polynomial with zero in \(F\) (namely, the preimage of \(\alpha^{p^k}\)), hence is linear. Writing \(g(x) = x-a\), we see that \(\alpha\) is purely inseparable.
 
-    
-
-    If the third condition holds, let \(\alpha\in K/F\) be separable. Its minimal polynomial is separable, but do not have distinct zeros; thus it is linear, and \(\alpha\) must lie in \(\iota(F)\), so that \(F^s_K = \iota(F)\) and \(K/F\) is purely inseparable. -->
+    If every element is purely inseparable, let \(\alpha\in K/F\) be separable. Its minimal polynomial is separable, but do not have distinct zeros; thus it is linear, and \(\alpha\) must lie in \(\iota(F)\), so that \(F^s_K = \iota(F)\) and \(K/F\) is purely inseparable.
 
 The next provides characterization for finite extensions in terms of embeddings, thereby providing multiplicativity of (in)separable degrees.
 
