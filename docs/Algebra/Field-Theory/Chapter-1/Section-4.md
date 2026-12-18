@@ -237,7 +237,7 @@ The generator of the extension in this case is called the *primitive element* of
     
     so that \(c = (\sigma(\alpha)-\alpha)/(\beta-\sigma(\beta))\). Regardless of which \(c\) we choose, the possible values of \(\sigma(\alpha),\sigma(\beta)\) are only finitely many, as \(\alpha,\beta\) are algebraic over \(F\) and the values must be zeros of the minimal polynomial of \(\alpha,\beta\) over \(F\) in \(K^a\). Thus by infinity of \(F\), we have some \(c\in F\) which gives the contradiction; thus such \(c\) must give \(\gamma = \alpha+c\beta\) with \(F(\gamma) = F(\alpha,\beta)\).
 
-The proof shows that the primitive element of \(K = F(\alpha_1,\cdots,\alpha_n)\) can be given by \(\alpha_1+c_2\alpha_2+\cdots+c_n\alpha_n\); this may be used practically.
+The proof shows that the primitive element of \(K = F(\alpha_1,\cdots,\alpha_n)\) can be given by \(\alpha_1+c_2\alpha_2+\cdots+c_n\alpha_n\).
 
 !!! example "Primitive Element"
 
