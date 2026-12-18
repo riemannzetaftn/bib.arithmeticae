@@ -16,19 +16,25 @@ You may have noticed that inseparable extensions only rarely occur, but their th
 
 The next gives basic characterization of purely inseparable extensions.
 
-<!-- !!! proposition
+!!! proposition
 
-    Let \(\iota:F\to K\) be an algebraic extension. TFAE:
-
-    1. \(K/F\) is purely inseparable.
-    2. \([K:F] = 1\), or \(\char(F) = p\) and every \(\alpha\in K\) has minimal polynomial of the form \(x^{p^k}-a\), where \(\iota(a) = \alpha^{p^k}\).
-    3. \([K:F] = 1\), or \(\char(F) = p\) and for every \(\alpha\in K\), \(\alpha^{p^k}\in\iota(F)\) for some \(k\ge 0\).
+    Let \(\iota:F\to K\) be an algebraic extension.
+    
+    1. If the characteristics are zero, then it is purely inseparable iff \([K:F] = 1\).
+    2. If the characteristic is \(p > 0\), then it is purely inseparable iff the following equivalent conditions hold:
+        - For all \(\alpha\in K\), \(m_{\alpha,F}\) is of the form \(x^{p^k}-a\), with pushforward \((x-\alpha)^{p^k}\).
+        - For all \(\alpha\in K\), \(\alpha^{p^k}\in\iota(F)\) for some \(k\in\bbZ_{\ge0}\).
+        - For all \(\alpha\in K\), \(m_{\alpha,F}\) has only one zero (possibly with multiplicity \(>1\)).
 
 !!! proof
 
-    Suppose that \(K/F\) is purely inseparable. If \([K:F] = 1\), then we are done. If not, take any \(\alpha\in K\). For \(\alpha\in\iota(F)\), the assertion holds with \(k = 0\). By definition, \(\alpha\notin F^s_K\) is not separable; thus \(\char(F) = p\) for some prime \(p\) by [](<Section-4.md#prop-irred-sep-condition>). Its minimal polynomial is of the form \(f(x) = g(x^{p^k})\) for separable \(g\), we see that any zero of \(g\) is separable over \(F\); thus it lies in \(F\), and as \(g\) is irreducible we see that \(g\) is linear; it follows that \(\iota_\ast f = (x-\alpha)^{p^k} = x^{p^k}-\iota(a)\) for some \(a\in F\).
+    If the characteristic is zero, then every extension is separable; thus \(F^s_K = K\) trivially, and this equals \(\iota(F)\) iff the degree \([K:F] = 1\).
 
-    If 2 holds, then 3 is immediate. Suppose that 3 holds. If \([K:F]=1\), then it is clearly purely inseparable. Suppose that \(\alpha\in K\) is separable over \(F\), so that \(\iota_\ast m_{\alpha,F}\) divides the polynomial \(x-\alpha^{p^k} = (x-\alpha)^{p^k}\). Since the polynomial is separable, we must have \(\iota_\ast m_{\alpha,F} = x-\alpha\), and hence \(\alpha\in\iota(F)\), so that \(K/F\) is purely inseparable.
+    Suppose that the characteristic is \(p>0\). If \(K/F\) is purely inseparable, then take any \(\alpha\in K/F\). By [](<Section-4.md#prop-irred-sep-condition>), we may write the minimal polynomial \(m_{\alpha,F}\) by \(g(x^{p^k})\) where \(g\in F[x]\) is a monic separable irreducible polynomial, hence the minimal polynomial of \(\alpha^{p^k}\). Then \(\alpha^{p^k}\) is separable over \(F\), hence in \(\iota(F)\), and \(g\) is an irreducible polynomial with zero in \(F\) (namely, the preimage of \(\alpha^{p^k}\)), hence is linear. Writing \(g(x) = x-a\), we have deduced the first condition (the pushforward is verified by [](<Section-1.md#prop-Frob-endomorphism>)).
+
+    If the first condition holds, then the second condition holds trivially. If the second condition holds, then the minimal polynomial of any \(\alpha\in K/F\) is a divisor of the polynomial \(x^{p^k}-a\) with pushforward \((x-\alpha)^{p^k}\); thus it has only one zero (counted without multiplicity).
+
+    If the third condition holds, let \(\alpha\in K/F\) be separable. Its minimal polynomial is separable, but do not have distinct zeros; thus it is linear, and \(\alpha\) must lie in \(\iota(F)\), so that \(F^s_K = \iota(F)\) and \(K/F\) is purely inseparable.
 
 !!! proposition
 

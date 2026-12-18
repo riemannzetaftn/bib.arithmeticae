@@ -119,7 +119,7 @@ In studying fields, polynomials over those fields are central, and we introduce 
 
     If \(\iota:F\to K\) is an extension of fields, then the induced map \(F[x]\to K[x]\), given by applying \(\iota\) to coefficients, is denoted by \(\iota_\ast\).
 
-Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is an inclusion of a subfield, then \(\iota_\ast\) is an inclusion of a subring. This morphism preserves divisibility and hence the gcds.
+The polynomial \(\iota_\ast f\) is also called the *pushforward* of \(f\) under \(\iota\). Note that \(\iota_\ast\) is injective and preserves degree, and if \(\iota\) is an inclusion of a subfield, then \(\iota_\ast\) is an inclusion of a subring. This morphism preserves divisibility and hence the gcds.
 
 !!! lemma
 
