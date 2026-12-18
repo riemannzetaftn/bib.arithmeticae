@@ -2,10 +2,6 @@
 
 You may have noticed that inseparable extensions only rarely occur, but their theory can be sometimes useful.
 
-<!-- !!! definition
-
-    An element \(\alpha\in K/F\) is said to be *purely inseparable* if its minimal polynomial is purely inseparable.
-
 !!! definition
 
     Given an extension \(K/F\), the *relative separable closure* of \(F\) in \(K\), denoted by \(F^s_K\), is the subextension of \(K/F\) consisting of all separable elements over \(F\).
@@ -14,9 +10,10 @@ You may have noticed that inseparable extensions only rarely occur, but their th
 
     The extension is said to be *purely inseparable* if \(\iota(F) = F^s_K\), or equivalently, if \([K:F]_s = 1\) or \([K:F]_i = [K:F]\).
 
+<!--
 - The relative separable closure is the maximal separable subextension of \(K/F\). Since separability is transitive, we see that \(K/F^s_K\) is purely inseparable.
 - Let \(L/K/F\) be a tower of algebraic extensions. If \(L/F\) is purely inseparable, then every element of \(K\) separable over \(F\) are in the image of \(F\); thus \(K/F\) is purely inseparable.
-- Clearly, \([K:F] = [K:F]_i[K:F]_s\), and \(K/F\) is separable iff \(K = F^s_K\), iff \([K:F] = [K:F]_s\), iff \([K:F]_i = 1\).
+- Clearly, \([K:F] = [K:F]_i[K:F]_s\), and \(K/F\) is separable iff \(K = F^s_K\), iff \([K:F] = [K:F]_s\), iff \([K:F]_i = 1\). -->
 
 We now investigate purely inseparable extensions.
 
@@ -44,4 +41,4 @@ We now investigate purely inseparable extensions.
 
 !!! proof
 
-    Since \(F^s_K\) is separable over \(F\), the number of \(F\)-embeddings \(F^s_K\to\overline{F}\) is exactly \([K:F]_s\). Thus it suffices to prove this for purely inseparable cases. In that case, note that any minimal polynomial splits in \(K\) as \((x-\alpha)^{p^k}\); thus they have unique zero in any extension, and by the same induction procedure as in  -->
+    Since \(F^s_K\) is separable over \(F\), the number of \(F\)-embeddings \(F^s_K\to\overline{F}\) is exactly \([K:F]_s\). Thus it suffices to prove this for purely inseparable cases. In that case, note that any minimal polynomial splits in \(K\) as \((x-\alpha)^{p^k}\); thus they have unique zero in any extension, and by the same induction procedure as in 
