@@ -40,11 +40,12 @@ The next gives basic characterization of purely inseparable extensions.
 
     Let \(K/F\) be a finite extension.
     
-    1. The number of \(F\)-embeddings \(K\to\overline{F}\) is the separable degree \([K:F]_s\).
-    2. If \(L/K\) is another finite extension, then \([L:F]_s = [L:K]_s[K:F]_s\) and \([L:F]_i = [L:K]_i[K:F]_i\).
-    3. \(K/F\) is purely inseparable iff there is unique \(F\)-embedding \(K\to\overline{F}\); this holds for any algebraic extension.
+    1. The number of \(F\)-embeddings \(K\to F^a\) is the separable degree \([K:F]_s\).
+    2. \(K/F\) is purely inseparable iff there is unique \(F\)-embedding \(K\to F^a\); this holds for any algebraic extension.
+    3. If \(L/K\) is another finite extension, then \([L:F]_s = [L:K]_s[K:F]_s\) and \([L:F]_i = [L:K]_i[K:F]_i\).
 
 !!! proof
 
-    Since \(F^s_K\) is separable over \(F\), the number of \(F\)-embeddings \(F^s_K\to\overline{F}\) is exactly \([K:F]_s\). Thus it suffices to prove this for purely inseparable cases. In that case, note that any minimal polynomial splits in \(K\) as \((x-\alpha)^{p^k}\); thus they have unique zero in any extension, and by the same induction procedure as in 
--->
+    1. Since \(F^s_K\) is finite separable over \(F\), the number of \(F\)-embeddings \(F^s_K\to\overline{F}\) is exactly \([K:F]_s\) by [](<Section-4.md#prop-fin-sep-emb>). By multiplicativity in the proof of [](<Section-4.md#prop-fin-sep-emb>), it suffices to show that for purely inseparable extensions \(K/F\), there is unique \(F\)-embedding \(K\to F^a\). To show this, let \(\alpha\in K/F\). Then its minimal polynomial has no distinct zeros, hence there is only one possibility for the image of \(\alpha\). Such embedding must exist in view of [](<Section-3.md#prop-fin-alg-relation>) and [](<Section-4.md#prop-alg-cl-weak-universal>), hence it uniquely exists.
+    2. The above reasoning for purely inseparable extensions made no use of finiteness (only algebraic is enough), and hence purely inseparable implies uniqueness of the embedding. Conversely, if the embedding is unique but it is not purely inseparable, consider any \(\alpha\in K\setminus\iota(F)\) which is separable over \(F\). Then \(F(\alpha)\) is separable over \(F\), hence there are \([F(\alpha):F]>1\) embeddings of \(F(\alpha)/F\) to \(F^a\), and they lifts to different \(F\)-embeddings \(K\to F^a\) by [](<Section-4.md#prop-alg-cl-weak-universal>) (as they are different on \(\alpha\)); which is a contradiction.
+    3. By the multiplicativity reasoning in the proof of [](<Section-4.md#prop-fin-sep-emb>), the equation \([L:F]_s = [L:K]_s[K:F]_s\) follows from 1. Then the multiplicativity of inseparable degree follows from the formula \([K:F] = [K:F]_i[K:F]_s\) and [](<Section-2.md#prop-deg-multi>).
