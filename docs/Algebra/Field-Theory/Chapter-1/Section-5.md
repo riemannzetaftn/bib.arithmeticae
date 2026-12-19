@@ -18,16 +18,22 @@ We also define purely inseparable elements.
 
 !!! definition
 
-    An element \(\alpha\in K\) is called *purely inseparable* over \(F\) if \(\char(F) = 0\) and \(\alpha\in\iota(F)\), or \(\char(F) = p\) and one of the following equivalent conditions hold:
+    An algebraic element \(\alpha\in K/F\) is called *purely inseparable* over \(F\) if \(\char(F) = 0\) and \(\alpha\in\iota(F)\), or \(\char(F) = p\) and one of the following equivalent conditions hold:
+    { #def-pure-insep-elts }
 
     - \(m_{\alpha,F}\) is of the form \(x^{p^k}-a\), with pushforward \((x-\alpha)^{p^k}\).
     - \(\alpha^{p^k}\in\iota(F)\) for some \(k\in\bbZ_{\ge0}\).
-    - \(m_{\alpha,F}\) has only one zero (possibly with multiplicity \(>1\)).
+    - \(m_{\alpha,F}\) has only one zero (in \(F^a\) or any extension where it splits into linear factors, possibly with multiplicity \(>1\)).
 
-We first check the equivalence.
+The equivalence is checked below.
 
 - If the first condition holds, then the second condition holds trivially. If the second condition holds, then the minimal polynomial of any \(\alpha\in K/F\) is a divisor of the polynomial \(x^{p^k}-a\) with pushforward \((x-\alpha)^{p^k}\); thus it has only one zero (counted without multiplicity).
-- If the third condition holds, we write the minimal polynomial by \(g(x^{p^k})\), where \(\deg(g)\) is the number of distinct zeros of the minimal polynomial; i.e. \(1\). Thus we see that the minimal polynomial is \(x^{p^k}-a\) for some \(a\in F\). By [](<Section-1.md#prop-Frob-endormorphism>), this has pushforward \((x-\alpha)^{p^{k}}\).
+- If the third condition holds, we write the minimal polynomial by \(g(x^{p^k})\), where \(\deg(g)\) is the number of distinct zeros of the minimal polynomial; i.e. \(1\). Thus we see that the minimal polynomial is \(x^{p^k}-a\) for some \(a\in F\). By [](<Section-1.md#prop-Frob-endormorphism>), this has pushforward \((x-\alpha)^{p^{k}}\). Thus three conditions are indeed equivalent.
+
+We also check well-definedness and basic invariances.
+
+- Also, it is well-defined (i.e. it does not depend on the extension \(K\)), as if \(\iota':K\to L\) is an \(F\)-embedding, then \(\alpha\in\iota(F)\) iff \(\iota'(\alpha)\in\iota'(\iota(F))\) and the same holds if we replace \(\alpha\) with \(\alpha^{p^k}\).
+- Finally, if \(\alpha\in K/F\) is purely inseparable over \(F\), it is purely inseparable over any subextension \(E\) (with \(F\)-embedding \(\iota':E\to K\)); \(\alpha\) or \(\alph^{p^k}\) is in \(\iota(F)\) implies that it is in \(\iota'(E)\).
 
 The next gives basic characterization of purely inseparable extensions, mainly in terms of elements.
 
@@ -44,7 +50,7 @@ The next gives basic characterization of purely inseparable extensions, mainly i
 
     If every element is purely inseparable, let \(\alpha\in K/F\) be separable. Its minimal polynomial is separable, but do not have distinct zeros; thus it is linear, and \(\alpha\) must lie in \(\iota(F)\), so that \(F^s_K = \iota(F)\) and \(K/F\) is purely inseparable.
 
-The next provides characterization for finite extensions in terms of embeddings, thereby providing multiplicativity of (in)separable degrees.
+The next provides characterization for finite extensions in terms of embeddings, thereby providing useful results.
 
 !!! proposition
 
@@ -73,4 +79,44 @@ The above proposition has several consequences.
 
 !!! corollary
 
+    Let \(K/F\) be an extension, and \(\alpha\in K/F\). Then \(\alpha\) is purely inseparable over \(F\) iff \(F(\alpha)/F\) is purely inseparable, iff \(\alpha\) is contained in some purely inseparable subextension \(E/F\).
+    { #cor-pure-insep-elt-char }
+
+!!! proof
+
+    When the characteristic is \(0\), this is trivial.
+
+    Suppose that \(\alpha\) is purely inseparable and \(\char(F) = p > 0\). Then there is unique \(F\)-embedding \(F(\alpha)\to F^a\), as \(m_{\alpha,F}\) has no distinct zeros by [](#prop-purely-insep-char). Thus \(F(\alpha)/F\) is purely inseparable by [](#prop-insep-emb). If \(F(\alpha)/F\) is purely inseparable, we may take \(E = F(\alpha)\). Finally, if \(E/F\) is a purely inseparable subextension of \(K\) containing \(\alpha\), then \(\alpha\) is purely inseparable over \(F\), as desired.
+
+!!! corollary
+
     Let \(L/K/F\) be a tower of algebraic extensions. Then \(L/F\) is purely inseparable iff \(L/K\) and \(K/F\) are.
+    { #cor-pure-insep-transitive }
+
+!!! proof
+
+    Recall [](<Section-3.md#cor-alg-ext-transitive>). If \(L/F\) is purely inseparable, then \(K/F\) and \(L/K\) are purely inseparable by [](#prop-pure-insep-char) and the latter observations following [](#def-pure-insep-elts).
+
+    Conversely, suppose that \(L/K\) and \(K/F\) are purely inseparable algebraic extensions. Then \(L/F\) is algebraic. Through the embedding \(K\to F^a\), which is an algebraically closed and algebraic extension, we may identify \(K^a\) with \(F^a\). If there are two distinct \(F\)-embeddings \(L\to F^a\), they restrict to the same \(F\)-embedding \(K\to F^a = K^a\) as \(K/F\) is purely inseparable; thus they are \(K\)-embeddings \(L\to K^a\), which is contradiction to the assumption that \(L/K\) is purely inseparable.
+
+!!! corollary
+
+    Purely inseparable elements of an extension \(K/F\) form a subextension.
+    { #cor-pure-insep-elts-subext }
+
+!!! proof
+
+    If \(\alpha,\beta\in K/F\) are separable, then the tower \(F(\alpha,\beta)/F(\alpha)/F\) consists of purely inseparable extensions, by the second observation following [](#def-pure-insep-elts) and [](#cor-pure-insep-elt-char). Thus their composite \(F(\alpha,\beta)/F\) is purely inseparable by [](#cor-pure-insep-transitive). Thus \(\alpha\pm\beta, \alpha\beta\) and \(\alpha/\beta\) (if \(\beta\neq 0\)) are contained in some purely inseparable subextension, hence are purely inseparable over \(F\) by [](#cor-pure-insep-elt-char).
+
+!!! proposition
+
+    Let \(K/F\) be an extension.
+
+    1. It is finite and purely inseparable iff it is finitely generated by purely inseparable elements.
+    2. It is purely inseparable iff it is generated by purely inseparable elements.
+
+!!! proof
+
+    Suppose that \(K/F\) is finite and purely inseparable. Then it is finitely generated by algebraic elements by [](<Section-3.md#prop-fin-alg-relation>), and the generators are purely inseparable by [](#prop-pure-insep-char). Conversely, if \(K/F\) is finitely generated by purely inseparable elements, then it is finite by [](<Section-3.md#prop-fin-alg-relation>), and the subextension of purely inseparable elements (exists by [](#cor-pure-insep-elts-subext)) contains those generators, hence must be \(K\), and any element of \(K\) is purely inseparable. Thus \(K/F\) is purely inseparable by [](#prop-pure-insep-char).
+
+    The proof for 2 is verbatim; we only replace 1 of [](<Section-3.md#prop-fin-alg-relation>) to 2 of the proposition.

@@ -193,7 +193,7 @@ From this important principle, we can deduce a series of corollaries to characte
 
 !!! corollary
 
-    Let \(L/K/F\) be a tower of extensions. Then \(L/F\) is separable iff both \(L/K\)and \(K/F\) are.
+    Let \(L/K/F\) be a tower of extensions. Then \(L/F\) is separable iff both \(L/K\) and \(K/F\) are.
     { #cor-sep-tower }
 
 This is a generalized version of [](#cor-fin-sep-tower), with finiteness dropped.
