@@ -48,18 +48,16 @@ The next provides characterization for finite extensions in terms of embeddings,
 
 !!! proposition
 
-    Let \(K/F\) be an algebraic extension with finite subextension \(F^s_K/F\). Then number of \(F\)-embeddings \(K\to F^a\) is the separable degree \([K:F]_s\). Moreover, \(K/F\) is purely inseparable iff there is unique \(F\)-embedding \(K\to F^a\).
+    Let \(K/F\) be an algebraic extension with finite subextension \(F^s_K/F\). Then number of \(F\)-embeddings \(K\to F^a\) is the separable degree \([K:F]_s\). Moreover, an algebraic extension \(K/F\) is purely inseparable iff there is unique \(F\)-embedding \(K\to F^a\).
     { #prop-insep-emb }
 
 !!! proof
 
     If the characteristic is \(0\), then this is trivial; extensions are always separable, the separable degree is usual degree, which equals number of embeddings by [](<Section-4.md#prop-fin-sep-emb>) and purely inseparable extensions are trivial extensions. Assume that the characteristic is \(p>0\).
 
-    Since \(F^s_K\) is finite separable over \(F\), the number of \(F\)-embeddings \(F^s_K\to\overline{F}\) is exactly \([K:F]_s\) by [](<Section-4.md#prop-fin-sep-emb>). By multiplicativity in the proof of [](<Section-4.md#prop-fin-sep-emb>), we are lead to the following claim:
-
-    Claim. For algebraic extensions \(K/F\), it is purely inseparable iff there is unique \(F\)-embedding \(K\to F^a\).
+    Since \(F^s_K\) is finite separable over \(F\), the number of \(F\)-embeddings \(F^s_K\to\overline{F}\) is exactly \([K:F]_s\) by [](<Section-4.md#prop-fin-sep-emb>). By multiplicativity in the proof of [](<Section-4.md#prop-fin-sep-emb>), we are reduced to showing the second assertion.
     
-    First suppose that the extension is purely inseparable, and take \(\alpha\in K/F\). Then its minimal polynomial has no distinct zeros by [](#prop-pure-insep-char), hence there is only one possibility for the image of \(\alpha\). Such embedding must exist in view of [](<Section-3.md#prop-fin-alg-relation>) and [](<Section-3.md#prop-alg-cl-weak-universal>), hence it uniquely exists.
+    Suppose that an algebraic extension \(K/F\) is purely inseparable, and take \(\alpha\in K/F\). Then its minimal polynomial has no distinct zeros by [](#prop-pure-insep-char), hence there is only one possibility for the image of \(\alpha\). Such embedding must exist in view of [](<Section-3.md#prop-fin-alg-relation>) and [](<Section-3.md#prop-alg-cl-weak-universal>), hence it uniquely exists.
     
     Conversely, if the embedding is unique but it is not purely inseparable, consider any \(\alpha\in K\setminus\iota(F)\) which is separable over \(F\). Then \(F(\alpha)\) is separable over \(F\), hence there are \([F(\alpha):F]>1\) embeddings of \(F(\alpha)/F\) to \(F^a\), and they lifts to different \(F\)-embeddings \(K\to F^a\) by [](<Section-3.md#prop-alg-cl-weak-universal>) (as they are different on \(\alpha\)); which is a contradiction.
 
@@ -72,3 +70,7 @@ The above proposition has several consequences.
 !!! proof
 
     By the multiplicativity reasoning in the proof of [](<Section-4.md#prop-fin-sep-emb>), the equation \([L:F]_s = [L:K]_s[K:F]_s\) follows from [](#prop-insep-emb). Then the multiplicativity of inseparable degree follows from the formula \([K:F] = [K:F]_i[K:F]_s\) and [](<Section-2.md#prop-deg-multi>). Last assertion is immediate by using the equivalent condition of \([K:F]_s = 1\).
+
+!!! corollary
+
+    Let \(L/K/F\) be a tower of algebraic extensions. Then \(L/F\) is purely inseparable iff \(L/K\) and \(K/F\) are.
