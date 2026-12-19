@@ -33,7 +33,7 @@ The equivalence is checked below.
 We also check well-definedness and basic invariances.
 
 - Also, it is well-defined (i.e. it does not depend on the extension \(K\)), as if \(\iota':K\to L\) is an \(F\)-embedding, then \(\alpha\in\iota(F)\) iff \(\iota'(\alpha)\in\iota'(\iota(F))\) and the same holds if we replace \(\alpha\) with \(\alpha^{p^k}\).
-- Finally, if \(\alpha\in K/F\) is purely inseparable over \(F\), it is purely inseparable over any subextension \(E\) (with \(F\)-embedding \(\iota':E\to K\)); \(\alpha\) or \(\alph^{p^k}\) is in \(\iota(F)\) implies that it is in \(\iota'(E)\).
+- Finally, if \(\alpha\in K/F\) is purely inseparable over \(F\), it is purely inseparable over any subextension \(E\) (with \(F\)-embedding \(\iota':E\to K\)); \(\alpha\) or \(\alpha^{p^k}\) is in \(\iota(F)\) implies that it is in \(\iota'(E)\).
 
 The next gives basic characterization of purely inseparable extensions, mainly in terms of elements.
 
