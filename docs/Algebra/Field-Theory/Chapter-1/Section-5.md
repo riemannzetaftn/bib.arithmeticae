@@ -28,7 +28,7 @@ We also define purely inseparable elements.
 The equivalence is checked below.
 
 - If the first condition holds, then the second condition holds trivially. If the second condition holds, then the minimal polynomial of any \(\alpha\in K/F\) is a divisor of the polynomial \(x^{p^k}-a\) with pushforward \((x-\alpha)^{p^k}\); thus it has only one zero (counted without multiplicity).
-- If the third condition holds, we write the minimal polynomial by \(g(x^{p^k})\), where \(\deg(g)\) is the number of distinct zeros of the minimal polynomial; i.e. \(1\). Thus we see that the minimal polynomial is \(x^{p^k}-a\) for some \(a\in F\). By [](<Section-1.md#prop-Frob-endormorphism>), this has pushforward \((x-\alpha)^{p^{k}}\). Thus three conditions are indeed equivalent.
+- If the third condition holds, we write the minimal polynomial by \(g(x^{p^k})\), where \(\deg(g)\) is the number of distinct zeros of the minimal polynomial; i.e. \(1\). Thus we see that the minimal polynomial is \(x^{p^k}-a\) for some \(a\in F\). By [](<Section-1.md#prop-Frob-endomorphism>), this has pushforward \((x-\alpha)^{p^{k}}\). Thus three conditions are indeed equivalent.
 
 We also check well-definedness and basic invariances.
 
@@ -86,7 +86,7 @@ The above proposition has several consequences.
 
     When the characteristic is \(0\), this is trivial.
 
-    Suppose that \(\alpha\) is purely inseparable and \(\char(F) = p > 0\). Then there is unique \(F\)-embedding \(F(\alpha)\to F^a\), as \(m_{\alpha,F}\) has no distinct zeros by [](#prop-purely-insep-char). Thus \(F(\alpha)/F\) is purely inseparable by [](#prop-insep-emb). If \(F(\alpha)/F\) is purely inseparable, we may take \(E = F(\alpha)\). Finally, if \(E/F\) is a purely inseparable subextension of \(K\) containing \(\alpha\), then \(\alpha\) is purely inseparable over \(F\), as desired.
+    Suppose that \(\alpha\) is purely inseparable and \(\char(F) = p > 0\). Then there is unique \(F\)-embedding \(F(\alpha)\to F^a\), as \(m_{\alpha,F}\) has no distinct zeros by [](#prop-pure-insep-char). Thus \(F(\alpha)/F\) is purely inseparable by [](#prop-insep-emb). If \(F(\alpha)/F\) is purely inseparable, we may take \(E = F(\alpha)\). Finally, if \(E/F\) is a purely inseparable subextension of \(K\) containing \(\alpha\), then \(\alpha\) is purely inseparable over \(F\), as desired.
 
 !!! corollary
 
