@@ -181,7 +181,7 @@ We apply these principles to compositum of subextensions.
 !!! corollary
 
     If \(E_1, E_2\) are finite subextensions of \(K/F\), then \([E_1E_2:E_2]\le[E_1:E_1\cap E_2]\le[E_1:F]\), and hence \([E_1E_2:F]\le[E_1:F][E_2:F]/[E_1\cap E_2:F]\).
-    { #prop-deg-compositum-finer }
+    { #cor-deg-compositum-finer }
 
 !!! proof
 
@@ -200,7 +200,7 @@ We apply these principles to compositum of subextensions.
 
     The first equality is easy: \([E_1\cap E_2:F]\) divides both \([E_1:F]\) and \([E_2:F]\), by [](<Section-2.md#prop-deg-multi>), and \(1\) is the only positive integer which does so. As \([E_1E_2:F]\) is divisible by both \([E_1:F]\) and \([E_2:F]\), Euclid's lemma implies that it is divisible by the product \([E_1:F][E_2:F]\). Then the inequality of [](#prop-deg-compositum) forces equality.
 
-In general, the equality in [](#prop-deg-compositum-finer) might not hold.
+In general, the equality in [](#cor-deg-compositum-finer) might not hold.
 
 !!! example
 
