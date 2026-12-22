@@ -1,6 +1,10 @@
 # Section 2. Finite and Finitely Generated Extensions
 
-In this section, we consider some finiteness assumptions of field extensions. Since \(K/F\) is an \(F\)-algebra, it is an \(F\)-vector space.
+In this section, we consider some finiteness assumptions of field extensions.
+
+## Finite Extensions
+
+Since \(K/F\) is an \(F\)-algebra, it is an \(F\)-vector space.
 
 !!! definition "Degree and Finite Extension"
 
@@ -8,7 +12,7 @@ In this section, we consider some finiteness assumptions of field extensions. Si
 
 - The degree is always positive, since \(K\neq 0\).
 - The extension is trivial iff the map \(\iota:F\to K\) is an isomorphism; for trivial extensions, \(1_K\) is a basis, and every \(b\in K\) equals \(\iota(a)1_K = \iota(a)\), and conversely if \(\iota\) is an isomorphism, it is an \(F\)-linear isomorphism and preserves dimension.
-- If \(\varphi:K\to L\) is an \(F\)-embedding, then it is an injective \(F\)-linear map: hence we have \([K:F] = [\varphi(K):F]\le[L:F]\) by the rank-nullity theorem. In particular, if \(\varphi\) is an isomorphism of extensions, then \([K:F] = [L:F]\), and the finiteness is preserved under isomorphisms.
+- If \(\varphi:K\to L\) is an \(F\)-embedding, then it is an injective \(F\)-linear map: hence we have \([K:F] = [\varphi(K):F]\le[L:F]\). Thus if \(L/F\) is finite, then so is any embedded extension, and when \(\varphi\) is moreover surjective, their degrees are the same.
 
 !!! example
 
@@ -31,13 +35,15 @@ In particular, finite extensions are transitive.
 
     Since the degree is always positive, the second claim follows.
 
+## Finitely Generated Extensions
+
 Here comes the second finiteness condition.
 
 !!! definition "Finitely Generated Extension"
 
     The extension \(K/F\) is said to be *finitely generated*, or \(K\) is *finitely generated over \(F\)* if \(K = F(S)\) for some finite subset \(S\) of \(K\). In particular, if \(S\) is a singleton, we say that \(K = F(S)\) is a *simple extension*.
 
-By the formula \(F(S)(T) = F(\iota'(S)\cup T)\) following [](<Section-1.md#def-gen-subfield>), it is clear that finitely generated extensions are transitive. In particular, if \(T = \emptyset\), we see that \(\iota'(F(S)) = F(\iota'(S))\) is finitely generated; i.e. image of a finitely generated extension is also finitely generated, and isomorphisms preserve finite generation.
+By the formula \(F(S)(T) = F(\iota'(S)\cup T)\) following [](<Section-1.md#def-gen-subfield>), it is clear that finitely generated extensions are transitive. Moreover, compositum of two finitely generated subextensions are finitely generated, as \(F(S)F(T) = F(S\cup T)\) by definition. In particular, if \(T = \emptyset\), we see that \(\iota'(F(S)) = F(\iota'(S))\) is finitely generated; i.e. image of a finitely generated extension is also finitely generated, and isomorphisms preserve finite generation.
 
 !!! proposition
 
