@@ -9,6 +9,7 @@ Since \(K/F\) is an \(F\)-algebra, it is an \(F\)-vector space.
 !!! definition "Degree and Finite Extension"
 
     The *degree* of the extension \(K/F\) is the dimension \(\dim_F K\), and is denoted by \([K:F]\). If \([K:F]<\infty\), we say that the extension is *finite*, and if \([K:F] = 1\), we say that it is *trivial*.
+    { #def-deg }
 
 - The degree is always positive, since \(K\neq 0\).
 - The extension is trivial iff the map \(\iota:F\to K\) is an isomorphism; for trivial extensions, \(1_K\) is a basis, and every \(b\in K\) equals \(\iota(a)1_K = \iota(a)\), and conversely if \(\iota\) is an isomorphism, it is an \(F\)-linear isomorphism and preserves dimension.
