@@ -1,7 +1,15 @@
+% scripts/atlas_macros.py가 이 틀에 Overleaf의 Diagrams.tex, Macros.tex를 끼워 tikzcd_preamble.tex를 만든다
 \def\pgfsysdriver{pgfsys-dvisvgm.def}
 \documentclass{article}
 \usepackage{amsmath,amssymb}
+% 다이어그램(TikZ) 설정. 블로그의 그림도 이 파일로 그립니다.
+\usepackage{tikz}
 \usepackage{tikz-cd}
+\usetikzlibrary{shadings,shadows,decorations.markings,backgrounds,shapes.geometric}
+\tikzset{
+  hide/.style={opacity=0, text opacity=0},
+  show/.style={opacity=1, text opacity=1}
+}
 \usetikzlibrary{bbox}
 \tikzset{bezier bounding box}
 
@@ -30,6 +38,10 @@
   \pgf@xa=\pgf@trimright@final\relax \ifdim\pgf@xa=0pt \else\kern\pgf@xa\fi%
 }
 \makeatother
+
+% 블로그와 함께 쓰는 수식 매크로. 새 매크로는 여기에만 추가하세요.
+%  - 한 줄에 정의 하나씩 (\newcommand, \renewcommand, \DeclareMathOperator, \def)
+%  - PDF에서만 쓸 정의는 줄 끝에 "% tex-only"를 붙이면 블로그의 본문 수식에서 빠집니다.
 
 %%%%%%%alphabets%%%%%%%%%
 \newcommand{\frA}{\mathfrak{A}}
@@ -209,7 +221,6 @@
 \newcommand{\Ab}{{\sf Ab}}
 \newcommand{\Ring}{{\sf Ring}}
 \newcommand{\Alg}{{\sf Alg}}
-\newcommand{\CAlg}{{\sf CAlg}}
 \newcommand{\LieAlg}{{\sf LieAlg}}
 \newcommand{\CRing}{{\sf CRing}}
 \newcommand{\LRing}{{\sf LRing}}
@@ -218,7 +229,7 @@
 \newcommand{\Set}{{\sf Set}}
 \newcommand{\Man}{{\sf Man}}
 \newcommand{\CMan}{{\sf CMan}}
-\newcommand{\Top}{{\sf Top}}
+\providecommand{\Top}{}\renewcommand{\Top}{{\sf Top}}
 \newcommand{\hTop}{{\sf hTop}}
 \newcommand{\Diff}{{\sf Diff}}
 \renewcommand{\Vec}{{\sf Vec}}
@@ -235,8 +246,8 @@
 \newcommand{\bline}{{\rm -}}
 \newcommand{\eq}{{\rm eq}}
 \newcommand{\coeq}{{\rm coeq}}
-\DeclareMathOperator*\colim{colim}
-\DeclareMathOperator*\slim{l} %short limit
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\slim}{l} %short limit
 \newcommand{\dom}{{\rm dom}}
 \newcommand{\cod}{{\rm cod}}
 \newcommand{\ev}{{\rm ev}}
@@ -277,7 +288,7 @@
 
 %%%%%%%%%%%%Algebra%%%%%%%%%%%%%%
 \newcommand{\id}{{\rm id}}
-\newcommand{\im}{{\rm im}}
+\DeclareMathOperator{\im}{{\rm im}}
 \newcommand{\ind}{{\rm ind}}
 \newcommand{\Sym}{{\rm Sym}}
 \newcommand{\Aut}{{\rm Aut}}
@@ -297,7 +308,6 @@
 \newcommand{\Proj}{{\rm Proj}}
 \DeclareMathOperator{\coker}{{\rm coker}}
 \DeclareMathOperator{\coim}{{\rm coim}}
-\let\im\relax\DeclareMathOperator{\im}{{\rm im}}
 \newcommand{\ann}{{\rm ann}}
 \renewcommand{\char}{{\rm char}}
 \newcommand{\sat}{{\rm sat}}
@@ -309,8 +319,39 @@
 \newcommand{\N}{{\rm N}}
 
 %%%%%%%%%%%%%%%Number Theory%%%%%%%%%%%%%%%%
+\renewcommand{\mod}[1]{\left(\text{mod}\ #1\right)}
 \newcommand{\li}{{\rm li}}
 \newcommand{\lcm}{{\rm lcm}}
+
+%%%%%%%%%%%%Added from the blog%%%%%%%%%%%%%%
+\newcommand{\Fun}{{\rm Fun}}
+\newcommand{\poSet}{{\sf poSet}}
+\newcommand{\cMnd}{{\sf cMnd}}
+\newcommand{\cAlg}{{\sf cAlg}}
+\newcommand{\cRing}{{\sf cRing}}
+\newcommand{\lRing}{{\sf lRing}}
+\newcommand{\Rel}{{\sf Rel}}
+\newcommand{\Mfd}{{\sf Mfd}}
+\newcommand{\sMfd}{{\sf sMfd}}
+\newcommand{\cMfd}{{\sf cMfd}}
+\newcommand{\CHaus}{{\sf CHaus}}
+\newcommand{\fdVec}{{\sf fdVec}}
+\newcommand{\biLin}{{\sf biLin}}
+\newcommand{\pMod}{{\sf pMod}}
+\newcommand{\pAlg}{{\sf pAlg}}
+\newcommand{\pSh}{{\sf pSh}}
+\newcommand{\affSch}{{\sf affSch}}
+\newcommand{\lSch}{{\sf lSch}}
+\newcommand{\tGrp}{{\sf tGrp}}
+\newcommand{\tRing}{{\sf tRing}}
+\newcommand{\tVec}{{\sf tVec}}
+\newcommand{\LieGrp}{{\sf LieGrp}}
+\newcommand{\Cone}{{\sf Cone}}
+\newcommand{\coCone}{{\sf coCone}}
+\newcommand{\CAlg}{{\sf CAlg}}
+
+%%%%%%%%%%%%Symbols of newtxmath missing on the blog%%%%%%%%%%%%%%
+\providecommand{\mappedfrom}{\leftarrow\!\shortmid}
 
 \pagestyle{empty}
 \begin{document}

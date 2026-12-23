@@ -4,6 +4,7 @@ site_url = "https://riemannzetaftn.github.io/bib.arithmeticae/"
 site_description = "Notes on number theory and other related areas of mathematics."
 extra_css = ["stylesheets/tikzcd.css", "stylesheets/theorems.css"]
 extra_javascript = [
+  "javascripts/macros.js",
   "javascripts/mathjax.js",
   "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
   "javascripts/theorems.js",

@@ -26,3 +26,6 @@
   content: "\220E";
   float: right;
 }
+
+/* 연습문제 풀이: 접어 두는 상자 */
+.md-typeset details.solution { margin-bottom: .6em; }

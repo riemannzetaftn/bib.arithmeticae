@@ -28,7 +28,10 @@ KINDS = {
     "corollary": "Corollary",
     "example": "Example",
     "remark": "Remark",
+    "exercise": "Exercise",
 }
+# Section마다 따로 세는 환경: Exercise 1.2.1, 1.2.2, ...
+PER_SECTION = {"exercise"}
 # True: 모든 환경이 번호 하나를 공유 / False: 환경마다 따로
 SHARED_COUNTER = True
 
@@ -44,7 +47,42 @@ def type_of(box):
 
 
 def key_of(t):
+    if t in PER_SECTION:
+        return t
     return "_all" if SHARED_COUNTER else t
+
+
+def prepare(root):
+    """atlas2md.py가 남긴 표시를 처리하고, 이 페이지의 시작 번호(없으면 None)를 돌려준다."""
+    for mark in root.select("[data-box-id]"):          # 정리 환경의 라벨 → 박스의 id
+        box = mark.find_parent(class_=list(KINDS))
+        if box is not None and not box.get("id"):
+            box["id"] = mark["id"]
+        drop(mark)
+    for mark in root.select("[data-start], [data-type]"):  # 목록의 시작 번호와 모양
+        ol = mark.find_parent("ol")
+        if ol is not None:
+            for k in ("start", "type"):
+                if mark.get(f"data-{k}"):
+                    ol[k] = mark[f"data-{k}"]
+            if ol.get("type"):
+                ol["style"] = "list-style-type: " + {
+                    "a": "lower-alpha", "A": "upper-alpha", "i": "lower-roman", "I": "upper-roman"}[ol["type"]]
+        drop(mark)
+    mark = root.select_one("[data-thm-start]")
+    if mark is None:
+        return None
+    start = int(mark["data-thm-start"])
+    drop(mark)
+    return start
+
+
+def drop(mark):
+    """표시를 지우고, 그 때문에 빈 문단이 되면 문단도 지운다."""
+    p = mark.parent
+    mark.decompose()
+    if p.name == "p" and not p.get_text(strip=True) and p.find(True) is None:
+        p.decompose()
 
 
 def parse_location(url_path):
@@ -79,6 +117,7 @@ class Page:
         self.soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
         self.root = self.soup.select_one(".md-content") or self.soup.body
         self.loc = parse_location(self.url)
+        self.start = prepare(self.root) if self.root else None
         self.boxes = self.root.select(SELECTOR) if self.root else []
         self.labels = {}
 
@@ -105,14 +144,18 @@ def main():
                 o = other.loc
                 if o and o["base"] == page.loc["base"] and o["section"] < page.loc["section"]:
                     for k, v in other.counts().items():
-                        counters[k] = counters.get(k, 0) + v
+                        if k not in PER_SECTION:
+                            counters[k] = counters.get(k, 0) + v
+        if page.start is not None:          # TeX에서 온 글: 미게시 글까지 센 번호에서 시작
+            counters["_all"] = page.start
         prefix = get_prefix(page.root, page.loc)
 
         for box in page.boxes:
             t = type_of(box)
             k = key_of(t)
             counters[k] = counters.get(k, 0) + 1
-            label = f"{KINDS[t]} {prefix + '.' if prefix else ''}{counters[k]}"
+            pre = f"{page.loc['chapter']}.{page.loc['section']}" if t in PER_SECTION and page.loc else prefix
+            label = f"{KINDS[t]} {pre + '.' if pre else ''}{counters[k]}"
 
             title = box.select_one(TITLE_SEL)
             if title is not None:
