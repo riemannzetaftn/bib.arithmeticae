@@ -12,7 +12,7 @@ In this section, we define additive categories, where we can add (and subtract) 
 
     <span id="def-add-cat" data-box-id></span>
 
-    An *additive category* is a category \(\sfC\) with the following conditions and structures.
+    An *additive category* is a category \(\sfA\) with the following conditions and structures.
 
     1.  It has *zero object*, which is both initial and final, denoted by \(0\). Then for any pair of objects \(A, B\), there is a unique composition \(A\to 0\to B\), called the *zero morphism* from \(A\) to \(B\), denoted by \(0 = 0_A^B\).
 
@@ -23,27 +23,27 @@ In this section, we define additive categories, where we can add (and subtract) 
 
         The biproduct is denoted by \(A_1\oplus\cdots\oplus A_n\) or \(\oplus_{k=1}^{n}A_k\).
 
-    3.  The sets \(\Hom_\sfC(A,B)\) are given structures of abelian groups, in a way that the composition is distributive (or biadditive, \(\bbZ\)-bilinear); i.e. \(f\circ(g_1+g_2) = f\circ g_1+f\circ g_2\) and \((f_1+f_2)\circ g = f_1\circ g+f_2\circ g\). It follows that hom sets form a functor \(\Hom_\sfC:\sfC^\op\times\sfC\to\Ab\).
+    3.  The sets \(\Hom_\sfA(A,B)\) are given structures of abelian groups, in a way that the composition is distributive (or biadditive, \(\bbZ\)-bilinear); i.e. \(f\circ(g_1+g_2) = f\circ g_1+f\circ g_2\) and \((f_1+f_2)\circ g = f_1\circ g+f_2\circ g\). It follows that hom sets form a functor \(\Hom_\sfA:\sfA^\op\times\sfA\to\Ab\).
 
 !!! remark
 
     <span id="rmk-zero-morphism" data-box-id></span>
 
-    Let \(\sfC\) be any category with a zero object. Any morphism composed or precomposed with zero morphism is again zero. Indeed, the composition \(A\to 0\to B\to C\) is simply \(A\to 0\to C\), by initiality of \(0\), and the composition \(C\to A\to 0\to B\) is simply \(C\to 0\to B\) by finality of \(0\).
+    Let \(\sfA\) be any category with a zero object. Any morphism composed or precomposed with zero morphism is again zero. Indeed, the composition \(A\to 0\to B\to C\) is simply \(A\to 0\to C\), by initiality of \(0\), and the composition \(C\to A\to 0\to B\) is simply \(C\to 0\to B\) by finality of \(0\).
 
-    Under the same assumption, an object \(A\) of \(\sfC\) is zero iff \(\id_A\) is zero. If \(A\) is a zero object, then \(\Hom_\sfC(A,A)\) is a singleton, hence a trivial group, and \(\id_A = 0_A^A\) is the unique element. If \(\id_A = 0_A^A\), then we have factorization \(\id_A:A\to 0\to A\), and the composition \(0\to A\to 0\) is clearly the identity morphism of \(0\), hence we have isomorphism \(A\cong 0\).
+    Under the same assumption, an object \(A\) of \(\sfA\) is zero iff \(\id_A\) is zero. If \(A\) is a zero object, then \(\Hom_\sfA(A,A)\) is a singleton, hence a trivial group, and \(\id_A = 0_A^A\) is the unique element. If \(\id_A = 0_A^A\), then we have factorization \(\id_A:A\to 0\to A\), and the composition \(0\to A\to 0\) is clearly the identity morphism of \(0\), hence we have isomorphism \(A\cong 0\).
 
-    If \(\sfC\) is a category satisfying conditions (1) and (3), for \(A, B\in\Ob(\sfC)\), \(0_A^B\) is the identity of the abelian group \(\Hom_\sfC(A,B)\). Indeed, the set \(\Hom_\sfC(0,B)\) is a singleton and hence a trivial group \(\{0_0^B\}\), and the zero morphism \(0_A^B\) lies in the image of the group homomorphism \(\Hom_\sfC(0_A^0,B):\Hom_\sfC(0,B)\to\Hom_\sfC(A,B)\) from a trivial group; thus it must be the identity.
+    If \(\sfA\) is a category satisfying conditions (1) and (3), for \(A, B\in\Ob(\sfA)\), \(0_A^B\) is the identity of the abelian group \(\Hom_\sfA(A,B)\). Indeed, the set \(\Hom_\sfA(0,B)\) is a singleton and hence a trivial group \(\{0_0^B\}\), and the zero morphism \(0_A^B\) lies in the image of the group homomorphism \(\Hom_\sfA(0_A^0,B):\Hom_\sfA(0,B)\to\Hom_\sfA(A,B)\) from a trivial group; thus it must be the identity.
 
 !!! lemma
 
     <span id="lem-biprod-identity" data-box-id></span>
 
-    In an additive category \(\sfC\) with finitary direct sum \(A = \oplus_{k\in I}A_k\), we have the identity
+    In an additive category \(\sfA\) with finitary direct sum \(A = \oplus_{k\in I}A_k\), we have the identity
 
     \[\begin{aligned} \sum_{k\in I}i_k\circ p_k = \id_{A}. \end{aligned}\]
 
-    Moreover, in any category \(\sfC\) with conditions (1) and (3) of [Definition 1.4](#def-add-cat), an object \(A\) with morphisms \(i_k:A_k\to A\) and \(p_k:A\to A_k\) is a direct sum iff the equations regarding \(p_l\circ i_k\) and the above equation holds true.
+    Moreover, in any category \(\sfA\) with conditions (1) and (3) of [Definition 1.4](#def-add-cat), an object \(A\) with morphisms \(i_k:A_k\to A\) and \(p_k:A\to A_k\) is a direct sum iff the equations regarding \(p_l\circ i_k\) and the above equation holds true.
 
 !!! proof "Proof"
 
@@ -67,11 +67,11 @@ In this section, we define additive categories, where we can add (and subtract) 
 
     <span id="prop-addition-unique" data-box-id></span>
 
-    In an additive category \(\sfC\), the choice of group structures on hom-sets is unique.
+    In an additive category \(\sfA\), the choice of group structures on hom-sets is unique.
 
 !!! proof "Proof"
 
-    Given \(f, g\in\Hom_\sfC(A,B)\), consider the following diagram:
+    Given \(f, g\in\Hom_\sfA(A,B)\), consider the following diagram:
 
     ```tikzcd
     \begin{tikzcd}
@@ -91,7 +91,7 @@ In this section, we define additive categories, where we can add (and subtract) 
 
 !!! remark
 
-    It follows that the group structure is in fact an intrinsic *property* of the category, not an additional *structure* we arbitrarily impose to \(\sfC\). In other words, the additive categories are a *special type of categories*, rather than *something more than a category*.
+    It follows that the group structure is in fact an intrinsic *property* of the category, not an additional *structure* we arbitrarily impose to \(\sfA\). In other words, the additive categories are a *special type of categories*, rather than *something more than a category*.
 
 The above definition of additive category is easy to admit, but turns out to be redundant; i.e. we can assume much less to recover the whole condition, and by doing so checking whether some categories are additive gets much easier. We explain this by next two propositions.
 
@@ -99,7 +99,7 @@ The above definition of additive category is easy to admit, but turns out to be 
 
     <span id="prop-reduction-biproduct" data-box-id></span>
 
-    A category \(\sfC\) with a zero object has all finitary biproducts iff it has binary biproducts.
+    A category \(\sfA\) with a zero object has all finitary biproducts iff it has binary biproducts.
 
 !!! proof "Proof"
 
@@ -123,13 +123,13 @@ The above definition of additive category is easy to admit, but turns out to be 
 
     <span id="prop-reduction-add-cat" data-box-id></span>
 
-    If a category \(\sfC\) satisfies (3) of [Definition 1.4](#def-add-cat), has initial (or final) object, and has all binary products (or all binary coproducts), then it is additive.
+    If a category \(\sfA\) satisfies (3) of [Definition 1.4](#def-add-cat), has initial (or final) object, and has all binary products (or all binary coproducts), then it is additive.
 
 !!! proof "Proof"
 
-    If \(\sfC\) has an initial object \(A\), then \(\Hom_\sfC(A,A)\) is a singleton and hence a trivial group. Thus \(\id_A\) is the identity of the group. Thus for any \(f:B\to A\), we see that \(f = \id_A\circ f = (\id_A+\id_A)\circ f = \id_A\circ f + \id_A\circ f = f+f\), so that \(f\) is the identity of the group \(\Hom_\sfC(B,A)\), so that \(\Hom_\sfC(B,A)\) is a singleton, or \(A\) is final. A dual argument shows that any final object is also initial, and hence \(\sfC\) has a zero object.
+    If \(\sfA\) has an initial object \(A\), then \(\Hom_\sfA(A,A)\) is a singleton and hence a trivial group. Thus \(\id_A\) is the identity of the group. Thus for any \(f:B\to A\), we see that \(f = \id_A\circ f = (\id_A+\id_A)\circ f = \id_A\circ f + \id_A\circ f = f+f\), so that \(f\) is the identity of the group \(\Hom_\sfA(B,A)\), so that \(\Hom_\sfA(B,A)\) is a singleton, or \(A\) is final. A dual argument shows that any final object is also initial, and hence \(\sfA\) has a zero object.
 
-    We now claim that the binary product is binary biproduct. If \(A_1, A_2\in\Ob(\sfC)\) and \(A = A_1\times A_2\) is the product with projections \(p_1, p_2\), then we have morphisms \(i_1 = (\id_{A_1},0_{A_1}^{A_2}):A_1\to A\) and \(i_2 = (0_{A_2}^{A_1},\id_{A_2}):A_2\to A\). By definition the conditions for \(p_l\circ i_k\) holds, and it suffices to show the identity \(\id_A = i_1\circ p_1 + i_2\circ p_2\) by [Lemma 1.6](#lem-biprod-identity). Indeed, we have \(p_k\circ(i_1\circ p_1+i_2\circ p_2) = p_k\) for \(k = 1, 2\), and by universal property of product we are done.
+    We now claim that the binary product is binary biproduct. If \(A_1, A_2\in\Ob(\sfA)\) and \(A = A_1\times A_2\) is the product with projections \(p_1, p_2\), then we have morphisms \(i_1 = (\id_{A_1},0_{A_1}^{A_2}):A_1\to A\) and \(i_2 = (0_{A_2}^{A_1},\id_{A_2}):A_2\to A\). By definition the conditions for \(p_l\circ i_k\) holds, and it suffices to show the identity \(\id_A = i_1\circ p_1 + i_2\circ p_2\) by [Lemma 1.6](#lem-biprod-identity). Indeed, we have \(p_k\circ(i_1\circ p_1+i_2\circ p_2) = p_k\) for \(k = 1, 2\), and by universal property of product we are done.
 
     If we are given binary coproduct, it is also the binary biproduct. If \(A = A_1\coprod A_2\) is the coproduct with inclusions \(i_1, i_2\), then there are morphisms \(p_1\) induced from \(\id_{A_1}\) and \(0_{A_2}^{A_1}\) and \(p_2\) induced from \(0_{A_1}^{A_2}\) and \(\id_{A_2}\). By definition we have identities regarding \(p_l\circ i_k\), and we claim that \(\id_A = i_1\circ p_1 + i_2\circ p_2\). Indeed, we have \((i_1\circ p_1+i_2\circ p_2)\circ i_k = i_k\) for \(k = 1, 2\), and by the universal property of coproduct we are done.
 
@@ -139,7 +139,7 @@ We also have functoriality of biproducts.
 
 !!! proposition
 
-    Given a finite family of morphisms \((f_k:A_k\to B_k)_{k\in I}\) in an additive category \(\sfC\), we have \(\prod_{k\in I}f_k = \coprod_{k\in I}f_k:\oplus_{k\in I}A_k\to\oplus_{k\in I}B_k\).
+    Given a finite family of morphisms \((f_k:A_k\to B_k)_{k\in I}\) in an additive category \(\sfA\), we have \(\prod_{k\in I}f_k = \coprod_{k\in I}f_k:\oplus_{k\in I}A_k\to\oplus_{k\in I}B_k\).
 
 Therefore, we define \(\oplus_{k\in I}f_k\) by the above morphism, which is functorial.
 
@@ -163,16 +163,16 @@ We also have additive functors between additive categories.
 
 !!! definition "Additive Functor"
 
-    An *additive functor* \(\caF:\sfC\to\sfD\) between additive categories is a functor such that
+    An *additive functor* \(\caF:\sfA\to\sfD\) between additive categories is a functor such that
 
     1.  It preserves every finitary biproduct: i.e. for any biproduct \(A = \oplus_{k\in I}A_k\) with projections \(p_k\) and inclusions \(i_k\), the object \(\caF(A)\) is the biproduct \(\oplus_{k\in I}\caF(A_k)\) with projections \(\caF(p_k)\) and inclusions \(\caF(i_k)\). In particular, it preserves zero object and hence zero morphisms.
-    2.  It is additive on morphisms: i.e. for each pair \(A,B\in\Ob(\sfC)\), the map on morphisms \(\Hom_\sfC(A,B)\to\Hom_\sfD(\caF(A),\caF(B))\) is an abelian group homomorphism. In other words, it preserves addition of morphisms, or \(\caF(f+g) = \caF(f)+\caF(g)\).
+    2.  It is additive on morphisms: i.e. for each pair \(A,B\in\Ob(\sfA)\), the map on morphisms \(\Hom_\sfA(A,B)\to\Hom_\sfD(\caF(A),\caF(B))\) is an abelian group homomorphism. In other words, it preserves addition of morphisms, or \(\caF(f+g) = \caF(f)+\caF(g)\).
 
 This definition could be simplified too. The following proof is application of previous arguments to functors.
 
 !!! proposition
 
-    For a functor \(\caF:\sfC\to\sfD\) between additive categories, the followings are equivalent.
+    For a functor \(\caF:\sfA\to\sfD\) between additive categories, the followings are equivalent.
 
     1.  \(\caF\) is additive.
     2.  \(\caF\) is additive on morphisms.

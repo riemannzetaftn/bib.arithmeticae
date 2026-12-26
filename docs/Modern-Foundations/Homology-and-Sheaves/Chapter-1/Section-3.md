@@ -30,7 +30,7 @@ Sometimes, we denote the objects \(K\) and \(C\) by \(\ker f\) and \(\coker f\),
 
 !!! definition "Abelian Category"
 
-    An additive category \(\sfC\) is called *abelian* if the following conditions hold.
+    An additive category \(\sfA\) is called *abelian* if the following conditions hold.
 
     1.  Every morphism has kernel and cokernel.
     2.  Every monomorphism is kernel of some morphism, and every epimorphism is cokernel of some morphism.
@@ -45,9 +45,9 @@ An easy consequence is that abelian categories has all equalizers and coequalize
 
 !!! proof "Proof"
 
-    Let \(A\in\sfC\), and consider the categories \(\sfC/A\) and \(A/\sfC\). Then \(\ker\) defines a functor \(A/\sfC\to\sfC/A\), as \(g = h\circ f\) implies that \(g\circ\ker f = 0\), hence \(\ker f\) factors through \(\ker g\) uniquely. Similarly, \(\coker\) defines a functor \(\sfC/A\to A/\sfC\).
+    Let \(A\in\sfA\), and consider the categories \(\sfA/A\) and \(A/\sfA\). Then \(\ker\) defines a functor \(A/\sfA\to\sfA/A\), as \(g = h\circ f\) implies that \(g\circ\ker f = 0\), hence \(\ker f\) factors through \(\ker g\) uniquely. Similarly, \(\coker\) defines a functor \(\sfA/A\to A/\sfA\).
 
-    Moreover, for \(f\in A/\sfC\) and \(g\in\sfC/A\), we have a morphism \(g\to\ker f\) in \(\sfC/A\) (which must be unique) if and only if \(f\circ g = 0\), if and only if there is a morphism \(\coker g\to f\) (also unique) in \(A/\sfC\). That is, we have adjunction \(\coker\dashv\ker\).
+    Moreover, for \(f\in A/\sfA\) and \(g\in\sfA/A\), we have a morphism \(g\to\ker f\) in \(\sfA/A\) (which must be unique) if and only if \(f\circ g = 0\), if and only if there is a morphism \(\coker g\to f\) (also unique) in \(A/\sfA\). That is, we have adjunction \(\coker\dashv\ker\).
 
     Then the triangle identities says that \(\ker(\coker(\ker f))\) factors through \(\ker f\) and vice versa. As the factor is unique by universal property, we conclude that \(\ker(\coker(\ker f))\cong\ker f\). Dually, \(\coker(\ker(\coker f))\cong \coker f\), so that kernels are kernel of its cokernel, and cokernels are cokernel of its kernel.
 
@@ -85,7 +85,7 @@ An easy consequence is that abelian categories has all equalizers and coequalize
 
     <span id="cor-monoepiisominabcat" data-box-id></span>
 
-    A morphism \(f:A\to B\) in an abelian category \(\sfC\) is a(n)
+    A morphism \(f:A\to B\) in an abelian category \(\sfA\) is a(n)
 
     1.  monomorphism iff \(\ker f = 0\) (as both an object and a morphism), iff \(\coim f\) is an isomorphism.
     2.  epimorphism iff \(\coker f = 0\) (as both an object and a morphism), iff \(\im f\) is an isomorphism.
@@ -117,4 +117,18 @@ An easy consequence is that abelian categories has all equalizers and coequalize
 
     <span id="rmk-abcat1stisom" data-box-id></span>
 
-    In fact, one can replace the condition (2) in the definition of abelian category with the first isomorphism theorem. Indeed, let \(\sfC\) be an additive category with condition (1). Then the existence of factorization \(A\to\coim f\to\im f\to B\), and the proof that for monomorphisms, \(\coim f\) is an isomorphism, still work. Thus in such categories, a monomorphism is isomorphic to \(\im f = \ker(\coker f)\) as desired. Dual argument completes the proof.
+    In fact, one can replace the condition (2) in the definition of abelian category with the first isomorphism theorem. Indeed, let \(\sfA\) be an additive category with condition (1). Then the existence of factorization \(A\to\coim f\to\im f\to B\), and the proof that for monomorphisms, \(\coim f\) is an isomorphism, still work. Thus in such categories, a monomorphism is isomorphic to \(\im f = \ker(\coker f)\) as desired. Dual argument completes the proof.
+
+!!! proposition
+
+    <span id="prop-abcat-fnct-cat" data-box-id></span>
+
+    Let \(\sfA\) be an abelian category. Then so is any functor category \([\sfI,\sfA]\) with small index category, where addition of morphisms, zero objects, zero morphisms, direct sums, kernels and cokernels are given pointwise.
+
+!!! proof "Proof"
+
+    Let \(\eta,\varepsilon:\caF\to\caG\) be two morphisms in the functor category. Then the morphisms \(\eta_i-\varepsilon_i:\caF(i)\to\caG(i)\) for \(i\in\Ob(\sfI)\) form a natural transformation: as composition in \(\sfA\) is bilinear, \(\caG(\phi)\circ(\eta_i-\varepsilon_i) = \caG(\phi)\circ\eta_i - \caG(\phi)\circ\varepsilon_i = \eta_j\circ\caF(\phi)-\varepsilon_j\circ\caF(\phi) = (\eta_j-\varepsilon_j)\circ\caF(\phi)\) for every morphism \(\phi:i\to j\) in \(\sfI\). Clearly, zero morphisms \(0:\caF(i)\to\caG(i)\) form a natural transformation, hence the componentwise operations define abelian groups \(\Nat(\caF,\caG)\) for each \(\caF,\caG:\sfI\to\sfA\). Since composition in \(\sfA\) is bilinear, so is the composition of natural transformations (which are defined componentwise).
+
+    By the theorem on (co)limits in functor categories, \([\sfI,\sfA]\) has direct sums and in particular zero objects, which are given pointwise. Thus the evaluation functors \(\ev_i\) preserve zero morphisms, and it follows from the same theorem that \([\sfI,\sfA]\) has kernels and cokernels, which are computed pointwise.
+
+    Finally, if a morphism in \([\sfI,\sfA]\) is pointwise an isomorphism (i.e. it is a natural transformation whose every component morphism is an isomorphism), then it is isomorphism itself. Therefore, the first isomorphism theorem follows, and by [Remark 1.20](#rmk-abcat1stisom) we are done.
