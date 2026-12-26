@@ -1,5 +1,5 @@
 ---
-generated_from: 2_Mainmatters/Modern-Foundations/Homological-Algebra/Chapter-1/Section-1.tex   # 자동 생성: 직접 고치지 마세요
+generated_from: 2_Mainmatters/Modern-Foundations/Homology-and-Sheaves/Chapter-1/Section-1.tex   # 자동 생성: 직접 고치지 마세요
 ---
 
 # Section 1. Monomorphisms and Epimorphisms
