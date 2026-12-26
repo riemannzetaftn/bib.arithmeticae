@@ -28,7 +28,7 @@ Alternatively, we have the universal property described by the following diagram
 
 Sometimes, we denote the objects \(K\) and \(C\) by \(\ker f\) and \(\coker f\), and omit the notation for morphism. We shall use them interchangeably. Note that by [Proposition 1.2](Section-1.md#prop-monoepi), kernels are monomorphisms and cokernels are epimorphisms.
 
-!!! definition
+!!! definition "Abelian Category"
 
     An additive category \(\sfC\) is called *abelian* if the following conditions hold.
 

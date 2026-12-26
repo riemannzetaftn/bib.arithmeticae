@@ -8,7 +8,7 @@ generated_from: 2_Mainmatters/Modern-Foundations/Homological-Algebra/Chapter-1/S
 
 In this section, we define additive categories, where we can add (and subtract) objects and morphisms.
 
-!!! definition
+!!! definition "Additive Category"
 
     <span id="def-add-cat" data-box-id></span>
 
@@ -161,7 +161,7 @@ Therefore, we define \(\oplus_{k\in I}f_k\) by the above morphism, which is func
 
 We also have additive functors between additive categories.
 
-!!! definition
+!!! definition "Additive Functor"
 
     An *additive functor* \(\caF:\sfC\to\sfD\) between additive categories is a functor such that
 
