@@ -205,6 +205,8 @@ window.ATLAS_MACROS = {
   "Cov": "\\mathsf{Cov}",
   "pre": "{\\rm pre}",
   "LRS": "{\\sf LRS}",
+  "Ch": "{\\sf Ch}",
+  "coCh": "{\\sf coCh}",
   "cl": "{\\rm cl}",
   "Int": "{\\rm int}",
   "bd": "{\\rm bd}",
