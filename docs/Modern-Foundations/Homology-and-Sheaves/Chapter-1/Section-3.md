@@ -26,7 +26,7 @@ Alternatively, we have the universal property described by the following diagram
 \end{tikzcd}
 ```
 
-Sometimes, we denote the objects \(K\) and \(C\) by \(\ker f\) and \(\coker f\), and omit the notation for morphism. We shall use them interchangeably. Note that by [Proposition 1.2](Section-1.md#prop-monoepi), kernels are monomorphisms and cokernels are epimorphisms.
+Sometimes, we denote the objects \(K\) and \(C\) by \(\ker f\) and \(\coker f\), and omit the notation for morphism. We shall use them interchangeably. Note that by [Proposition 1.2](Section-1.md#prop-monoepi), kernels (and hence images) are monomorphisms and cokernels (and hence coimages) are epimorphisms.
 
 !!! definition "Abelian Category"
 
@@ -56,6 +56,8 @@ An easy consequence is that abelian categories has all equalizers and coequalize
     <span id="prop-1stisomAbcat" data-box-id></span>
 
     Let \(f:A\to B\) a morphism in an abelian category. We have canonical factorization of \(f\) as \(A\to\coim f\to\im f\to B\), where the middle morphism is an isomorphism.
+
+Thus we shall frequently identify \(\coim(f)\) with \(\im(f)\); then we have canonical factorization of \(f\) as \(A\twoheadrightarrow\im(f)\hookrightarrow B\).
 
 !!! proof "Proof"
 

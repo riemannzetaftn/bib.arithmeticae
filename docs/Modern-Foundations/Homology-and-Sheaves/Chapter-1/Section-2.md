@@ -63,6 +63,10 @@ In this section, we define additive categories, where we can add (and subtract) 
 
     hence this is the unique morphism of co-cones, so that \(A\) with \(i_k\)’s form coproduct of \(A_k\)’s. If \((B,(\psi_k)_{k\in I})\) is a cone over \((A_k)_{k\in I}\), then by similar computation we have unique morphism of cones \(\varphi = \sum_{k\in I}i_k\circ\psi_k\).
 
+!!! notation "Notation"
+
+    In the sense of linear algebra, we shall write morphisms from or into direct sums as matrices: i.e. if \(\varphi:\oplus_{k=1}^{n}A_k\to B\) is induced from morphisms \(\psi_k:A_k\to B\), \(k = 1, 2, \cdots, n\), then it is \(\varphi = \sum_{k=1}^{n}\psi_k\circ p_k\), and we write this by the matrix \(\begin{pmatrix}\psi_1 &\psi_2 &\cdots &\psi_n\end{pmatrix}\), and if \(\varphi:B\to\oplus_{k=1}^{n}A_k\) is induced from \(\psi_k:B\to A_k\), then \(\varphi = \sum_{k=1}^{n}i_k\circ\psi_k\), and we write this as \(\begin{pmatrix}\psi_1 &\psi_2 &\cdots &\psi_n\end{pmatrix}^T\).
+
 !!! proposition
 
     <span id="prop-addition-unique" data-box-id></span>

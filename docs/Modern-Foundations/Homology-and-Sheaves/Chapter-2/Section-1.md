@@ -95,3 +95,21 @@ It is clear that \(\Ch(\sfA)\) is a full subcategory of \([\sfZ,\sfA]\), where \
     ```
 
     as the diagram is commutative and the morphism \(\ker(f_{i-1})\hookrightarrow A_{i-1}\) is monomorphism, it follows that the composition \(\ker(f_{i+1})\to\ker(f_{i-1})\) is zero. Also, as \(B_{i+1}\to\coker(f_{i+1})\) is an epimorphism, we see that the composition \(\coker(f_{i+1})\to\coker(f_{i-1})\) is zero. Similar argument shows that \(\coCh(\sfA)\) is closed under kernel and cokernel, and we are done.
+
+Let a part of complex be given as
+
+```tikzcd
+\begin{tikzcd}
+    A \arrow[r,"f"] &B \arrow[r,"g"] &C.
+\end{tikzcd}
+```
+
+Then from \(g\circ f\), we see that \(f\) factors through \(\ker(g)\), and \(g\) factors through \(\coker(f)\). By taking the functors \(\coker\) and \(\ker\) respectively, we obtain morphisms
+
+```tikzcd
+\begin{tikzcd}
+    &\substack{\coim(g)\\\cong\im(g)} \arrow[rr,dashed] & &\coker(f) \arrow[dr]\\
+    A \arrow[rr,"f"]\arrow[dr,two heads] & &B \arrow[rr,"g"]\arrow[ul,two heads]\arrow[ur,two heads] & &C\\
+    &\substack{\im(f)\cong\\\coim(f)} \arrow[rr,dashed]\arrow[ur,hook] & &\ker(g) \arrow[ul,hook]
+\end{tikzcd}
+```
