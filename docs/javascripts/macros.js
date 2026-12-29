@@ -268,6 +268,7 @@ window.ATLAS_MACROS = {
   "char": "{\\rm char}",
   "sat": "{\\rm sat}",
   "nil": "{\\rm nil}",
+  "diag": "{\\rm diag}",
   "V": "{\\rm V}",
   "D": "{\\rm D}",
   "I": "{\\rm I}",

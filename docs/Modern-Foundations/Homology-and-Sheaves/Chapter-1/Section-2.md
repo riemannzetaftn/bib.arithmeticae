@@ -63,9 +63,39 @@ In this section, we define additive categories, where we can add (and subtract) 
 
     hence this is the unique morphism of co-cones, so that \(A\) with \(i_k\)’s form coproduct of \(A_k\)’s. If \((B,(\psi_k)_{k\in I})\) is a cone over \((A_k)_{k\in I}\), then by similar computation we have unique morphism of cones \(\varphi = \sum_{k\in I}i_k\circ\psi_k\).
 
-!!! notation "Notation"
+!!! remark
 
     In the sense of linear algebra, we shall write morphisms from or into direct sums as matrices: i.e. if \(\varphi:\oplus_{k=1}^{n}A_k\to B\) is induced from morphisms \(\psi_k:A_k\to B\), \(k = 1, 2, \cdots, n\), then it is \(\varphi = \sum_{k=1}^{n}\psi_k\circ p_k\), and we write this by the matrix \(\begin{pmatrix}\psi_1 &\psi_2 &\cdots &\psi_n\end{pmatrix}\), and if \(\varphi:B\to\oplus_{k=1}^{n}A_k\) is induced from \(\psi_k:B\to A_k\), then \(\varphi = \sum_{k=1}^{n}i_k\circ\psi_k\), and we write this as \(\begin{pmatrix}\psi_1 &\psi_2 &\cdots &\psi_n\end{pmatrix}^T\).
+
+    This generalizes more: a morphism \(\varphi:\oplus_{j=1}^{n}A_j\to\oplus_{k=1}^{m}B_k\) corresponds to morphisms \(\varphi_{kj}:A_j\to B_k\) as follows:
+
+    ```tikzcd
+    \begin{tikzcd}
+        \oplus_{j=1}^{n}A_j \arrow[rr,"\varphi"]\arrow[dd,shift right=5pt,swap,"p^A_j"] & &\oplus_{k=1}^{m}B_k \arrow[dd,shift right=5pt,swap,"p^B_k"]\\
+        \\
+        A_j \arrow[rr,"\varphi_{kj}"]\arrow[uu,shift right=5pt,swap,"i^A_j"] & &B_k \arrow[uu,shift right=5pt,swap,"i^A_k"]
+    \end{tikzcd}
+    ```
+
+    if we define \(\varphi_{kj} := p^B_k\circ\varphi\circ i^A_j\), then we have \(\varphi = \sum_{j,k}i^B_k\circ\varphi_{kj}\circ p^A_j\), as we have
+
+    \[\begin{aligned} p^B_{l_0}\circ\left(\sum_{j,k}i^B_k\circ\varphi_{kj}\circ p^A_j\right)\circ i^A_{j_0} = \varphi_{j_0l_0} \end{aligned}\]
+
+    for all \(j_0, l_0\) and we may use the universal properties. In this case, we represent this map by a matrix
+
+    \[\begin{aligned} M_\varphi := \begin{pmatrix} \varphi_{11} &\cdots &\varphi_{1n}\\ \vdots &\ddots &\vdots\\ \varphi_{m1} &\cdots &\varphi_{mn} \end{pmatrix} \end{aligned}\]
+
+    which makes sense in view of composition. Indeed, if \(M_\psi = (\psi_{lk})_{k\le m,l\le p}\) is another such matrix; i.e. \(\psi\) is a morphism \(\oplus_{k=1}^{m}B_k\to\oplus_{l=1}^{p}C_l\) corresponding to \(\psi_{lk}\)’s, then we have composition
+
+    \[\begin{aligned} \psi\circ\varphi &= \left(\sum_{k,l}i^C_l\circ\psi_{lk}\circ p^C_k\right)\left(\sum_{j,k}i^B_k\circ\varphi_{kj}\circ p^A_j\right) = \sum_{j,l}\left(i^C_l\circ\left(\sum_{k=1}^{m}\psi_{lk}\circ\varphi_{kj}\right)\circ p^A_j\right) \end{aligned}\]
+
+    where the inner sum is the \(lj\)-entry of the matrix product \(M_\psi M_\varphi\).
+
+    For instance, the *diagonal morphism* \(\Delta_A:A\to A\oplus A\) and the *codiagonal morphism* \(\nabla_A:A\oplus A\to A\) are the morphisms given by the matrices
+
+    \[\begin{aligned} &\begin{pmatrix} \id_A\\ \id_A \end{pmatrix} &&\text{and} &\begin{pmatrix} \id_A &\id_A \end{pmatrix}. \end{aligned}\]
+
+    Also, given a sequence of morphisms \(f_k:A_k\to B_k\), there is a morphism \(\oplus_{k=1}^{m}f_k:\oplus_{k=1}^{m}A_k\to\oplus_{k=1}^{m}B_k\) given by the diagonal matrix \(\diag(f_1,\cdots,f_m)\). This is explicitly given by \(\sum_{k=1}^{m}i^B_k\circ f_k\circ p^A_k\), and it has the property that \(p^B_{k_0}\circ\oplus f_k = f_{k_0}\circ p^A_{k_0}\) and \((\oplus f_k)\circ i^A_{k_0} = i^B_{k_0}\circ f_{k_0}\); thus this equals the morphisms \(\prod_{k=1}^{m}f_k\) and \(\coprod_{k=1}^{m}f_k\) at the same time.
 
 !!! proposition
 
@@ -75,23 +105,11 @@ In this section, we define additive categories, where we can add (and subtract) 
 
 !!! proof "Proof"
 
-    Given \(f, g\in\Hom_\sfA(A,B)\), consider the following diagram:
+    For \(f, g:A\to B\) we have
 
-    ```tikzcd
-    \begin{tikzcd}
-        & &B \arrow[dd,shift left = 5pt,"i_1"{description}]\arrow[ddrr,equal]\\
-        \\
-        A \arrow[uurr,"f"{description}]\arrow[ddrr,"g"{description}]\arrow[rr,"(f{,}g)"{description}] & &B\oplus B \arrow[uu,shift left = 5pt,"p_1"{description}]\arrow[dd,shift right = 5pt,"p_2"{description}]\arrow[rr,"\nabla_B"{description}] & &B\\
-        \\
-        & &B \arrow[uu,shift right = 5pt,"i_2"{description}]\arrow[uurr,equal]
-    \end{tikzcd}
-    ```
+    \[\begin{aligned} f+g = \begin{pmatrix} \id_B &\id_B \end{pmatrix}\begin{pmatrix} f &0\\ 0 &g \end{pmatrix}\begin{pmatrix} \id_A\\ \id_A \end{pmatrix} = \nabla_B\circ(f\oplus g)\circ\Delta_A, \end{aligned}\]
 
-    where \(\nabla_B\) is the *codiagonal morphism* on \(B\), induced by two identity morphisms by the universal property of coproduct. Then we have
-
-    \[\begin{aligned} \nabla_B\circ(f,g) &= \nabla_B\circ\id_{B\oplus B}\circ(f,g)\\ &= \nabla_B\circ(i_1\circ p_1 + i_2\circ p_2)\circ(f,g)\\ &= \nabla_B\circ i_1\circ p_1\circ(f,g) + \nabla_B\circ i_2\circ p_2\circ(f,g)\\ &= \id_B\circ f + \id_B\circ g\\ &= f + g, \end{aligned}\]
-
-    by [Lemma 1.6](#lem-biprod-identity) so that the addition is nothing more than the composition of two induced morphisms \((f,g)\) and \(\nabla_B\), which is independent of addition.
+    and the latter expression only relies on the biproduct structures (or the universal properties).
 
 !!! remark
 
@@ -137,31 +155,11 @@ The above definition of additive category is easy to admit, but turns out to be 
 
     If we are given binary coproduct, it is also the binary biproduct. If \(A = A_1\coprod A_2\) is the coproduct with inclusions \(i_1, i_2\), then there are morphisms \(p_1\) induced from \(\id_{A_1}\) and \(0_{A_2}^{A_1}\) and \(p_2\) induced from \(0_{A_1}^{A_2}\) and \(\id_{A_2}\). By definition we have identities regarding \(p_l\circ i_k\), and we claim that \(\id_A = i_1\circ p_1 + i_2\circ p_2\). Indeed, we have \((i_1\circ p_1+i_2\circ p_2)\circ i_k = i_k\) for \(k = 1, 2\), and by the universal property of coproduct we are done.
 
-    Then every finitary biproducts exists, by [Proposition 1.9](#prop-reduction-biproduct). This completes the proof.
+    Then every finitary biproducts exists, by [Proposition 1.10](#prop-reduction-biproduct). This completes the proof.
 
-We also have functoriality of biproducts.
+!!! remark
 
-!!! proposition
-
-    Given a finite family of morphisms \((f_k:A_k\to B_k)_{k\in I}\) in an additive category \(\sfA\), we have \(\prod_{k\in I}f_k = \coprod_{k\in I}f_k:\oplus_{k\in I}A_k\to\oplus_{k\in I}B_k\).
-
-Therefore, we define \(\oplus_{k\in I}f_k\) by the above morphism, which is functorial.
-
-!!! proof "Proof"
-
-    Consider the following diagram:
-
-    ```tikzcd
-    \begin{tikzcd}
-        A_k \arrow[rr,"f_k"{description}]\arrow[dd,"i_k"{description}] & &B_k \arrow[dd,"i'_k"{description}]\\
-        \\
-        \oplus_{k\in I}A_k \arrow[rr,"\prod_{k\in I}f_k"{description}]\arrow[dd,"p_l"{description}] & &\oplus_{k\in I}B_k \arrow[dd,"p'_l"{description}]\\
-        \\
-        A_l \arrow[rr,"f_l"{description}] & &B_l
-    \end{tikzcd}
-    ```
-
-    for all \(k, l\in I\). By definition of product of morphisms, we always have commutativity of lower rectangle. The outer rectangle also commutes: if \(k = l\) we have \(\id_{B_k}\circ f_k = f_k\circ\id_{A_k}\), and if \(k\neq l\) we have \(0\circ f_k = f_l\circ 0\). Thus for fixed \(k\), we see by arrow chasing that two morphisms in the upper rectangle commutes whenever composed with any \(p'_l\). By the universal property of product, the above rectangle commutes, for each fixed \(k\in I\). That is, \(\prod_{k\in I}f_k = \coprod_{k\in I}f_k\), and we denote this by \(\oplus_{k\in I}f_k\).
+    Essentially the same argument (if we replace \(I = \{1,2\}\) with finite sets) shows that in additive category, a finite product (or coproduct) naturally inherits a structure as direct sum.
 
 We also have additive functors between additive categories.
 
@@ -191,15 +189,15 @@ This definition could be simplified too. The following proof is application of p
 
     Thus \(\caF\) preserves finite direct sums by [Lemma 1.6](#lem-biprod-identity).
 
-    Clearly (3) implies (4). Suppose (4). Then it preserves the zero object, since any zero object is initial and final, hence its image is initial or final by assumption, which must be the zero object in the additive category \(\sfD\) by the proof of [Proposition 1.10](#prop-reduction-add-cat). It follows that it preserves the zero morphisms, since a factorization \(A\to 0\to B\) induces a factorization \(\caF(A)\to 0\to\caF(B)\).
+    Clearly (3) implies (4). Suppose (4). Then it preserves the zero object, since any zero object is initial and final, hence its image is initial or final by assumption, which must be the zero object in the additive category \(\sfD\) by the proof of [Proposition 1.11](#prop-reduction-add-cat). It follows that it preserves the zero morphisms, since a factorization \(A\to 0\to B\) induces a factorization \(\caF(A)\to 0\to\caF(B)\).
 
-    Let \(A = A_1\times A_2\) be a binary product with projections \(p_1, p_2\). Then \(\caF(A)\) is the binary product \(\caF(A_1)\times\caF(A_2)\) with projections \(\caF(p_1), \caF(p_2)\). Then as in the proof of [Proposition 1.10](#prop-reduction-add-cat), \(A\) is the biproduct with \(i_1 = (\id_{A_1},0_{A_1}^{A_2})\) and \(i_2 = (0_{A_2}^{A_1},\id_{A_2})\). Since \(\caF\) preserves binary products, we see that \(\caF(i_1) = (\id_{\caF(A_1)},0_{\caF(A_1)}^{\caF(A_2)})\) and \(\caF(i_2) = (0_{\caF(A_2)}^{\caF(A_1)},\id_{\caF(A_2)})\). Thus the proposition shows that \(\caF(A)\) with \(\caF(p_k), \caF(i_k)\) form the binary biproduct, as desired. Similarly, preservation of binary coproducts imply preservation of binary biproducts.
+    Let \(A = A_1\times A_2\) be a binary product with projections \(p_1, p_2\). Then \(\caF(A)\) is the binary product \(\caF(A_1)\times\caF(A_2)\) with projections \(\caF(p_1), \caF(p_2)\). Then as in the proof of [Proposition 1.11](#prop-reduction-add-cat), \(A\) is the biproduct with \(i_1 = (\id_{A_1},0_{A_1}^{A_2})\) and \(i_2 = (0_{A_2}^{A_1},\id_{A_2})\). Since \(\caF\) preserves binary products, we see that \(\caF(i_1) = (\id_{\caF(A_1)},0_{\caF(A_1)}^{\caF(A_2)})\) and \(\caF(i_2) = (0_{\caF(A_2)}^{\caF(A_1)},\id_{\caF(A_2)})\). Thus the proposition shows that \(\caF(A)\) with \(\caF(p_k), \caF(i_k)\) form the binary biproduct, as desired. Similarly, preservation of binary coproducts imply preservation of binary biproducts.
 
-    Recall the proof of [Proposition 1.7](#prop-addition-unique). From the preservation of binary biproducts, we see that \(\caF(\nabla_B) = \nabla_{\caF(B)}\); both are induced from the morphisms \(\caF(\id_B) = \id_{\caF(B)}\) by the universal property of coproduct. Similarly, we see that \(\caF(f,g) = (\caF(f),\caF(g))\) as \(\caF\) preserves product. Thus we have
+    Recall the proof of [Proposition 1.8](#prop-addition-unique). Since \(\caF\) preserves binary biproducts, zero morphisms and identities, we see that \(\caF\) preserves diagonal morphisms, codiagonal morphisms and the direct sum of morphisms \(f\oplus g\). Therefore,
 
-    \[\begin{aligned} \caF(f+g) = \caF(\nabla_B)\circ\caF((f,g)) = \nabla_{\caF(B)}\circ(\caF(f),\caF(g)) = \caF(f)+\caF(g), \end{aligned}\]
+    \[\begin{aligned} \caF(f+g) = \caF(\nabla_B\circ(f\oplus g)\circ\Delta_A) = \nabla_{\caF(B)}\circ(\caF(f)\oplus\caF(g))\circ\Delta_{\caF(A)} = \caF(f)+\caF(g) \end{aligned}\]
 
-    as desired. Thus \(\caF\) is additive on morphisms, and the implication (2) \(\implies\) (3) says that \(\caF\) preserves every finitary biproducts, so that \(\caF\) is additive.
+    and \(\caF\) is additive on morphisms, and the implication (2) \(\implies\) (3) says that \(\caF\) preserves every finitary biproducts, so that \(\caF\) is additive.
 
 !!! corollary
 

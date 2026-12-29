@@ -81,7 +81,7 @@ It is clear that \(\Ch(\sfA)\) is a full subcategory of \([\sfZ,\sfA]\), where \
 
 !!! proof "Proof"
 
-    Since the functor categories \([\sfZ,\sfA]\) and \([\sfZ^\op,\sfA]\) are abelian by [Proposition 1.21](../Chapter-1/Section-3.md#prop-abcat-fnct-cat), it suffices to show that \(\Ch(\sfA)\) and \(\coCh(\sfA)\) contain zero objects, and are closed under (binary) direct sums, kernels and cokernels in those functor categories; since the subcategories are full, the abelian group structure on hom-sets follow immediately. Also, since fully faithful functors reflect isomorphisms (i.e. if \(\caF(\phi)\) is an isomorphism, so is \(\phi\); see category theory), the first isomorphism theorem follows.
+    Since the functor categories \([\sfZ,\sfA]\) and \([\sfZ^\op,\sfA]\) are abelian by [Proposition 1.22](../Chapter-1/Section-3.md#prop-abcat-fnct-cat), it suffices to show that \(\Ch(\sfA)\) and \(\coCh(\sfA)\) contain zero objects, and are closed under (binary) direct sums, kernels and cokernels in those functor categories; since the subcategories are full, the abelian group structure on hom-sets follow immediately. Also, since fully faithful functors reflect isomorphisms (i.e. if \(\caF(\phi)\) is an isomorphism, so is \(\phi\); see category theory), the first isomorphism theorem follows.
 
     By the same proposition, the zero object, direct sums, kernels and cokernels are computed pointwise. The zero object is clearly a (co)chain complex, and direct sums form (co)chain complex by functoriality (i.e. if \(d^{A}_i\circ d_{i+1}^{A} = 0\) and \(d^{B}_i\circ d^{B}_{i+1} = 0\) then \(d^{A\oplus B}_i\circ d^{A\oplus B}_{i+1} = 0\oplus 0 = 0\) and similarly for cochain complex). For kernels and cokernels, consider the following diagrams.
 
@@ -104,7 +104,7 @@ Let a part of complex be given as
 \end{tikzcd}
 ```
 
-Then from \(g\circ f\), we see that \(f\) factors through \(\ker(g)\), and \(g\) factors through \(\coker(f)\). By taking the functors \(\coker\) and \(\ker\) respectively, we obtain morphisms
+Then from \(g\circ f = 0\), we see that \(f\) factors through \(\ker(g)\), and \(g\) factors through \(\coker(f)\). By taking the functors \(\coker\) and \(\ker\) respectively, we obtain morphisms
 
 ```tikzcd
 \begin{tikzcd}

@@ -4,7 +4,7 @@ generated_from: 2_Mainmatters/Modern-Foundations/Homology-and-Sheaves/Chapter-1/
 
 # Section 3. Abelian Categories
 
-<span data-thm-start="14"></span>
+<span data-thm-start="15"></span>
 
 Now we define abelian categories.
 
@@ -67,7 +67,7 @@ Thus we shall frequently identify \(\coim(f)\) with \(\im(f)\); then we have can
 
     is \(0\), where the rightmost morphism is a monomorphism. Thus the composition of left two is \(0\), hence the morphism \(q:A\to\im f\) factors through \(\coim f = \coker(\ker f)\). Thus we have such factorization.
 
-    Since the morphism \(i:\im f\to B\) is a monomorphism, we see that a morphism \(g:C\to A\) is zero when composed with \(f\) if and only if it is zero when composed with \(q\). Therefore, we see that \(\ker f = \ker q\). Thus to show that the map \(\coim f = \coker(\ker f) = \coker(\ker q)\) is isomorphic to \(\im f\) via the above map, it suffices to show that the morphism \(q\) is an epimorphism, by [Lemma 1.17](#lem-kercokerker).
+    Since the morphism \(i:\im f\to B\) is a monomorphism, we see that a morphism \(g:C\to A\) is zero when composed with \(f\) if and only if it is zero when composed with \(q\). Therefore, we see that \(\ker f = \ker q\). Thus to show that the map \(\coim f = \coker(\ker f) = \coker(\ker q)\) is isomorphic to \(\im f\) via the above map, it suffices to show that the morphism \(q\) is an epimorphism, by [Lemma 1.18](#lem-kercokerker).
 
     To show this, suppose that \(g, h:\im f\to C\) are equal when precomposed with \(q\). Then \(q\) factors through the equalizer \(e:E\to\im f\) of \(g\) and \(h\). Consider the following diagram.
 
@@ -133,4 +133,4 @@ Thus we shall frequently identify \(\coim(f)\) with \(\im(f)\); then we have can
 
     By the theorem on (co)limits in functor categories, \([\sfI,\sfA]\) has direct sums and in particular zero objects, which are given pointwise. Thus the evaluation functors \(\ev_i\) preserve zero morphisms, and it follows from the same theorem that \([\sfI,\sfA]\) has kernels and cokernels, which are computed pointwise.
 
-    Finally, if a morphism in \([\sfI,\sfA]\) is pointwise an isomorphism (i.e. it is a natural transformation whose every component morphism is an isomorphism), then it is isomorphism itself. Therefore, the first isomorphism theorem follows, and by [Remark 1.20](#rmk-abcat1stisom) we are done.
+    Finally, if a morphism in \([\sfI,\sfA]\) is pointwise an isomorphism (i.e. it is a natural transformation whose every component morphism is an isomorphism), then it is isomorphism itself. Therefore, the first isomorphism theorem follows, and by [Remark 1.21](#rmk-abcat1stisom) we are done.
