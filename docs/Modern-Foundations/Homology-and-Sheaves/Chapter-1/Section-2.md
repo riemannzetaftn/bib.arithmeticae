@@ -144,7 +144,7 @@ We also have additive functors between additive categories.
 
 !!! definition "Additive Functor"
 
-    An *additive functor* \(\caF:\sfA\to\sfD\) between additive categories is a functor such that
+    An *additive functor* \(\caF:\sfA\to\sfB\) between additive categories is a functor such that
 
     1.  It preserves every finitary biproduct: i.e. for any biproduct \(A = \oplus_{k\in I}A_k\) with projections \(p_k\) and inclusions \(i_k\), the object \(\caF(A)\) is the biproduct \(\oplus_{k\in I}\caF(A_k)\) with projections \(\caF(p_k)\) and inclusions \(\caF(i_k)\). In particular, it preserves zero object and hence zero morphisms.
     2.  It is additive on morphisms: i.e. for each pair \(A,B\in\Ob(\sfA)\), the map on morphisms \(\Hom_\sfA(A,B)\to\Hom_\sfD(\caF(A),\caF(B))\) is an abelian group homomorphism. In other words, it preserves addition of morphisms, or \(\caF(f+g) = \caF(f)+\caF(g)\).
@@ -153,7 +153,7 @@ This definition could be simplified too. The following proof is application of p
 
 !!! proposition
 
-    For a functor \(\caF:\sfA\to\sfD\) between additive categories, the following are equivalent.
+    For a functor \(\caF:\sfA\to\sfB\) between additive categories, the following are equivalent.
 
     1.  \(\caF\) is additive.
     2.  \(\caF\) is additive on morphisms.

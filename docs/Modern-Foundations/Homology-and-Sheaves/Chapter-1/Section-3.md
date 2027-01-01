@@ -35,7 +35,7 @@ Sometimes, we denote the objects \(K\) and \(C\) by \(\ker f\) and \(\coker f\),
     1.  Every morphism has kernel and cokernel.
     2.  Every monomorphism is kernel of some morphism, and every epimorphism is cokernel of some morphism.
 
-An easy consequence is that abelian categories have all equalizers and coequalizers (and thus every finite limit and colimit), as \(\eq(f,g)\) is nothing but \(\ker(f-g)\) and \(\coeq(f,g)\) is nothing but \(\coker(f-g)\), by comparing the universal property.
+An easy consequence is that abelian categories have all equalizers and coequalizers (and thus every finite limit and colimit), as \(\eq(f,g)\) is nothing but \(\ker(f-g)\) and \(\coeq(f,g)\) is nothing but \(\coker(f-g)\), by comparing the universal property. In particular, we have pullbacks and pushouts; explicitly, the pullback of \(A\xrightarrow{f}C\xleftarrow{g}B\) is given by \(\ker\begin{pmatrix} f &-g \end{pmatrix}\), and the pushout of \(A\xleftarrow{f}C\xrightarrow{g}B\) is given by \(\coker(\begin{pmatrix} f &-g \end{pmatrix}^T)\).
 
 !!! lemma
 
@@ -92,6 +92,7 @@ After this proposition, we shall frequently identify \(\coim(f)\) with \(\im(f)\
     1.  monomorphism iff \(\ker f = 0\) (as both an object and a morphism), iff \(\coim f\) is an isomorphism.
     2.  epimorphism iff \(\coker f = 0\) (as both an object and a morphism), iff \(\im f\) is an isomorphism.
     3.  isomorphism iff it is monomorphism and epimorphism.
+    4.  zero morphism iff the kernel is an isomorphism, iff the cokernel is an isomorphism.
 
 !!! proof "Proof"
 
@@ -115,6 +116,8 @@ After this proposition, we shall frequently identify \(\coim(f)\) with \(\im(f)\
 
     An isomorphism is monomorphism and epimorphism. If a morphism is both a monomorphism and an epimorphism, by (1) and (2) we see that \(\coim f, \im f\) are isomorphisms, so that their composition \(f:A\to\coim f\cong\im f\to B\) is also an isomorphism.
 
+    If \(f = 0\), then the identity \(\id_A\) obviously satisfies the universal property of kernel, and \(\id_B\) satisfies the universal property of cokernel. Conversely, if kernel or cokernel is an isomorphism, then it is zero when (pre)composed with isomorphism, hence is itself zero by (pre)composing its inverse.
+
 !!! remark
 
     <span id="rmk-abcat1stisom" data-box-id></span>
@@ -134,3 +137,5 @@ After this proposition, we shall frequently identify \(\coim(f)\) with \(\im(f)\
     By the theorem on (co)limits in functor categories, \([\sfI,\sfA]\) has direct sums and in particular zero objects, which are given pointwise. Thus the evaluation functors \(\ev_i\) preserve zero morphisms, and it follows from the same theorem that \([\sfI,\sfA]\) has kernels and cokernels, which are computed pointwise.
 
     Finally, if a morphism in \([\sfI,\sfA]\) is pointwise an isomorphism (i.e. it is a natural transformation whose every component morphism is an isomorphism), then it is isomorphism itself. Therefore, the first isomorphism theorem follows, and by [Remark 1.19](#rmk-abcat1stisom) we are done.
+
+The last sequence \(0\to A\xrightarrow{f}B\xrightarrow{g}C\to 0\), if it is exact, is called the *short exact sequence*.

@@ -160,6 +160,8 @@ window.ATLAS_MACROS = {
   "vaprhi": "\\varphi",
   "implies": "\\Longrightarrow",
   "impliedby": "\\Longleftarrow",
+  "hookr": "\\hookrightarrow",
+  "twohr": "\\twoheadrightarrow",
   "Ob": "{\\rm Ob}",
   "Mor": "{\\rm Mor}",
   "Cat": "{\\sf Cat}",

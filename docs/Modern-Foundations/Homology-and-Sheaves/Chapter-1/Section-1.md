@@ -10,7 +10,7 @@ Before diving into the theory of abelian categories, we recall the general theor
 
 !!! definition
 
-    A morphism \(\varphi:A\to B\) in a category \(\sfC\) is called a *monomorphism* if for every \(\psi,\phi:C\to A\) in \(\sfC\), \(\varphi\circ\psi = \varphi\circ\phi\) implies \(\psi = \phi\). Dually, \(\varphi\) is called an *epimorphism* if for every \(\psi,\phi:B\to C\) in \(\sfC\), \(\psi\circ\varphi = \phi\circ\varphi\) implies \(\psi = \phi\).
+    A morphism \(\varphi:A\to B\) in a category \(\sfC\) is called a *monomorphism*, or is said to be *monic*, if for every \(\psi,\phi:C\to A\) in \(\sfC\), \(\varphi\circ\psi = \varphi\circ\phi\) implies \(\psi = \phi\). Dually, \(\varphi\) is called an *epimorphism*, or is said to be *epic*, if for every \(\psi,\phi:B\to C\) in \(\sfC\), \(\psi\circ\varphi = \phi\circ\varphi\) implies \(\psi = \phi\).
 
 !!! proposition
 
