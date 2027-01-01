@@ -81,7 +81,7 @@ In this section, we define additive categories, where we can add (and subtract) 
 
     \[\begin{aligned} p^B_{k_0}\circ\left(\sum_{j,k}i^B_k\circ\varphi_{kj}\circ p^A_j\right)\circ i^A_{j_0} = \varphi_{k_0j_0} \end{aligned}\]
 
-    for all \(j_0, l_0\) and we may use the universal properties. In this case, we represent this map by a matrix
+    for all \(j_0, k_0\) and we may use the universal properties. In this case, we represent this map by a matrix
 
     \[\begin{aligned} M_\varphi := \begin{pmatrix} \varphi_{11} &\cdots &\varphi_{1n}\\ \vdots &\ddots &\vdots\\ \varphi_{m1} &\cdots &\varphi_{mn} \end{pmatrix} \end{aligned}\]
 
@@ -170,7 +170,7 @@ This definition could be simplified too. The following proof is application of p
 
     Clearly (3) implies (4). Suppose (4). Then it preserves the zero object, since any zero object is initial and final, hence its image is initial or final by assumption, which must be the zero object in the additive category \(\sfD\) by the proof of [Proposition 1.10](#prop-add-cat-reduction). It follows that it preserves the zero morphisms, since a factorization \(A\to 0\to B\) induces a factorization \(\caF(A)\to 0\to\caF(B)\).
 
-    Since \(\caF\) preserves initial object and binary products, it preserves every finite product. Suppose that \(A = \prod_{k\in I}A_k\) with projections \(p_k:A\to A_k\). Then by [Proposition 1.10](#prop-add-cat-reduction), \(A\) is the biproduct with \(i_k\) induced from identity and zero morphisms. As \(\caF\) is functorial, and preserve zero morphisms, we see that \(\caF(i_k)\) are induced from the identities and zero morphisms between \(\caF(A_k)\) and \(\caF(A_l)\), in the same way as for \(A\). Thus the proof of the [Proposition 1.10](#prop-add-cat-reduction) shows that \(\caF(A)\) with \(\caF(p_k)\), \(\caF(i_k)\) form a biproduct.
+    Since \(\caF\) preserves initial object and binary products, it preserves every finite product. Suppose that \(A = \prod_{k\in I}A_k\) with projections \(p_k:A\to A_k\). Then by [Proposition 1.10](#prop-add-cat-reduction), \(A\) is the biproduct with \(i_k\) induced from identity and zero morphisms. As \(\caF\) is functorial, and preserves zero morphisms, we see that \(\caF(i_k)\) are induced from the identities and zero morphisms between \(\caF(A_k)\) and \(\caF(A_l)\), in the same way as for \(A\). Thus the proof of the [Proposition 1.10](#prop-add-cat-reduction) shows that \(\caF(A)\) with \(\caF(p_k)\), \(\caF(i_k)\) form a biproduct. Dual argument shows that if \(\caF\) preserves final object and binary coproducts then it preserves all finitary biproducts.
 
     Recall the proof of [Proposition 1.8](#prop-addition-unique). Since \(\caF\) preserves binary biproducts, zero morphisms and identities, we see that \(\caF\) preserves diagonal morphisms, codiagonal morphisms and the direct sum of morphisms \(f\oplus g\). Therefore,
 
