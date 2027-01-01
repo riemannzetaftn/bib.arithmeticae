@@ -33,16 +33,16 @@ We first introduce chain complexes.
 
     ```tikzcd
     \begin{tikzcd}
-        \cdots\arrow[r,"d^{i-1}"] &A^{i-1} \arrow[r,"d^i"] &A^i \arrow[r,"d^{i+1}"] &A^{i+1} \arrow[r,"d^{i+2}"] &\cdots
+        \cdots\arrow[r,"d^{i-2}"] &A^{i-1} \arrow[r,"d^{i-1}"] &A^i \arrow[r,"d^{i}"] &A^{i+1} \arrow[r,"d^{i+1}"] &\cdots
     \end{tikzcd}
     ```
 
-    indexed by integers, such that \(d^{i+1}\circ d^i = 0\) for all \(i\in\bbZ\). The maps \(d^i\) are called the *coboundary operators*. A *cochain map* \(f^\bullet:A^\bullet\to B^\bullet\) between two cochain complexes is a sequence of morphisms \((f_i:A^i\to B^i)_{i\in\bbZ}\) making the following diagram commutative.
+    indexed by integers, such that \(d^{i}\circ d^{i-1} = 0\) for all \(i\in\bbZ\). The maps \(d^i\) are called the *coboundary operators*. A *cochain map* \(f^\bullet:A^\bullet\to B^\bullet\) between two cochain complexes is a sequence of morphisms \((f^i:A^i\to B^i)_{i\in\bbZ}\) making the following diagram commutative.
 
     ```tikzcd
     \begin{tikzcd}
-        \cdots\arrow[r,"d_A^{i-1}"] &A^{i-1} \arrow[r,"d_A^{i}"]\arrow[d,"f^{i-1}"] &A^i \arrow[r, "d_A^{i+1}"]\arrow[d,"f^{i}"] &A^{i+1} \arrow[r,"d_A^{i+2}"]\arrow[d,"f^{i+1}"] &\cdots\\
-        \cdots\arrow[r,"d_B^{i-1}"] &B^{i-1} \arrow[r,"d_B^{i}"] &B_i \arrow[r, "d_B^{i+1}"] &B^{i+1} \arrow[r,"d_B^{i+2}"] &\cdots
+        \cdots\arrow[r,"d_A^{i-2}"] &A^{i-1} \arrow[r,"d_A^{i-1}"]\arrow[d,"f^{i-1}"] &A^i \arrow[r, "d_A^{i}"]\arrow[d,"f^{i}"] &A^{i+1} \arrow[r,"d_A^{i+1}"]\arrow[d,"f^{i+1}"] &\cdots\\
+        \cdots\arrow[r,"d_B^{i-2}"] &B^{i-1} \arrow[r,"d_B^{i-1}"] &B_i \arrow[r, "d_B^{i}"] &B^{i+1} \arrow[r,"d_B^{i+1}"] &\cdots
     \end{tikzcd}
     ```
 
@@ -73,7 +73,7 @@ We first introduce chain complexes.
 
     In this way, we may assume that the indices are any convex subsets of \(\bbZ\), pretending that the zeros are implicitly attached.
 
-It is clear that \(\Ch(\sfA)\) is a full subcategory of \([\sfZ,\sfA]\), where \(\sfZ\) is the poset category with underlying poset \(\bbZ\). Similarly, \(\coCh(\sfA)\) is a full subcategory of \([\sfZ^\op,\sfA]\). Thus we have:
+It is clear that \(\Ch(\sfA)\) is a full subcategory of \([\sfZ^\op,\sfA]\), where \(\sfZ\) is the poset category with underlying poset \(\bbZ\). Similarly, \(\coCh(\sfA)\) is a full subcategory of \([\sfZ,\sfA]\). Thus we have:
 
 !!! proposition
 
@@ -81,7 +81,7 @@ It is clear that \(\Ch(\sfA)\) is a full subcategory of \([\sfZ,\sfA]\), where \
 
 !!! proof "Proof"
 
-    Since the functor categories \([\sfZ,\sfA]\) and \([\sfZ^\op,\sfA]\) are abelian by [Proposition 1.22](../Chapter-1/Section-3.md#prop-abcat-fnct-cat), it suffices to show that \(\Ch(\sfA)\) and \(\coCh(\sfA)\) contain zero objects, and are closed under (binary) direct sums, kernels and cokernels in those functor categories; since the subcategories are full, the abelian group structure on hom-sets follow immediately. Also, since fully faithful functors reflect isomorphisms (i.e. if \(\caF(\phi)\) is an isomorphism, so is \(\phi\); see category theory), the first isomorphism theorem follows.
+    Since the functor categories \([\sfZ^\op,\sfA]\) and \([\sfZ,\sfA]\) are abelian by [Proposition 1.20](../Chapter-1/Section-3.md#prop-abcat-fnct-cat), it suffices to show that \(\Ch(\sfA)\) and \(\coCh(\sfA)\) contain zero objects, and are closed under (binary) direct sums, kernels and cokernels in those functor categories; since the subcategories are full, the abelian group structure on hom-sets follow immediately. Also, since fully faithful functors reflect isomorphisms (i.e. if \(\caF(\phi)\) is an isomorphism, so is \(\phi\); see category theory), the first isomorphism theorem follows.
 
     By the same proposition, the zero object, direct sums, kernels and cokernels are computed pointwise. The zero object is clearly a (co)chain complex, and direct sums form (co)chain complex by functoriality (i.e. if \(d^{A}_i\circ d_{i+1}^{A} = 0\) and \(d^{B}_i\circ d^{B}_{i+1} = 0\) then \(d^{A\oplus B}_i\circ d^{A\oplus B}_{i+1} = 0\oplus 0 = 0\) and similarly for cochain complex). For kernels and cokernels, consider the following diagrams.
 

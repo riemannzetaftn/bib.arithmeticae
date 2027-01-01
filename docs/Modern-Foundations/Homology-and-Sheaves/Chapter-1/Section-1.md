@@ -24,8 +24,6 @@ Before diving into the theory of abelian categories, we recall the general theor
     4.  Composition of monomorphisms is a monomorphism, and composition of epimorphisms is an epimorphism.
     5.  If \(\varphi\circ\psi\) is a monomorphism, then so is \(\psi\), and if the composition is an epimorphism, then so is \(\varphi\).
 
-Be careful that a morphism which is both a monomorphism and an epimorphism might not be an isomorphism; the above \(\iota:\bbZ\to\bbQ\) is the counterexample.
-
 !!! proof "Proof"
 
     (1) Suppose that \(\varphi\) has a left inverse \(\varphi'\), and \(\varphi\circ\psi = \varphi\circ\phi\). Then \(\psi = (\varphi'\circ\varphi)\circ\psi = (\varphi'\circ\varphi)\circ\phi = \phi\), as desired. The other statement is dual.
