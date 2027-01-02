@@ -35,7 +35,7 @@ Sometimes, we denote the objects \(K\) and \(C\) by \(\ker f\) and \(\coker f\),
     1.  Every morphism has kernel and cokernel.
     2.  Every monomorphism is kernel of some morphism, and every epimorphism is cokernel of some morphism.
 
-An easy consequence is that abelian categories have all equalizers and coequalizers (and thus every finite limit and colimit), as \(\eq(f,g)\) is nothing but \(\ker(f-g)\) and \(\coeq(f,g)\) is nothing but \(\coker(f-g)\), by comparing the universal property. In particular, we have pullbacks and pushouts; explicitly, the pullback of \(A\xrightarrow{f}C\xleftarrow{g}B\) is given by \(\ker\begin{pmatrix} f &-g \end{pmatrix}\), and the pushout of \(A\xleftarrow{f}C\xrightarrow{g}B\) is given by \(\coker(\begin{pmatrix} f &-g \end{pmatrix}^T)\).
+The first examples are \(\Ab\), \({}_R\Mod\) and \(\Mod_R\). An easy consequence is that abelian categories have all equalizers and coequalizers (and thus every finite limit and colimit), as \(\eq(f,g)\) is nothing but \(\ker(f-g)\) and \(\coeq(f,g)\) is nothing but \(\coker(f-g)\), by comparing the universal property. In particular, we have pullbacks and pushouts; explicitly, the pullback of \(A\xrightarrow{f}C\xleftarrow{g}B\) is given by \(\ker\begin{pmatrix} f &-g \end{pmatrix}\), and the pushout of \(A\xleftarrow{f}C\xrightarrow{g}B\) is given by \(\coker(\begin{pmatrix} f &-g \end{pmatrix}^T)\).
 
 !!! lemma
 
@@ -138,4 +138,14 @@ After this proposition, we shall frequently identify \(\coim(f)\) with \(\im(f)\
 
     Finally, if a morphism in \([\sfI,\sfA]\) is pointwise an isomorphism (i.e. it is a natural transformation whose every component morphism is an isomorphism), then it is isomorphism itself. Therefore, the first isomorphism theorem follows, and by [Remark 1.19](#rmk-abcat1stisom) we are done.
 
-The last sequence \(0\to A\xrightarrow{f}B\xrightarrow{g}C\to 0\), if it is exact, is called the *short exact sequence*.
+The following lemma appears handy later.
+
+!!! lemma
+
+    <span id="lem-co-ker-invariance" data-box-id></span>
+
+    Let \(f:A\to B\). Composing \(f\) with a monomorphism do not change kernel, and precomposing \(f\) with an epimorphism do not change the cokernel.
+
+!!! proof "Proof"
+
+    Suppose that \(i:B\to C\) is a monomorphism. Then a morphism \(k:K\to A\) satisfies \((i\circ f)\circ k = 0\) iff \(f\circ k = 0\), hence the universal properties coincide. Dual argument proves the second assertion.

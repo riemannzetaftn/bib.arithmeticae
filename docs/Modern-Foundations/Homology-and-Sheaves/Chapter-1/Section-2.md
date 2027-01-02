@@ -180,6 +180,8 @@ This definition could be simplified too. The following proof is application of p
 
 !!! corollary
 
+    <span id="cor-adj-add" data-box-id></span>
+
     Every left or right adjoint functor between additive categories is additive.
 
 !!! proof "Proof"
